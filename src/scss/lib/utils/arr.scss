@@ -1,0 +1,100 @@
+@use "sass:list";
+
+@use "./type";
+
+/* ============================================================================================= */
+
+@function valid($arr) {
+  @if not type.arr($arr) {
+    @error "$arr must be an array. provided `#{$arr}`.";
+  }
+  @return true;
+}
+
+/* ============================================================================================= */
+
+@function get($arr, $i, $fallback: null) {
+  @if valid($arr) {
+    //
+    @if $i >= 1 and $i <= len($arr) {
+      //
+      $item: list.nth($arr, $i);
+
+      @if $item != null {
+        @return $item;
+      }
+    }
+
+    @return $fallback;
+  }
+}
+
+@function len($arr) {
+  @if valid($arr) {
+    @return list.length($arr);
+  }
+}
+
+@function push($arr, $item, $sep: auto) {
+  @if valid($arr) {
+    @return list.append($arr, $item, $sep);
+  }
+}
+
+@function sep($arr) {
+  @if valid($arr) {
+    @return list.separator($arr);
+  }
+}
+
+@function slice($arr, $start, $end: len($arr)) {
+  @if valid($arr) {
+    //
+    $result: ();
+
+    $start: max(1, $start);
+    $end: min(len($arr), $end);
+
+    @if $start <= $end {
+      @for $i from $start through $end {
+        $result: push($result, get($arr, $i), $sep: sep($arr));
+      }
+    }
+
+    @return $result;
+  }
+}
+
+@function join($arr, $sep: "-", $fallback: "") {
+  @if valid($arr) {
+    //
+    @if len($arr) == 0 {
+      @return $fallback;
+    }
+
+    $result: "";
+
+    @for $i from 1 through len($arr) {
+      //
+      $item: get($arr, $i);
+
+      @if $i == 1 {
+        $result: $item;
+      } @else {
+        $result: $result + $sep + $item;
+      }
+    }
+
+    @return $result;
+  }
+}
+
+@function has($arr, $value) {
+  @if valid($arr) {
+    @return list.index($arr, $value);
+  }
+}
+
+@function createOne($item) {
+  @return push((), $item);
+}

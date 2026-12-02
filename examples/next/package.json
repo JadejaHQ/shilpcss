@@ -1,0 +1,24 @@
+{
+  "name": "my-next-js-project",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "css:skills:list": "shilpcss skills list",
+    "css:skills:install": "shilpcss skills install --config ./shilp.config.js",
+    "css:optimize": "shilpcss optimize --config ./shilp.config.js",
+    "dev": "next dev",
+    "build": "next build && pnpm css:optimize"
+  },
+  "dependencies": {
+    "next": "^16.3.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "sass-embedded": "^1.100.0",
+    "shilpcss": "^1.0.0-beta.0"
+  }
+}

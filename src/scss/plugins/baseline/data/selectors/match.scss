@@ -1,0 +1,71 @@
+$variants: (
+  void: ""
+);
+
+/* ============================================================================================= */
+
+@function DEFAULT($value...) {
+  @return "&:where(#{$value})";
+}
+
+/* ============================================================================================= */
+
+@function has($value...) {
+  @return "&:has(#{$value})";
+}
+
+@function notHas($value...) {
+  @return ignore(":has(#{$value})");
+}
+
+@function hasDirect($value...) {
+  @return "&:has(> #{$value})";
+}
+
+@function notHasDirect($value...) {
+  @return ignore(":has(> #{$value})");
+}
+
+/* ============================================================================================= */
+
+@function priority($value...) {
+  @return "&:is(#{$value})";
+}
+
+/* ============================================================================================= */
+
+@function ignore($value...) {
+  @return "&:not(#{$value})";
+}
+
+/* ============================================================================================= */
+
+@function class($value, $full: true) {
+  $matcher: "*";
+
+  @if $full {
+    $matcher: "~";
+  }
+
+  @return '&[class#{$matcher}="#{$value}"]';
+}
+
+@function notClass($value, $full: true) {
+  $matcher: "*";
+
+  @if $full {
+    $matcher: "~";
+  }
+
+  @return ignore("[class#{$matcher}="#{$value}"]");
+}
+
+/* ============================================================================================= */
+
+@mixin hasHover($theme, $arg) {
+  @media (hover: hover) {
+    #{has("#{$arg}:hover")} {
+      @content;
+    }
+  }
+}

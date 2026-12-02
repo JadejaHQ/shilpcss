@@ -1,0 +1,12 @@
+// this is must at the begining of every file
+@use "shilpcss" as *;
+
+/* ========================================================== */
+
+body {
+  /*
+    padding-block: 0.5rem;
+    padding-inline: 2rem;
+  */
+  @include space("pbl-2 pi-8");
+}

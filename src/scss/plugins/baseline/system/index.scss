@@ -1,0 +1,26 @@
+@use "./colors";
+@use "./fonts";
+@use "./motion";
+@use "./parent";
+@use "./screens";
+@use "./vars";
+
+/* ============================================================================================= */
+
+$default: (
+  colors: colors.$config,
+  fonts: fonts.$config,
+  motion: motion.$config,
+  parent: parent.$config,
+  radius: "8px",
+  screens: screens.$config,
+  vars: vars.$config,
+  zoom: 1
+);
+
+/* ============================================================================================= */
+
+$plugin: (
+  name: "shilpcss",
+  extend: $default
+);

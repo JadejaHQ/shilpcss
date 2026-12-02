@@ -1,0 +1,15 @@
+$variants: (
+  disabled: "&[data-disabled]",
+  open: "&[data-open]",
+  closed: "&[data-closed]"
+);
+
+/* ============================================================================================= */
+
+@function DEFAULT($value) {
+  @return "&[data-#{$value}]";
+}
+
+@function state($value) {
+  @return "&[data-state=#{$value}]";
+}

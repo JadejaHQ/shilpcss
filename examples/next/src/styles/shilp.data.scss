@@ -1,0 +1,23 @@
+@use "shilpcss/lib/plugins";
+@use "shilpcss/plugins/baseline/data" as shilpcssData;
+
+/* ========================================================== */
+
+$config: plugins.resolve(
+  (
+    name: "my-project-data",
+
+    plugins: (
+      (),
+      shilpcssData.$plugin
+    ),
+
+    extend: (
+      theme: (
+        colors: (
+          "saffron": "70% 0.2 41.49"
+        )
+      )
+    )
+  )
+);

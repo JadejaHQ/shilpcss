@@ -1,0 +1,60 @@
+@use "sass:meta";
+
+/* ========================================================== */
+
+@use "./shilp.system" as shilpSystem;
+
+@use "shilpcss/config/system" with (
+  $config: shilpSystem.$config
+);
+
+/* ========================================================== */
+
+@use "./shilp.data" as shilpData;
+
+@use "shilpcss/config" with (
+  $config: shilpData.$config
+);
+
+/* ========================================================== */
+
+@layer reset, colors, vars, base, animate, components, layout, app, utilities;
+
+/* ========================================================== */
+
+@layer reset {
+  @include meta.load-css("shilpcss/plugins/baseline/styles/reset.css");
+}
+
+@layer colors {
+  @include meta.load-css("shilpcss/plugins/baseline/styles/colors");
+  @include meta.load-css("shilpcss/plugins/baseline/styles/colors/dark");
+}
+
+@layer vars {
+  @include meta.load-css("shilpcss/plugins/baseline/styles/variables");
+}
+
+@layer base {
+  @include meta.load-css("shilpcss/plugins/baseline/styles/base");
+}
+
+@layer animate {
+  @include meta.load-css("shilpcss/plugins/baseline/styles/animate");
+}
+
+@layer components {
+  @include meta.load-css("shilpcss/plugins/baseline/styles/components");
+}
+
+@layer layout {
+  @include meta.load-css("./layout");
+}
+
+@layer app {
+  @include meta.load-css("./app");
+}
+
+@layer utilities {
+  @include meta.load-css("shilpcss/plugins/baseline/styles/utilities");
+}

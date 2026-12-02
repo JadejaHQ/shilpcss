@@ -1,0 +1,31 @@
+{
+  "name": "my-vite-react-project",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "css:skills:list": "shilpcss skills list",
+    "css:skills:install": "shilpcss skills install --config ./shilp.config.js",
+    "css:optimize": "shilpcss optimize --config ./shilp.config.js",
+    "dev": "vite",
+    "build": "vite build && pnpm css:optimize",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@rolldown/plugin-babel": "^0.2.3",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "lightningcss": "^1.33.0",
+    "sass-embedded": "^1.100.0",
+    "shilpcss": "^1.0.0-beta.0",
+    "vite": "^8.2.1"
+  }
+}

@@ -1,0 +1,58 @@
+@use "./utils/arr";
+@use "./utils/obj";
+@use "./utils/type";
+
+/* ============================================================================================= */
+
+$uniquePlugins: ();
+
+@function resolve($config) {
+  $resolvedConfig: ();
+
+  // in scss, single item array (list) is interpreted as object (map).
+  // ignore `()`
+  @if type.arr($config) {
+    @return $resolvedConfig;
+  }
+
+  @if obj.valid($config) {
+    //
+    @if not obj.has($config, "name") {
+      @error "plugin doesn't have a name.";
+    }
+
+    $name: obj.get($config, "name");
+
+    @if arr.has($uniquePlugins, $name) {
+      @error "plugin name `#{$name}` already exist! please provide a unique name.";
+    }
+
+    $uniquePlugins: arr.push($uniquePlugins, $name);
+
+    @if obj.has($config, "plugins") {
+      //
+      $plugins: obj.get($config, "plugins");
+
+      @if not type.arr($plugins) {
+        @error "expected plugins array for `#{$name}`.";
+      }
+
+      @each $plugin in $plugins {
+        $resolvedConfig: obj.merge($resolvedConfig, resolve($plugin), $deep: true);
+      }
+    }
+
+    @if obj.has($config, "extend") {
+      //
+      $extend: obj.get($config, "extend");
+
+      @if not type.obj($extend) {
+        @error "expected extend object for #{$name}.";
+      }
+
+      $resolvedConfig: obj.merge($resolvedConfig, $extend, $deep: true);
+    }
+
+    @return $resolvedConfig;
+  }
+}

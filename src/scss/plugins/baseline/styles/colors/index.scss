@@ -1,0 +1,156 @@
+/*
+
+Shilp CSS Color System
+
+purpose:
+expose theme colors as CSS variables so they can be reused across components,
+utilities, and custom styles.
+
+all values are resolved from the theme dataset using the inline function.
+
+features:
+- color design stystem.
+- full color scales.
+- dark mode compatibility.
+- easy overrides.
+
+customization:
+override these variables in your own styles if your design system uses
+different colors.
+
+*/
+
+/* ============================================================================================= */
+
+@use "shilpcss/lib/utils/obj";
+@use "shilpcss/lib/utils/arr";
+
+@use "shilpcss" as *;
+@use "shilpcss/theme" as *;
+
+/* ============================================================================================= */
+
+$scales: getSystemConfig("colors-scales");
+$defaultScale: getSystemConfig("colors-defaultScale");
+$category: getSystemConfig("colors-category");
+$categoryFgInvert: getSystemConfig("colors-categoryFgInvert");
+
+$colors: ();
+
+@each $_, $cat in $category {
+  $colors: obj.merge($colors, $cat);
+}
+
+/* ============================================================================================= */
+
+/* ================================================================================================
+	HTML, HOST
+================================================================================================ */
+
+/* define CSS variables with optional value or standalone variables. */
+html,
+:host {
+  /* */
+
+  /* ==============================================================================================
+		CONTRAST COLORS
+	============================================================================================== */
+
+  --white: #{rawColor("white")};
+  --black: #{rawColor("black")};
+
+  /* ==============================================================================================
+		MAIN BACKGROUND AND TEXT COLORS
+	============================================================================================== */
+
+  /* background color */
+  --bg: var(--base-50);
+  /* text color on background */
+  --fg: var(--base-950);
+
+  /* ==============================================================================================
+		MUTED COLORS
+	============================================================================================== */
+
+  /* muted color */
+  --muted: var(--base-200);
+  /* text color on muted */
+  --muted-fg: var(--base-600);
+
+  /* ==============================================================================================
+		SURFACE COLORS
+	============================================================================================== */
+
+  /* surface color */
+  --surface: var(--white);
+  /* text color on surface */
+  --surface-fg: var(--black);
+
+  /* ==============================================================================================
+		BORDER COLOR
+	============================================================================================== */
+
+  /* border color */
+  --border: var(--base-300);
+
+  /* ==============================================================================================
+		BRAND AND SEMANTIC COLORS
+	============================================================================================== */
+
+  @each $k, $v in $colors {
+    /* default color */
+    --#{$k}: var(--#{$k}-#{$defaultScale});
+
+    @if arr.has($categoryFgInvert, $k) {
+      /* text color */
+      --#{$k}-fg: var(--black);
+      /* alternate text color */
+      --#{$k}-fg-alt: var(--white);
+      //
+    } @else {
+      /* text color */
+      --#{$k}-fg: var(--white);
+      /* alternate text color */
+      --#{$k}-fg-alt: var(--black);
+    }
+
+    /* color scales */
+    @each $scale in $scales {
+      --#{$k}-#{$scale}: #{rawColor("#{$v}-#{$scale}")};
+    }
+  }
+}
+
+/* ================================================================================================
+	DYNAMIC THEMING COLORS CLASSES
+================================================================================================ */
+
+@each $k, $_ in $colors {
+  .#{$k} {
+    /* default color */
+    --color: #{"var(--#{$k})"};
+    /* text color */
+    --color-fg: #{"var(--#{$k}-fg)"};
+    /* aleternate text color */
+    --color-fg-alt: #{"var(--#{$k}-fg-alt)"};
+
+    /* color scales */
+    @each $scale in $scales {
+      --color-#{$scale}: #{"var(--#{$k}-#{$scale})"};
+    }
+  }
+}
+
+.no-color {
+  /* default color */
+  --color: unset;
+  /* text color */
+  --color-fg: unset;
+  /* alternate text color */
+  --color-fg-alt: unset;
+
+  /* color scales */
+  @each $scale in $scales {
+    --color-#{$scale}: unset;
+  }
+}

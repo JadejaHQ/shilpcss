@@ -1,0 +1,44 @@
+{
+  // base
+  "arrowParens": "always",
+  "bracketSpacing": true,
+  "endOfLine": "lf",
+  "insertFinalNewline": true,
+  "objectWrap": "preserve",
+  "printWidth": 100,
+  "proseWrap": "always",
+  "quoteProps": "as-needed",
+  "semi": true,
+  "singleQuote": false,
+  "sortImports": {
+    "groups": [
+      ["default-builtin", "named-builtin"],
+      "wildcard-external",
+      ["default-external", "named-external"],
+      ["default-internal", "named-internal"],
+      ["default-parent", "named-parent"],
+      ["default-sibling", "named-sibling"],
+      ["default-index", "named-index"],
+      "unknown"
+    ],
+    "ignoreCase": false,
+    "internalPattern": ["@/"],
+    "newlinesBetween": true,
+    "order": "asc",
+    "partitionByComment": true,
+    "partitionByNewline": false,
+    "sortSideEffects": false
+  },
+  "sortPackageJson": false,
+  "tabWidth": 2,
+  "trailingComma": "none",
+  "useTabs": false,
+
+  // custom
+  "ignorePatterns": [],
+  "bracketSameLine": false,
+  "embeddedLanguageFormatting": "auto",
+  "htmlWhitespaceSensitivity": "css",
+  "jsxSingleQuote": false,
+  "singleAttributePerLine": false
+}

@@ -1,0 +1,261 @@
+@use "sass:meta";
+
+@use "./config/system";
+@use "./config";
+
+@use "./lib/utils/arr";
+@use "./lib/utils/obj";
+@use "./lib/utils/str";
+@use "./lib/utils/type";
+
+@use "./lib/methods/theme" as theme_methods;
+@use "./lib/methods/utilities" as utilities_methods;
+
+/* ============================================================================================= */
+
+@function getConfig($path, $args...) {
+  @return config.getConfig($path, $deep: true, $args...);
+}
+
+@function getSystemConfig($path, $args...) {
+  @return system.getConfig($path, $deep: true, $args...);
+}
+
+/* ============================================================================================= */
+
+@function theme($path, $config: ()) {
+  @if str.valid($path) {
+    //
+    @if obj.has($config, "value") and not obj.has($config, "rawValue") {
+      $config: obj.set($config, "rawValue", true);
+    }
+
+    $inlineThemeConfig: obj.merge(
+      (
+        values: getConfig("theme")
+      ),
+      $config,
+      $deep: true
+    );
+
+    $inlineTheme: getConfig("inlineTheme");
+    $resolve: obj.get($inlineThemeConfig, "resolve");
+
+    @if $resolve {
+      $inlineThemeConfig: obj.merge(obj.get($inlineTheme, $resolve), $inlineThemeConfig);
+    }
+
+    @return theme_methods.get($inlineThemeConfig, $path);
+  }
+}
+
+/* ============================================================================================= */
+
+@mixin _nestInner($list, $index) {
+  @if $index == arr.len($list) {
+    @content;
+  } @else {
+    @include nest($list, $index + 1) {
+      @content;
+    }
+  }
+}
+
+@mixin nest($list, $index: 1) {
+  $el: arr.get($list, $index);
+
+  @if str.startsWith($el, "@") {
+    $i: str.getIndex($el, " ");
+
+    $at: str.slice($el, $end: $i);
+    $rest: str.slice($el, $i + 1);
+
+    @if $at == "@media" {
+      @media #{$rest} {
+        @include _nestInner($list, $index) {
+          @content;
+        }
+      }
+    } @else {
+      @error "#{$at} is not supported for selectors. kindly use css selector explicitely!";
+    }
+  } @else {
+    #{$el} {
+      @include _nestInner($list, $index) {
+        @content;
+      }
+    }
+  }
+}
+
+@mixin for($path, $args...) {
+  @if arr.len($args) > 0 {
+    //
+    $fn: obj.get(getConfig("selectors-functions"), $path, $deep: true, $native: false);
+
+    @if $fn == null {
+      @error "function not found. invalid `#{$path}`.";
+    }
+
+    #{meta.call($fn, $args...)} {
+      @content;
+    }
+    //
+  } @else {
+    //
+    $variants: obj.get(getConfig("selectors-variants"), $path, $deep: true, $native: false);
+
+    @if type.arr($variants) {
+      @include nest($variants) {
+        @content;
+      }
+    } @else if str.startsWith($variants, "@") {
+      @include nest(arr.push((), $variants)) {
+        @content;
+      }
+    } @else {
+      #{$variants} {
+        @content;
+      }
+    }
+  }
+}
+
+/* ============================================================================================= */
+
+@mixin use($path, $args...) {
+  //
+  $mixin: obj.get(getConfig("selectors-mixins"), $path, $deep: true, $native: false);
+
+  @if $mixin == null {
+    @error "mixin not found. invalid `#{$path}`.";
+  }
+
+  @include meta.apply($mixin, getConfig("theme"), $args...) {
+    @content;
+  }
+}
+
+/* ============================================================================================= */
+
+@mixin intent($intent, $utilities, $config: ()) {
+  //
+  $properties: utilities_methods.resolve(
+    getConfig("theme"),
+    getConfig("properties-#{$intent}"),
+    $utilities,
+    $config
+  );
+
+  @each $key, $value in $properties {
+    #{$key}: #{$value};
+  }
+}
+
+@mixin adjust($args...) {
+  @include intent("adjust", $args...);
+}
+
+@mixin animate($args...) {
+  @include intent("animate", $args...);
+}
+
+@mixin bg($args...) {
+  @include intent("bg", $args...);
+}
+
+@mixin border($args...) {
+  @include intent("border", $args...);
+}
+
+@mixin filter($args...) {
+  @include intent("filter", $args...);
+}
+
+@mixin flex($args...) {
+  @include intent("flex", $args...);
+}
+
+@mixin form($args...) {
+  @include intent("form", $args...);
+}
+
+@mixin grid($args...) {
+  @include intent("grid", $args...);
+}
+
+@mixin layout($args...) {
+  @include intent("layout", $args...);
+}
+
+@mixin list($args...) {
+  @include intent("list", $args...);
+}
+
+@mixin live($args...) {
+  @include intent("live", $args...);
+}
+
+@mixin mask($args...) {
+  @include intent("mask", $args...);
+}
+
+@mixin parent($args...) {
+  @include intent("parent", $args...);
+}
+
+@mixin phase($args...) {
+  @include intent("phase", $args...);
+}
+
+@mixin position($args...) {
+  @include intent("position", $args...);
+}
+
+@mixin size($args...) {
+  @include intent("size", $args...);
+}
+
+@mixin space($args...) {
+  @include intent("space", $args...);
+}
+
+@mixin svg($args...) {
+  @include intent("svg", $args...);
+}
+
+@mixin table($args...) {
+  @include intent("table", $args...);
+}
+
+@mixin text($args...) {
+  @include intent("text", $args...);
+}
+
+/* ============================================================================================= */
+
+@mixin component($component, $utilities, $config: ()) {
+  //
+  $properties: utilities_methods.resolve(
+    getConfig("theme"),
+    getConfig("components-properties-#{$component}"),
+    $utilities,
+    $config
+  );
+
+  @each $key, $value in $properties {
+    #{$key}: #{$value};
+  }
+}
+
+@function getVarKey($args...) {
+  @return system.getVarKey($args...);
+}
+
+@function getVar($args...) {
+  @return system.getVar($args...);
+}
+
+@function getComponentConfig($path, $args...) {
+  @return getConfig("components-configs-#{$path}", $args...);
+}

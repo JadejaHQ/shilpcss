@@ -1,0 +1,51 @@
+@use "sass:meta";
+
+@use "shilpcss/lib/utils/obj";
+
+/* ============================================================================================= */
+
+@use "./aria";
+@use "./childs";
+@use "./data";
+@use "./dir";
+@use "./env";
+@use "./form";
+@use "./match";
+@use "./motion";
+@use "./parent";
+@use "./screen";
+@use "./self";
+@use "./siblings";
+@use "./state";
+@use "./text";
+@use "./theme";
+
+$modules: (
+  "aria",
+  "childs",
+  "data",
+  "dir",
+  "env",
+  "form",
+  "match",
+  "motion",
+  "parent",
+  "screen",
+  "self",
+  "siblings",
+  "state",
+  "text",
+  "theme"
+);
+
+/* ============================================================================================= */
+
+$variants: ();
+$functions: ();
+$mixins: ();
+
+@each $mod in $modules {
+  $variants: obj.set($variants, $mod, obj.get(meta.module-variables($mod), "variants"));
+  $functions: obj.set($functions, $mod, meta.module-functions($mod));
+  $mixins: obj.set($mixins, $mod, meta.module-mixins($mod));
+}

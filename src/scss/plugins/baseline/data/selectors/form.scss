@@ -1,0 +1,39 @@
+$variants: (
+  checked: (
+    DEFAULT: "&:checked",
+    unknown: "&:indeterminate"
+  ),
+  default: "&:default",
+  optional: "&:optional",
+  required: "&:required",
+
+  valid: (
+    // applied when field is valid without any other actions
+    DEFAULT: "&:valid",
+    // applied only when interacted with the field (not touch/focus)
+    modified: "&:user-valid"
+  ),
+  invalid: (
+    // applied when field is valid without any other actions
+    DEFAULT: "&:invalid",
+    // applied only when interacted with the field (not touch/focus)
+    modified: "&:user-invalid"
+  ),
+
+  range: (
+    in: "&:in-range",
+    out: "&:out-of-range"
+  ),
+  proxy: (
+    DEFAULT: "&::placeholder",
+    visible: "&:placeholder-shown"
+  ),
+  readOnly: "&:read-only",
+
+  // NOTE: supported via webkit, firefox has partial support
+  // https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:autofill#browser_compatibility
+  autoFill: "&:autofill",
+
+  // pseudo
+  file: "&::file-selector-button"
+);

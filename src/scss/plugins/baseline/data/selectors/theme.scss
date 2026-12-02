@@ -1,0 +1,19 @@
+$variants: (
+  dark: (
+    // class on parent, style self
+    DEFAULT: ".dark &",
+    // class on self, style on self
+    self: "&.dark",
+    // class on parent or self, style on self
+    any: ".dark &, &.dark"
+  ),
+
+  light: (
+    // class on parent, style self
+    DEFAULT: ".light &",
+    // class on self, style on self
+    self: "&.light",
+    // class on parent or self, style on self
+    any: ".light &, &.light"
+  )
+);

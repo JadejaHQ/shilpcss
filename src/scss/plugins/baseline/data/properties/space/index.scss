@@ -1,0 +1,31 @@
+@use "shilpcss/lib/utils/obj";
+
+@use "./margin";
+@use "./padding";
+
+/* ============================================================================================= */
+
+$properties: obj.merge(
+  obj.merge(margin.$properties, padding.$properties),
+  (
+    gap: (
+      DEFAULT: (
+        property: "gap: <v><i>;",
+        resolve: "length",
+        themeKey: "length"
+      ),
+
+      x: (
+        property: "column-gap: <v><i>;",
+        resolve: "length",
+        themeKey: "length"
+      ),
+
+      y: (
+        property: "row-gap: <v><i>;",
+        resolve: "length",
+        themeKey: "length"
+      )
+    )
+  )
+);

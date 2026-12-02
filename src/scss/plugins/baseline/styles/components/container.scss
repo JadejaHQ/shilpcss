@@ -1,0 +1,77 @@
+// https://v3.tailwindcss.com/docs/container#using-the-container
+// https://getbootstrap.com/docs/5.3/layout/containers/
+
+/* ============================================================================================= */
+
+@use "shilpcss/lib/utils/obj";
+
+@use "shilpcss" as *;
+
+/* ============================================================================================= */
+
+$breakpoints: getSystemConfig("screens");
+$containerConfig: getComponentConfig("container");
+
+@function getConfig($key) {
+  @return obj.get($containerConfig, $key);
+}
+
+@function getSpacing($breakpoint) {
+  @return obj.get(getConfig("spacing"), $breakpoint);
+}
+
+@function getInlinePadding($breakpoint) {
+  @return obj.get(getConfig("inlinePadding"), $breakpoint);
+}
+
+/* ============================================================================================= */
+
+$containerBreakpoints: obj.merge(
+  (
+    DEFAULT: null
+  ),
+  $breakpoints
+);
+
+@each $containerBreakpoint, $_ in $containerBreakpoints {
+  //
+  $selector: ".container";
+
+  @if $containerBreakpoint != "DEFAULT" {
+    $selector: ".container.#{$containerBreakpoint}";
+  }
+
+  #{$selector} {
+    width: 100%;
+
+    $defaultInlinePadding: getInlinePadding("DEFAULT");
+
+    @if $defaultInlinePadding != null {
+      padding-inline: #{$defaultInlinePadding};
+    }
+
+    $enabled: $containerBreakpoint == "DEFAULT";
+
+    @each $mediaBreakpoint, $width in $breakpoints {
+      //
+      @if $mediaBreakpoint == $containerBreakpoint {
+        $enabled: true;
+      }
+
+      @media (width >= $width) {
+        //
+        $inlinePadding: getInlinePadding($mediaBreakpoint);
+
+        @if $inlinePadding != null {
+          padding-inline: #{$inlinePadding};
+        }
+
+        $spacing: getSpacing($mediaBreakpoint);
+
+        @if $enabled and $spacing != null {
+          max-width: calc(#{$width} - 2 * #{$spacing});
+        }
+      }
+    }
+  }
+}

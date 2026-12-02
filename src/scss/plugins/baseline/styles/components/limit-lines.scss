@@ -1,0 +1,22 @@
+/* NOTE:
+- widely supported only when used with `display = -webkit-box` and `orient = vertical`
+- https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-clamp
+*/
+
+/* ============================================================================================= */
+
+@use "shilpcss" as *;
+
+/* ============================================================================================= */
+
+$lines: var(#{getVarKey("limitLines-lines")}, 1);
+
+/* ============================================================================================= */
+
+.limit-lines {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: #{$lines};
+  line-clamp: #{$lines};
+}

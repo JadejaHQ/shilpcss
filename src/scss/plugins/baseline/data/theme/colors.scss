@@ -1,0 +1,80 @@
+@use "shilpcss/lib/utils/obj";
+
+@use "shilpcss/config/system";
+
+@use "./values";
+
+/* ============================================================================================= */
+
+$colorsConfig: system.getConfig("colors");
+
+$colorsDataset: obj.merge(
+  obj.get(values.$values, "colors"),
+  obj.get($colorsConfig, "extend"),
+  $deep: true
+);
+
+/* ==============================================================================================
+  BRAND COLORS - primary, secondary, accent, base
+  SEMANTIC COLORS - success, warn, danger, info
+============================================================================================== */
+
+$colors: ();
+
+@each $_, $cat in obj.get($colorsConfig, "category") {
+  @each $k, $v in $cat {
+    $colors: obj.set($colors, $k, obj.get($colorsDataset, $v));
+  }
+}
+
+$themeColors: (
+  /* ==============================================================================================
+    COLOR ROLES
+  ============================================================================================== */
+  //
+  bg: "var(--bg)",
+  fg: "var(--fg)",
+  border: "var(--border)",
+  muted: (
+    DEFAULT: "var(--muted)",
+    fg: "var(--muted-fg)"
+  ),
+  surface: (
+    DEFAULT: "var(--surface)",
+    fg: "var(--surface-fg)"
+  )
+);
+
+@each $color, $scales in $colors {
+  //
+  $scalesList: ();
+
+  @each $scale in obj.keys($scales) {
+    $scalesList: obj.set($scalesList, "#{$scale}", "var(--#{$color}-#{$scale})");
+  }
+
+  $themeColors: obj.set(
+    $themeColors,
+    $color,
+    obj.merge(
+      $scalesList,
+      (
+        DEFAULT: "var(--#{$color})",
+        fg: (
+          DEFAULT: "var(--#{$color}-fg)",
+          alt: "var(--#{$color}-fg-alt)"
+        )
+      )
+    )
+  );
+}
+
+/* ================================================================================================
+  COLORS
+
+  1. white, black, none / clear, current
+  2. tailwind colors with color scales
+  3. HTML named colors
+================================================================================================ */
+
+$themeColors: obj.merge($colorsDataset, $themeColors);

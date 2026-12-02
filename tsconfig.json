@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "declarationMap": true,
+    "isolatedDeclarations": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "es2023",
+    "types": ["node"],
+    "paths": {
+      "@cli/*": ["./src/cli/*"]
+    }
+  },
+  "include": ["./src/cli"],
+  "exclude": ["./node_modules", "./dist", "./examples"]
+}

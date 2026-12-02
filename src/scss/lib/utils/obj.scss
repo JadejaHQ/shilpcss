@@ -1,0 +1,175 @@
+@use "sass:map";
+@use "sass:meta";
+
+@use "./arr";
+@use "./str";
+@use "./type";
+
+/* ============================================================================================= */
+
+@function valid($obj, $path: "") {
+  @if not type.obj($obj) {
+    $path: if(sass($path != ""): " provided for `#{$path}`."; else: "");
+    @error "`#{$obj}` must be an object.#{$path}";
+  }
+  @return true;
+}
+
+/* ============================================================================================= */
+
+@function get($obj, $path, $deep: false, $native: true, $fullPath: null) {
+  @if valid($obj, $path) {
+    // 1. normal get
+    @if not $deep {
+      @return map.get($obj, $path);
+    }
+
+    //
+    $tokens: str.split($path);
+
+    // 2. native deep get
+    @if $native {
+      @return map.get($obj, $tokens...);
+    }
+
+    // 3. deep get with DEFAULT fallback
+    @return _getDeep($obj, $tokens, 1, $path: $fullPath);
+  }
+}
+
+@function _getDeep($obj, $tokens, $i, $parent: null, $path: null) {
+  @if valid($obj, arr.join($tokens)) {
+    //
+    @if not $path {
+      $path: arr.join($tokens);
+    }
+
+    // if the index is greater than the number of tokens, we have reached the end of the path.
+    // check for DEFAULT if the current object is a map, otherwise return the current value.
+    @if $i > arr.len($tokens) {
+      //
+      $current: $obj;
+
+      @while type.obj($current) {
+        //
+        $next: get($current, "DEFAULT");
+
+        // animate("rotate") → animate-DEFAULT-rotate, animate-rotate-*
+        @if not $next and $parent {
+          $next: get($parent, "DEFAULT");
+
+          @if type.obj($next) {
+            @return _getDeep($next, $tokens, $i - 1, $path: $path);
+          }
+        }
+
+        @if not $next {
+          @error "invalid path `#{$path}`.";
+        }
+
+        $current: $next;
+      }
+
+      @return $current;
+    }
+
+    $token: arr.get($tokens, $i);
+    $next: get($obj, $token);
+
+    // exact match found, continue to the next token.
+    @if $next != null {
+      //
+      @if type.obj($next) {
+        @return _getDeep($next, $tokens, $i + 1, $obj, $path: $path);
+      }
+
+      // primitive values are only valid at the end of the path.
+      @if $i == arr.len($tokens) {
+        @return $next;
+      }
+    }
+
+    // exact match not found. try DEFAULT only if it's another object.
+    $default: get($obj, "DEFAULT");
+
+    @if type.obj($default) {
+      // retry the SAME token inside DEFAULT
+      @return _getDeep($default, $tokens, $i, $path: $path);
+    }
+
+    @error "invalid path `#{$path}`. no match found for `#{$token}`.";
+  }
+}
+
+/* ============================================================================================= */
+
+@function has($obj, $path, $deep: false) {
+  @if valid($obj, $path) {
+    //
+    @if not $deep {
+      @return map.has-key($obj, $path);
+    }
+
+    $tokens: str.split($path);
+
+    @return _hasDeep($obj, $tokens, 1);
+  }
+}
+
+@function _hasDeep($obj, $tokens, $i) {
+  @if valid($obj, arr.join($tokens)) {
+    //
+    $token: arr.get($tokens, $i);
+
+    @if map.has-key($obj, $token) {
+      //
+      $next: get($obj, $token);
+
+      @if type.obj($next) {
+        @return _hasDeep($next, $tokens, $i + 1);
+      }
+
+      @return $i == arr.len($tokens);
+    }
+  }
+}
+
+/* ============================================================================================= */
+
+@function set($obj, $path, $value, $deep: false) {
+  @if valid($obj, $path) {
+    //
+    @if not $deep {
+      @return map.set($obj, $path, $value);
+    }
+
+    $tokens: str.split($path);
+
+    @return map.set($obj, arr.push($tokens, $value));
+  }
+}
+
+@function merge($obj1, $obj2, $deep: false) {
+  @if valid($obj1) and valid($obj2) {
+    //
+    @if not $deep {
+      @return map.merge($obj1, $obj2);
+    }
+
+    @return map.deep-merge($obj1, $obj2);
+  }
+}
+
+/* ============================================================================================= */
+
+@function keys($obj) {
+  @if valid($obj) {
+    @return map.keys($obj);
+  }
+}
+
+@function values($obj) {
+  @if valid($obj) {
+    @return map.values($obj);
+  }
+}

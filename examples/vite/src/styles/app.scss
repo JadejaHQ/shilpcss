@@ -1,0 +1,157 @@
+// this is must at the begining of every file
+@use "shilpcss" as *;
+
+/* ========================================================== */
+
+main {
+  /*
+    container: var(--cq);
+    width: 100%;
+    --cq-id: my-abc;
+  */
+  @include parent("init");
+  --cq-id: my-abc;
+
+  /*
+    flex-direction: column;
+    flex: 1 1 0%;
+  */
+  @include flex("dir-col expand");
+
+  /*
+    gap: 0.5rem;
+    padding: 1rem;
+  */
+  @include space("gap-2 p-4");
+
+  p {
+    /*
+      color: oklch(58.8% 0.158 241.966);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration-line: underline;
+      text-decoration-thickness: 0.125rem;
+      text-decoration-color: oklch(59.1% 0.293 322.896 / 0.9);
+    */
+    @include text(
+      "color-sky-600 size-2xl thick-7 line-is-under line-thick-2 line-color-fuchsia-600/90"
+    );
+
+    /*
+      @container my-abc (width >= 896px) {
+        font-size: var(--h1);
+      }
+    */
+    @include use("parent", "my-abc", "4xl") {
+      @include text("size-h1");
+    }
+  }
+
+  button {
+    /*
+      display: inline-flex;
+    */
+    @include layout("inline-flex");
+
+    /*
+      width: fit-content;
+    */
+    @include size("w-fit");
+
+    /*
+      background-color: oklch(70% 0.2 41.49 / 0.15);
+    */
+    @include bg("color-saffron/15");
+
+    /*
+      color: oklch(70% 0.2 41.49);
+    */
+    @include text("color-saffron");
+
+    /*
+      border-width: 0.0625rem;
+      border-color: oklch(70% 0.2 41.49);
+      border-radius: var(--radius);
+    */
+    @include border("thick color-saffron rounded");
+
+    /*
+      gap: 0.5rem;
+      padding-block: 0.375rem;
+      padding-inline: 1rem;
+    */
+    @include space("gap-2 pbl-1.5 pi-3");
+
+    /*
+      main button[aria-disabled="true"] {
+        pointer-events: none;
+        opacity: 0.6;
+      }
+    */
+    @include for("aria", "disabled") {
+      @include live("events-none");
+      @include layout("opacity-60");
+    }
+
+    /*
+      main button[aria-pressed="true"] {
+        background-color: oklch(var(--muted));
+      }
+    */
+    @include for("aria", "pressed") {
+      @include bg("color-muted");
+    }
+  }
+
+  img {
+    /*
+      padding: 0.5rem;
+      margin-inline: auto;
+    */
+    @include space("p-2 mi-auto");
+
+    /*
+      border-width: 0.25rem;
+      border-color: oklch(39.8% 0.195 277.366);
+    */
+    @include border("thick-4 color-indigo-800");
+
+    /*
+      .dark main img {
+        filter: var(--fltr);
+        --inv: invert(1);
+      }
+    */
+    @include for("theme-dark") {
+      @include filter("init invert");
+    }
+
+    /*
+      @media (width >= 768px) {
+        width: 15rem;
+        height: 15rem;
+      }
+    */
+    @include use("screen", "md") {
+      @include size("is-60");
+    }
+  }
+
+  ul {
+    /*
+      flex-direction: column;
+    */
+    @include flex("dir-col");
+
+    /*
+      list-style-position: outside;
+      list-style-type: gujarati;
+    */
+    @include list("align-text marker-gujarati");
+
+    /*
+      padding-inline-start: 1.25rem;
+    */
+    @include space("ps-5");
+  }
+}

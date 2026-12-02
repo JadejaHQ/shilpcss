@@ -1,0 +1,57 @@
+@use "shilpcss/lib/utils/obj";
+
+@use "shilpcss/config/system";
+
+@use "./colors";
+@use "./values";
+
+@forward "./inline-theme";
+
+/* ============================================================================================= */
+
+@function get($key, $deep: false) {
+  @return obj.get(values.$values, $key, $deep: $deep);
+}
+
+/* ============================================================================================= */
+
+$theme: (
+  /* ==============================================================================================
+		DERIVED VALUES
+	============================================================================================== */
+  //
+  colors: colors.$themeColors,
+  screens: system.getConfig("screens"),
+  parent: system.getConfig("parent"),
+
+  /* ==============================================================================================
+		FLAT VALUES
+	============================================================================================== */
+  //
+  angles: get("angles"),
+  blend: get("blend"),
+  flow: get("flow"),
+  global: get("global"),
+  time: get("time"),
+
+  /* ==============================================================================================
+		GROUPED VALUES
+  ============================================================================================== */
+  //
+  numbers: get("numbers-DEFAULT", $deep: true),
+  fractions: get("numbers-fractions", $deep: true),
+  percentages: get("numbers-percentages", $deep: true),
+
+  length: get("length", $deep: true),
+
+  radius: get("border-radius", $deep: true),
+  style: get("border-style", $deep: true),
+  thick: get("border-thickness", $deep: true),
+
+  blur: get("filters-blur", $deep: true),
+
+  amount: get("flexGrid-amount", $deep: true),
+  order: get("flexGrid-order", $deep: true),
+  range: get("flexGrid-range", $deep: true),
+  span: get("flexGrid-span", $deep: true)
+);

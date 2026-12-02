@@ -1,0 +1,311 @@
+$properties: (
+  DEFAULT: (
+    property: "display: <v><i>;",
+    values: (
+      hidden: "none",
+      block: "block",
+      flex: "flex",
+      grid: "grid",
+
+      // inline
+      inline: (
+          DEFAULT: "inline",
+          block: "inline-block",
+          flex: "inline-flex",
+          grid: "inline-grid",
+          table: "inline-table"
+        ),
+
+      // table
+      table: (
+          DEFAULT: "table",
+          head: "table-header-group",
+          body: "table-row-group",
+          footer: "table-footer-group",
+          row: "table-row",
+          column: (
+            DEFAULT: "table-column",
+            group: "table-column-group"
+          ),
+          cell: "table-cell",
+          caption: "table-caption"
+        ),
+
+      // list
+      list: (
+          item: "list-item"
+        )
+    )
+  ),
+
+  blend: (
+    property: "mix-blend-mode: <v><i>;",
+    themeKey: "blend"
+  ),
+
+  box: (
+    property: "box-sizing: <v><i>;",
+    values: (
+      border: "border-box",
+      content: "content-box"
+    )
+  ),
+
+  dir: (
+    property: "direction: <v><i>;",
+    values: (
+      ltr: "ltr",
+      DEFAULT: "ltr",
+      rtl: "rtl"
+    )
+  ),
+
+  float: (
+    DEFAULT: (
+      property: "float: <v><i>;",
+      values: (
+        none: "none",
+        left: "left",
+        right: "right",
+        start: "inline-start",
+        end: "inline-end"
+      )
+    ),
+
+    clear: (
+      property: "clear: <v><i>;",
+      values: (
+        none: "none",
+        left: "left",
+        right: "right",
+        start: "inline-start",
+        end: "inline-end",
+        both: "both"
+      )
+    )
+  ),
+
+  hide: (
+    property: "visibility: <v><i>;",
+    values: (
+      DEFAULT: "hidden"
+    )
+  ),
+
+  isolate: (
+    property: "isolation: <v><i>;",
+    values: (
+      DEFAULT: "isolate",
+      auto: "auto"
+    )
+  ),
+
+  layer: (
+    property: "z-index: <n><v><i>;",
+    values: (
+      auto: "auto",
+      base: "0",
+      "0": "0",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "10",
+      "11": "11",
+      "12": "12"
+    )
+  ),
+
+  object: (
+    fit: (
+      property: "object-fit: <v><i>;",
+      values: (
+        none: "none",
+        contain: "contain",
+        cover: "cover",
+        fit: "fit",
+        scale: (
+          down: "scale-down"
+        )
+      )
+    ),
+
+    position: (
+      property: "object-position: <v><i>;",
+      values: (
+        top: (
+          DEFAULT: "top",
+          left: "left top",
+          right: "right top",
+          start: "var(--start) top",
+          end: "var(--end) top"
+        ),
+        bottom: (
+          DEFAULT: "bottom",
+          left: "left bottom",
+          right: "right bottom",
+          start: "var(--start) bottom",
+          end: "var(--end) bottom"
+        ),
+        left: "left",
+        right: "right",
+        center: "center",
+        start: "var(--start)",
+        end: "var(--end)"
+      )
+    )
+  ),
+
+  opacity: (
+    property: "opacity: <v><i>;",
+    themeKey: "fractions"
+  ),
+
+  overflow: (
+    DEFAULT: (
+      property: "overflow: <v><i>;",
+      values: (
+        auto: "auto",
+        clip: "clip",
+        visible: "visible",
+        hidden: "hidden",
+        scroll: "scroll"
+      )
+    ),
+
+    x: (
+      property: "overflow-x: <v><i>;",
+      values: (
+        auto: "auto",
+        clip: "clip",
+        visible: "visible",
+        hidden: "hidden",
+        scroll: "scroll"
+      )
+    ),
+
+    y: (
+      property: "overflow-y: <v><i>;",
+      values: (
+        auto: "auto",
+        clip: "clip",
+        visible: "visible",
+        hidden: "hidden",
+        scroll: "scroll"
+      )
+    )
+  ),
+
+  ratio: (
+    property: "aspect-ratio: <v><i>;",
+    values: (
+      auto: "auto",
+      square: "1/1",
+      video: "16/9",
+      reel: "9/16"
+    )
+  ),
+
+  shadow: (
+    DEFAULT: (
+      property: "<v>",
+      values: (
+        none:
+          "\
+					box-shadow: 0 0 #0000<i>;\
+					--b-sdw: initial<i>;\
+				",
+        "2xs":
+          "\
+					box-shadow: var(--bx-sdw)<i>;\
+					--b-sdw: var(--b-sdw-2xs)<i>;\
+				",
+        xs:
+          "\
+					box-shadow: var(--bx-sdw)<i>;\
+					--b-sdw: var(--b-sdw-xs)<i>;\
+				",
+        sm:
+          "\
+					box-shadow: var(--bx-sdw)<i>;\
+					--b-sdw: var(--b-sdw-sm)<i>;\
+				",
+        DEFAULT:
+          "\
+					box-shadow: var(--bx-sdw)<i>;\
+					--b-sdw: var(--b-sdw-sm)<i>;\
+				",
+        md:
+          "\
+					box-shadow: var(--bx-sdw)<i>;\
+					--b-sdw: var(--b-sdw-md)<i>;\
+				",
+        lg:
+          "\
+					box-shadow: var(--bx-sdw)<i>;\
+					--b-sdw: var(--b-sdw-lg)<i>;\
+				",
+        xl:
+          "\
+					box-shadow: var(--bx-sdw)<i>;\
+					--b-sdw: var(--b-sdw-xl)<i>;\
+				",
+        "2xl":
+          "\
+					box-shadow: var(--bx-sdw)<i>;\
+					--b-sdw: var(--b-sdw-2xl)<i>;\
+				"
+      )
+    ),
+
+    inset: (
+      property: "--in-sdw: <v><i>;",
+      values: (
+        DEFAULT: "inset",
+        none: "unset"
+      )
+    ),
+
+    color: (
+      property: "--b-sdw-clr: <v><i>;",
+      resolve: "color",
+      themeKey: "colors",
+      variant: true
+    )
+  ),
+
+  show: (
+    property: "visibility: <v><i>;",
+    values: (
+      DEFAULT: "visible"
+    )
+  ),
+
+  theme: (
+    property: "color-scheme: <v><i>;",
+    values: (
+      normal: "normal",
+      auto: "light dark",
+      dark: "dark",
+      light: "light",
+      only: (
+        light: "only light",
+        dark: "only dark"
+      )
+    )
+  ),
+
+  zoom: (
+    property: "zoom: <v><i>;",
+    themeKey: "fractions",
+    values: (
+      DEFAULT: "1",
+      normal: "normal"
+    )
+  )
+);

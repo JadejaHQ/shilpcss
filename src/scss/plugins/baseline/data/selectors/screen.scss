@@ -1,0 +1,67 @@
+// https://tailwindcss.com/docs/responsive-design
+// https://getbootstrap.com/docs/5.3/layout/breakpoints/
+
+/* ============================================================================================= */
+
+@use "shilpcss/lib/utils/arr";
+@use "shilpcss/lib/utils/obj";
+@use "shilpcss/lib/utils/str";
+
+/* ============================================================================================= */
+
+$variants: (
+  void: ""
+);
+
+/* ============================================================================================= */
+
+@mixin DEFAULT($args...) {
+  @media #{_getQuery($args...)} {
+    @content;
+  }
+}
+
+@function _getQuery($theme, $variant) {
+  //
+  $screens: obj.get($theme, "screens");
+
+  $split: str.split($variant, ":");
+
+  $fromKey: arr.get($split, 1, $variant);
+  $toKey: arr.get($split, 2);
+
+  @if $fromKey and $toKey and (str.startsWith($fromKey, "max-") or str.startsWith($toKey, "max-")) {
+    @error "`#{$variant}` - range breakpoints must not use `max-*`.";
+  }
+
+  @if $toKey {
+    //
+    @if not obj.has($screens, $fromKey) {
+      @error "`#{$fromKey}` from `#{$variant}` doesn't exist in `$theme.screens`.";
+    }
+    @if not obj.has($screens, $toKey) {
+      @error "`#{$toKey}` from `#{$variant}` doesn't exist in `$theme.screens`.";
+    }
+
+    $fromValue: obj.get($screens, $fromKey);
+    $toValue: obj.get($screens, $toKey);
+
+    @return "(#{$fromValue} <= width < #{$toValue})";
+  }
+
+  $breakpointKey: $fromKey;
+  $isMax: false;
+
+  @if str.startsWith($breakpointKey, "max-") {
+    $breakpointKey: str.slice($breakpointKey, 5);
+    $isMax: true;
+  }
+
+  @if not obj.has($screens, $breakpointKey) {
+    @error "`#{$breakpointKey}` from `#{$variant}` doesn't exist in `$theme.screens`.";
+  }
+
+  $value: obj.get($screens, $breakpointKey);
+
+  @return "(width #{if(sass($isMax): "<"; else: ">=")} #{$value})";
+}

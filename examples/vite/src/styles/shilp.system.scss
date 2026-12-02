@@ -1,0 +1,17 @@
+@use "shilpcss/lib/plugins";
+@use "shilpcss/plugins/baseline/system" as shilpcssSystem;
+
+/* ========================================================== */
+
+$config: plugins.resolve(
+  (
+    name: "my-project-system",
+
+    plugins: (
+      (),
+      shilpcssSystem.$plugin
+    ),
+
+    extend: ()
+  )
+);

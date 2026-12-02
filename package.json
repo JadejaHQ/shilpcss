@@ -1,0 +1,80 @@
+{
+  "name": "shilpcss",
+  "description": "an intent-first styling engine",
+  "version": "1.0.0-beta.0",
+  "private": false,
+  "type": "module",
+  "bin": {
+    "shilpcss": "./dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/scss/main.scss",
+    "./*": "./dist/scss/*",
+    "./types": "./dist/types.d.ts"
+  },
+  "scripts": {
+    "check": "oxfmt --check && tsc && echo \"\nTypeScript compilation check succeeded.\n\"",
+    "fix": "oxfmt",
+    "build:nc": "tsdown",
+    "build": "pnpm check && pnpm build:nc",
+    "publish-it": "pnpm build && pnpm publish --access public --no-git-checks"
+  },
+  "dependencies": {
+    "browserslist": "^4.28.8",
+    "fast-glob": "^3.3.3",
+    "front-matter": "^4.0.2",
+    "lightningcss": "^1.33.0",
+    "purgecss": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "cac": "^7.0.0",
+    "oxfmt": "^0.62.0",
+    "tsdown": "^0.23.7",
+    "typescript": "^7.0.2"
+  },
+  "peerDependencies": {
+    "sass-embedded": "^1.100.0"
+  },
+  "keywords": [
+    "shilpcss",
+    "scss",
+    "ui",
+    "frontend",
+    "styling",
+    "engine",
+    "intent",
+    "purgecss",
+    "lightningcss",
+    "compression",
+    "gzip",
+    "brotli",
+    "cli"
+  ],
+  "files": [
+    "dist"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Pradipsinh Jadeja",
+    "email": "contact@jadeja.tech",
+    "url": "https://x.com/jadeja97_"
+  },
+  "contributors": [
+    {
+      "name": "Pradipsinh Jadeja",
+      "email": "contact@jadeja.tech",
+      "url": "https://x.com/jadeja97_"
+    }
+  ],
+  "homepage": "https://github.com/JadejaHQ/shilpcss",
+  "bugs": "https://github.com/JadejaHQ/shilpcss/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JadejaHQ/shilpcss.git"
+  },
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=24"
+  }
+}

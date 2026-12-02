@@ -1,0 +1,99 @@
+---
+name: shilpcss
+description:
+  "Use when contributing to Shilp CSS itself: SCSS engine, plugins, Baseline data, CLI
+  implementation, examples, tests, package changes, documentation, debugging, or code review."
+user-invocable: true
+metadata:
+  version: 1.0.0-beta.0
+  author: Pradipsinh Jadeja
+---
+
+# Shilp CSS Contributor
+
+This skill is for developing the Shilp CSS library in this repository. Shilp CSS is the engine
+distributed to application developers as an npm package; consumer setup is downstream work. For
+application-level usage help, use the separate Baseline consumer skill at
+`src/cli/skills/shilpcss-baseline/SKILL.md`.
+
+Treat the current source, types, and package metadata as authoritative. Verify details there when
+behavior may have changed.
+
+## Project model
+
+- Shilp CSS is an intent-first styling engine built with SCSS. Check `package.json` for its current
+  release version and runtime requirements.
+- The engine provides styling logic. Plugins provide property, value, selector, component, and theme
+  data. The Baseline plugins are the official starting dataset.
+- Basic SCSS knowledge is required: syntax, nesting, `@use`, mixins and `@include`, functions, and
+  arguments including optional arguments.
+- Consumers install the built npm package. This repository's `src/` is the library and CLI source,
+  not an application using the package.
+
+## Source map
+
+- `src/scss/main.scss`: public SCSS mixins and functions such as `intent`, `for`, `use`, `theme`,
+  `getConfig`, and intent-specific mixins.
+- `src/scss/config/`: system and data config entry points.
+- `src/scss/lib/utils/`: SCSS helpers, including object lookup and list handling.
+- `src/scss/plugins/baseline/`: official system, data, and default styles.
+- `src/cli/`: CLI commands, shared config loading, resolvers, optimizer stages, and reporting.
+- `src/cli/skills/`: consumer-facing skills that are packaged for the
+  `shilpcss skills install --config <path>` and `shilpcss skills list` commands.
+- `examples/vite/` and `examples/next/`: downstream consumer applications and framework
+  integrations.
+
+## SCSS and configuration rules
+
+- Use `@use "shilpcss" as *;` in SCSS files that call the public mixins or functions.
+- Named mixins such as `flex("dir-col")` and `text("size-xl")` choose the intent through the mixin
+  name. The generic `intent()` mixin takes the intent name as its first argument.
+- `for()` and `use()` are both mixins with different dispatch rules. `for()` resolves configured
+  selector variants, or selector functions when arguments are supplied. `use()` resolves and applies
+  a mixin from `selectors-mixins`, passing the configured theme and arguments. The selected mixin
+  defines the output; do not describe `use()` as limited to a fixed set of contexts.
+- `shilp.system.scss` configures system values. `shilp.data.scss` configures the data and may extend
+  the system config. Follow the examples' `plugins.resolve()` shape.
+- Sass can parse a parenthesized single-item list as a map. Use multiple list items, a trailing
+  comma, or `arr.createOne(value)` when a one-item list is required.
+- Quote config values so Sass does not interpret them as colors, numbers, or lists. Quote keys that
+  look like colors or numbers.
+- Store color values as quoted `"L% C H"` strings. Capitalized `Oklch(...)` can bypass Sass
+  validation when interpolating `theme(...)`; the CLI lowercases `Oklch` when purge or transform is
+  enabled.
+- `obj.get()` uses native lookup by default (`$native: true`). To resolve paths through `DEFAULT`
+  keys, pass `$native: false`. `getConfig()` and `getSystemConfig()` use native lookup by default;
+  `getVar()` and `getVarKey()` enable Shilp lookup by default.
+
+## Consumer CLI boundary
+
+- `shilpcss optimize --config <path>` is a consumer command. It runs after an application
+  framework's build; its `dist` points to that application's output, not this library repository's
+  build output. In this repository, use an example application or an isolated fixture when testing
+  optimizer behavior.
+- `shilpcss skills install --config <path>` is also a consumer command. It copies selected packaged
+  skills to the destination configured by the application.
+- `shilpcss skills list` lists the available skills and their latest version. It does not validate
+  the skills' contents or the application's SCSS usage.
+- When changing CLI behavior, follow the current structure: `src/cli/lib/config.ts` loads the config
+  file; `src/cli/resolvers/` validates and resolves command-specific options; command files perform
+  the operation.
+- Purge, transform, and compression are independently configurable. Purge needs content files. The
+  PurgeCSS safelist accepts the object form; preserve the built-in defaults for `data-*`, `aria-*`,
+  pseudo-classes, and pseudo-elements, plus the commented regex alternative in the purge stage.
+- Compression-only mode reads matched CSS, reports compressed sizes, and may write `.gz` and `.br`
+  files without rewriting the CSS. Saving compressed files does not configure a consumer's server or
+  CDN to serve them.
+- Keep byte statistics based on actual input and output buffers. Check stage ordering before
+  changing how stats are combined.
+
+## Working in this repository
+
+- Reuse the repository's Sass, TypeScript, CLI, resolver, and formatting patterns. Make only
+  task-scoped changes.
+- Preserve meaningful comments and upstream documentation links; they often explain behavior or
+  limitations.
+- Keep consumer examples representative of installed npm usage. Do not silently convert their
+  package dependencies to local or workspace dependencies.
+- Root checks are `pnpm check` and `pnpm build`. Run focused checks appropriate to the change;
+  report unrun or blocked checks plainly.
