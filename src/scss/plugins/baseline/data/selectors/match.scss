@@ -40,24 +40,24 @@ $variants: (
 
 /* ============================================================================================= */
 
-@function class($value, $full: true) {
+@function attr($attr, $value, $full: true) {
   $matcher: "*";
 
   @if $full {
     $matcher: "~";
   }
 
-  @return '&[class#{$matcher}="#{$value}"]';
+  @return '&[#{$attr}#{$matcher}="#{$value}"]';
 }
 
-@function notClass($value, $full: true) {
+@function notAttr($attr, $value, $full: true) {
   $matcher: "*";
 
   @if $full {
     $matcher: "~";
   }
 
-  @return ignore("[class#{$matcher}="#{$value}"]");
+  @return ignore("[#{$attr}#{$matcher}="#{$value}"]");
 }
 
 /* ============================================================================================= */

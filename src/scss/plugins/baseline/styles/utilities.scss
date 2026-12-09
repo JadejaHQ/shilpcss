@@ -44,13 +44,13 @@ override in your own styles to change behavior globally.
   @include flex("expand");
 }
 
-/* ============================================================================================= */
-
 .layout {
   @include layout("overflow-hidden");
   @include size("is-full");
   @include space("gap-0");
 }
+
+/* ============================================================================================= */
 
 .truncate {
   overflow: hidden;
