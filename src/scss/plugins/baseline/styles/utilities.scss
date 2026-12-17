@@ -36,10 +36,6 @@ override in your own styles to change behavior globally.
   @include flex("dir-col-reverse");
 }
 
-.center {
-  @include flex("center");
-}
-
 .expand {
   @include flex("expand");
 }

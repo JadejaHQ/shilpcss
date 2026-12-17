@@ -179,7 +179,8 @@ $properties: (
   h: (
     property: "line-height: <v><i>;",
     values: (
-      normal: "1",
+      normal: "normal",
+      "1": "1",
       xs: "1.25",
       sm: "1.375",
       base: "1.5",
@@ -190,7 +191,7 @@ $properties: (
   ),
 
   line: (
-    is: (
+    DEFAULT: (
       property: "text-decoration-line: <v><i>;",
       values: (
         under: "underline",

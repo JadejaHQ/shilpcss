@@ -144,7 +144,7 @@ button,
 :where(input, button):where([type="button"], [type="reset"], [type="submit"]),
 input::file-selector-button {
   @include live("select-none");
-  @include text("h-normal");
+  @include text("h-1");
 }
 
 a {

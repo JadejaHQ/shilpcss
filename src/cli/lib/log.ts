@@ -104,7 +104,7 @@ export const endCompressionLog = ({
     );
 
     console.log(
-      "\n[Shilp CSS] Deployment Tip:\n- Check whether your hosting provider or server supports automatic Gzip/Brotli compression.\n  - Platforms such as Vercel, Netlify, Render and Cloudflare may handle compression for you, depending on their configuration and delivery setup.\n  - For custom deployments, ensure your server or CDN is configured to serve compressed responses.\n- Alternatively, you can generate pre-compressed `.gz` and `.br` files and configure your server to serve them.\n  - set `shilpConfig.compression.saveFiles` to `true`."
+      "\n[Shilp CSS] Deployment Tip:\n- Check whether your hosting provider or server supports automatic Gzip/Brotli compression.\n  - Platforms such as Vercel, Netlify, Render and Cloudflare may handle compression for you, depending on their configuration and delivery setup.\n  - For custom deployments, ensure your server or CDN is configured to serve compressed resources.\n- Alternatively, you can generate pre-compressed `.gz` and `.br` files and configure your server to serve them.\n  - set `shilpConfig.compression.saveFiles` to `true`."
     );
   }
 };
