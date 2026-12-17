@@ -1,11 +1,12 @@
 ---
 name: shilpcss-baseline
 description:
-  "Use when helping application developers use Shilp CSS Baseline from the beta branch: configure SCSS, use
-  Baseline plugins and mixins, integrate a framework, run the optimizer, or troubleshoot styles."
+  "Use when helping application developers use Shilp CSS Baseline from the beta branch: configure
+  SCSS, use Baseline plugins and mixins, integrate a framework, run the optimizer, or troubleshoot
+  styles."
 user-invocable: true
 metadata:
-  version: 1.0.0-beta.1
+  version: 1.0.0-beta.2
   author: Pradipsinh Jadeja
 ---
 
@@ -54,7 +55,7 @@ When answering about a utility, selector, property, value, component, or theme:
 For pnpm, install the current beta build and the framework's Sass compiler:
 
 ```sh
-pnpm add -D JadejaHQ/shilpcss#beta sass-embedded
+pnpm add -D github:JadejaHQ/shilpcss#beta sass-embedded
 ```
 
 The beta branch contains the built `dist` package. Git dependencies are pinned to a resolved commit
@@ -92,7 +93,8 @@ Use the framework examples as references and tailor their output paths to the us
 - During a runtime theme change, temporarily add `theme-switching` to `document.documentElement`
   before changing the active theme selector, and remove it after the new theme has rendered. The
   Baseline animation stylesheet disables transitions and animations on that root and its
-  descendants. For a shadow root, use its host; adding the class only to `body` does not activate it.
+  descendants. For a shadow root, use its host; adding the class only to `body` does not activate
+  it.
 
 ### Custom Config Values
 
