@@ -19,6 +19,6 @@
     "@types/node": "^24.13.3",
     "babel-plugin-react-compiler": "^1.0.0",
     "sass-embedded": "^1.100.0",
-    "shilpcss": "^1.0.0-beta.0"
+    "shilpcss": "JadejaHQ/shilpcss#beta"
   }
 }

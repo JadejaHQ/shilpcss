@@ -99,6 +99,7 @@ input::file-selector-button {
 
   1. use the modern Firefox focus style for all focusable elements.
   2. move outline to parent. becuase, setting `overflow` hides it.
+  3. remove transition to prevent outline offset scaling up effect.
 */
 *:focus,
 *:focus-visible,
@@ -112,6 +113,7 @@ input::file-selector-button {
   outline-style: solid;
   outline-color: #000;
   outline-offset: 2px;
+  transition: none; /* 3 */
 }
 .dark *:focus-visible,
 .dark *:has(> .focus-parent:focus-visible), /* 2 */
