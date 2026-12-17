@@ -5,7 +5,7 @@ description:
   implementation, examples, tests, package changes, documentation, debugging, or code review."
 user-invocable: true
 metadata:
-  version: 1.0.0-beta.1
+  version: 1.0.0-beta.2
   author: Pradipsinh Jadeja
 ---
 
@@ -27,8 +27,8 @@ behavior may have changed.
   data. The Baseline plugins are the official starting dataset.
 - Basic SCSS knowledge is required: syntax, nesting, `@use`, mixins and `@include`, functions, and
   arguments including optional arguments.
-- Consumers install the built package with `JadejaHQ/shilpcss#beta`. Keep the built `dist` output
-  available on that branch. This repository's `src/` is the library and CLI source, not an
+- Consumers install the built package with `github:JadejaHQ/shilpcss#beta`. Keep the built `dist`
+  output available on that branch. This repository's `src/` is the library and CLI source, not an
   application using the package.
 
 ## Source map
