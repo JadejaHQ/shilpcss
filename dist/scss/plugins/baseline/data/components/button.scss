@@ -1,0 +1,19 @@
+@use "shilpcss/config/system" as *;
+
+/* ============================================================================================= */
+
+$buttonPressKey: getVarKey("buttonPress");
+$buttonPressScale: getSystemConfig("motion-buttonPress");
+
+/* ============================================================================================= */
+
+$properties: (
+  press: (
+    property: "#{$buttonPressKey}: <v><i>;",
+    themeKey: "fractions",
+    values: (
+      DEFAULT: "#{$buttonPressScale}",
+      none: "1"
+    )
+  )
+);

@@ -1,0 +1,18 @@
+$variants: (
+  busy: "&[aria-busy='true']",
+  checked: "&[aria-checked='true']",
+  disabled: "&[aria-disabled='true']",
+  expanded: "&[aria-expanded='true']",
+  hidden: "&[aria-hidden='true']",
+  invalid: "&[aria-invalid='true']",
+  pressed: "&[aria-pressed='true']",
+  readOnly: "&[aria-readonly='true']",
+  required: "&[aria-required='true']",
+  selected: "&[aria-selected='true']"
+);
+
+/* ============================================================================================= */
+
+@function DEFAULT($value) {
+  @return "&[aria-#{$value}]";
+}

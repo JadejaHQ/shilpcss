@@ -1,0 +1,57 @@
+@use "sass:meta";
+
+@use "shilpcss/lib/utils/obj";
+
+/* ============================================================================================= */
+
+@use "./adjust";
+@use "./animate";
+@use "./bg";
+@use "./border";
+@use "./filter";
+@use "./flex";
+@use "./form";
+@use "./grid";
+@use "./layout";
+@use "./list";
+@use "./live";
+@use "./mask";
+@use "./parent";
+@use "./phase";
+@use "./position";
+@use "./size";
+@use "./space";
+@use "./svg";
+@use "./table";
+@use "./text";
+
+$modules: (
+  "adjust",
+  "animate",
+  "bg",
+  "border",
+  "filter",
+  "flex",
+  "form",
+  "grid",
+  "layout",
+  "list",
+  "live",
+  "mask",
+  "parent",
+  "phase",
+  "position",
+  "size",
+  "space",
+  "svg",
+  "table",
+  "text"
+);
+
+/* ============================================================================================= */
+
+$properties: ();
+
+@each $mod in $modules {
+  $properties: obj.set($properties, $mod, obj.get(meta.module-variables($mod), "properties"));
+}

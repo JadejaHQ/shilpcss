@@ -1,0 +1,28 @@
+@use "sass:list";
+@use "sass:meta";
+
+/* ============================================================================================= */
+
+@function typeof($value) {
+  @return meta.type-of($value);
+}
+
+@function obj($value) {
+  @return typeof($value) == "map" or (arr($value) and list.length($value) == 0);
+}
+
+@function arr($value) {
+  @return typeof($value) == "list" or typeof($value) == "arglist";
+}
+
+@function num($value) {
+  @return typeof($value) == "number";
+}
+
+@function str($value) {
+  @return typeof($value) == "string";
+}
+
+@function namedColor($value) {
+  @return typeof($value) == "color";
+}

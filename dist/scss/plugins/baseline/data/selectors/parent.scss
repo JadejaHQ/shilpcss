@@ -1,0 +1,91 @@
+// https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries
+// https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@container
+// https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/container
+// https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/container-name
+// https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/container-type
+
+/* ============================================================================================= */
+
+@use "shilpcss/lib/utils/arr";
+@use "shilpcss/lib/utils/obj";
+@use "shilpcss/lib/utils/str";
+
+/* ============================================================================================= */
+
+$variants: (
+  void: ""
+);
+
+/* ============================================================================================= */
+
+@mixin DEFAULT($args...) {
+  @container #{_getQuery($args...)} {
+    @content;
+  }
+}
+
+@function _getQuery($theme, $id: null, $variant: null) {
+  //
+  @if not $id and not $variant {
+    @error "provide either `$variant` or `$id`.";
+  }
+
+  @if $id and str.includes($id, ":") {
+    //
+    @error "colon (`:`) is not supported in `#{$id}`.\n if you are implementing variant, then use either `use(\"parent\", $variant: \"#{$id}\")` named argument or `use(\"parent\", null, \"#{$id}\")`,";
+  }
+
+  $parent: obj.get($theme, "parent");
+
+  @if $id and not $variant {
+    //
+    @if obj.has($parent, $id) {
+      @error "identical name for `$theme.parent` object keys and `$id` are not allowed. provided `#{$id}`.";
+    }
+
+    @return $id;
+  }
+
+  $split: str.split($variant, ":");
+
+  $fromKey: arr.get($split, 1, $variant);
+  $toKey: arr.get($split, 2);
+
+  @if $fromKey and $toKey and (str.startsWith($fromKey, "max-") or str.startsWith($toKey, "max-")) {
+    @error "`#{$variant}` - range breakpoints must not use `max-*`,";
+  }
+
+  $ID_Value: if(sass($id): "#{$id} "; else: "");
+
+  @if $toKey {
+    //
+    @if not obj.has($parent, $fromKey) {
+      @error "`#{$fromKey}` from `#{$variant}` doesn't exist in `$theme.parent`.";
+    }
+
+    @if not obj.has($parent, $toKey) {
+      @error "`#{$toKey}` from `#{$variant}` doesn't exist in `$theme.parent`.";
+    }
+
+    $fromValue: obj.get($parent, $fromKey);
+    $toValue: obj.get($parent, $toKey);
+
+    @return "#{$ID_Value}(#{$fromValue} <= width < #{$toValue})";
+  }
+
+  $breakpointKey: $fromKey;
+  $isMax: false;
+
+  @if str.startsWith($breakpointKey, "max-") {
+    $breakpointKey: str.slice($breakpointKey, 5);
+    $isMax: true;
+  }
+
+  @if not obj.has($parent, $breakpointKey) {
+    @error "`#{$breakpointKey}` from `#{$variant}` doesn't exist in `$theme.parent`";
+  }
+
+  $value: obj.get($parent, $breakpointKey);
+
+  @return "#{$ID_Value}(width #{if(sass($isMax): "<"; else: ">=")} #{$value})";
+}

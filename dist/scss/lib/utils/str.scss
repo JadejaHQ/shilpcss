@@ -1,0 +1,191 @@
+@use "sass:string";
+@use "sass:math";
+
+@use "./arr";
+@use "./type";
+
+/* ============================================================================================= */
+
+@function valid($str) {
+  @if not type.str($str) {
+    @error "$str must be a string. provided `#{$str}`.";
+  }
+  @return true;
+}
+
+/* ============================================================================================= */
+
+@function len($value) {
+  @if valid($value) {
+    @return string.length($value);
+  }
+}
+
+@function getIndex($str, $value) {
+  @if valid($str) and valid($value) {
+    @return string.index($str, $value);
+  }
+}
+
+@function unquote($value) {
+  @if valid($value) {
+    @return string.unquote($value);
+  }
+}
+
+@function includes($str, $subStr) {
+  @if valid($str) and valid($subStr) {
+    @return getIndex($str, $subStr) != null;
+  }
+}
+
+@function slice($str, $start: 1, $end: 0) {
+  @if valid($str) {
+    @return string.slice($str, $start, $end - 1);
+  }
+}
+
+@function startsWith($str, $prefix) {
+  @if valid($str) and valid($prefix) {
+    @return getIndex($str, $prefix) == 1;
+  }
+}
+
+@function endsWith($str, $subStr) {
+  @if valid($str) and valid($subStr) {
+    // extract the end of the string based on the substring's length
+    $len: len($subStr);
+
+    $end: slice($str, -$len);
+
+    @return $end == $subStr;
+  }
+}
+
+@function split($str, $sep: "-") {
+  @if valid($str) and valid($sep) {
+    //
+    $result: ();
+
+    $index: getIndex($str, $sep);
+
+    @while $index {
+      //
+      $result: arr.push($result, slice($str, 1, $index));
+
+      $str: slice($str, $index + string.length($sep));
+
+      $index: getIndex($str, $sep);
+    }
+
+    @return arr.push($result, $str);
+  }
+}
+
+@function replace($str, $search, $replace: "", $all: false) {
+  @if valid($search) and valid($replace) {
+    //
+    $i: getIndex($str, $search);
+
+    @if $i {
+      //
+      $start: slice($str, 1, $i);
+      $end: slice($str, $i + len($search));
+
+      @return $start + $replace + if(sass($all): replace($end, $search, $replace); else: $end);
+    }
+
+    @return $str;
+  }
+}
+
+@function isWhiteSpace($char) {
+  @return $char == "\20" or $char == "\9" or $char == "\A" or $char == "\B" or $char == "\C" or
+    $char == "\D" or $char == "\A0";
+}
+
+@function trim($value) {
+  @if valid($value) {
+    $start: 1;
+    $end: len($value);
+
+    @while $start <= $end and isWhiteSpace(slice($value, $start, $start + 1)) {
+      $start: $start + 1;
+    }
+
+    @while $end >= $start and isWhiteSpace(slice($value, $end, $end + 1)) {
+      $end: $end - 1;
+    }
+
+    @return slice($value, $start, $end + 1);
+  }
+}
+
+@function parseNum($value, $float: false) {
+  @if valid($value) {
+    //
+    $value: trim($value);
+
+    $negative: false;
+
+    //
+    @if startsWith($value, "-") {
+      $negative: true;
+      $value: slice($value, 2);
+      //
+    } @else if startsWith($value, "+") {
+      //
+      $value: slice($value, 2);
+    }
+
+    $dot: getIndex($value, ".");
+    $int: $value;
+    $frac: "";
+
+    @if $dot {
+      $int: slice($value, 1, $dot);
+      $frac: slice($value, $dot + 1);
+    }
+
+    $digits: "0123456789";
+    $result: 0;
+
+    //
+    @if $int != "" {
+      //
+      @for $i from 1 through len($int) {
+        //
+        $char: slice($int, $i, $i + 1);
+        $digit: getIndex($digits, $char);
+
+        @if $digit == null and not ($float and $dot) {
+          @return $result;
+        }
+
+        $result: $result * 10 + ($digit - 1);
+      }
+    }
+
+    //
+    @if $float and $frac != "" {
+      //
+      $place: 0.1;
+
+      @for $i from 1 through len($frac) {
+        //
+        $char: slice($frac, $i, $i + 1);
+        $digit: getIndex($digits, $char);
+
+        @if $digit == null {
+          @return $result;
+        }
+
+        $result: $result + ($digit - 1) * $place;
+        $place: math.div($place, 10);
+      }
+    }
+
+    //
+    @return if(sass($negative): -$result; else: $result);
+  }
+}

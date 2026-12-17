@@ -1,0 +1,42 @@
+$config: (
+  scales: (
+    "50",
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "950"
+  ),
+
+  defaultScale: "500",
+  defaultSolidHoverScale: "600",
+  defaultSelectedScale: "600",
+  defaultSelectedHoverScale: "700",
+
+  category: (
+    brand: (
+      primary: "orange",
+      secondary: "green",
+      accent: "blue",
+      base: "slate"
+    ),
+
+    semantic: (
+      success: "emerald",
+      info: "sky",
+      warn: "amber",
+      danger: "red"
+    )
+  ),
+
+  // NOTE: default `*-fg` color is white and `*-fg-alt` color is black, set boolean to interchange.
+  categoryFgInvert: (),
+
+  // NOTE: extend/override the default config
+  extend: ()
+);

@@ -1,0 +1,209 @@
+/*
+
+Shilp CSS Motion System
+
+purpose:
+provide timing functions, transition groups, and animation keyframes used by
+motion utilities.
+
+this file enables composable animations through CSS variables. utilities update
+animation state variables while shared keyframes generate the final animation.
+
+includes:
+- timing function variables.
+- transition property groups.
+- enter / exit animation system.
+- animation presets.
+
+customization:
+override variables in your own styles to change behavior globally.
+
+*/
+
+/* ============================================================================================= */
+
+@use "shilpcss" as *;
+
+/* ============================================================================================= */
+
+$motionDuration: getSystemConfig("motion-duration");
+$motionFlow: getSystemConfig("motion-flow");
+
+/* ================================================================================================
+	BASE VARIABLES - HTML, HOST
+================================================================================================ */
+
+/* define CSS variables with optional value or standalone variables. */
+html,
+:host {
+  /* */
+
+  /* ==============================================================================================
+		TIMING FUNCTIONS
+	============================================================================================== */
+
+  --ease: cubic-bezier(0.7, 0.3, 0.5, 0.8);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-warp: cubic-bezier(0.9, 0.15, 0.1, 0.9);
+  --ease-pulse: cubic-bezier(0.4, 0, 0.6, 1);
+  --ease-linear: cubic-bezier(0, 0, 1, 1);
+
+  /* ==============================================================================================
+		TRANSITION PROPERTIES
+	============================================================================================== */
+
+  /* colors */
+  --trnst-clrs: color, background-color, border-color, text-decoration-color, fill, stroke;
+  /* filters */
+  --trnst-fltrs: filter, -webkit-backdrop-filter, backdrop-filter;
+  /* animate */
+  --trnst-anmt: transform, opacity, rotate, translate, scale, width, height;
+
+  /* ==============================================================================================
+		ANIMATION
+	============================================================================================== */
+
+  /* enter */
+  --entr-opct: 1;
+  --entr-scl: 1;
+  --entr-rtt: 0deg;
+  --entr-mv-x: 0;
+  --entr-mv-y: 0;
+  /* exit */
+  --ext-opct: 1;
+  --ext-scl: 1;
+  --ext-rtt: 0deg;
+  --ext-mv-x: 0;
+  --ext-mv-y: 0;
+}
+
+/*
+  disable transitions and animations during theme changes to prevent visual glitches and ensure all UI elements switch instantly and consistently.
+  normal animations and transitions remain unaffected during regular interactions.
+*/
+:is(html, :host).theme-switching,
+:is(html, :host).theme-switching *,
+:is(html, :host).theme-switching *::before,
+:is(html, :host).theme-switching *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* ================================================================================================
+	COMPOSITION VARIABLES - GLOBAL
+================================================================================================ */
+
+/* define CSS variables composition or variable depends on other variables. */
+*,
+*::before,
+*::after {
+  /* */
+
+  /* ==============================================================================================
+    TRANSITION
+  ============================================================================================== */
+
+  /* properties */
+  --trnst-pprts: var(--trnst-clrs), box-shadow, text-shadow, var(--trnst-anmt), var(--trnst-fltrs);
+
+  transition-duration: #{$motionDuration};
+
+  @include phase("flow-#{$motionFlow}");
+
+  /* ==============================================================================================
+    ANIMATION
+  ============================================================================================== */
+
+  animation-duration: #{$motionDuration};
+
+  @include animate("flow-#{$motionFlow}");
+}
+
+/* ================================================================================================
+	ENTER / EXIT ANIMATION KEYFRAMES
+================================================================================================ */
+
+@keyframes enter {
+  from {
+    opacity: var(--entr-opct);
+    translate: var(--entr-mv-x) var(--entr-mv-y) 0;
+    scale: var(--entr-scl) var(--entr-scl) var(--entr-scl);
+    rotate: calc(var(--entr-rtt) * var(--dir));
+  }
+}
+
+@keyframes exit {
+  to {
+    opacity: var(--ext-opct);
+    translate: var(--ext-mv-x) var(--ext-mv-y) 0;
+    scale: var(--ext-scl) var(--ext-scl) var(--ext-scl);
+    rotate: calc(var(--ext-rtt) * var(--dir));
+  }
+}
+
+/* ================================================================================================
+	ANIMATION PRESET KEYFRAMES
+================================================================================================ */
+
+@keyframes bounce {
+  from,
+  to {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shake {
+  from,
+  to {
+    transform: translateX(0);
+  }
+
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+
+  50% {
+    transform: rotate(3deg);
+  }
+}

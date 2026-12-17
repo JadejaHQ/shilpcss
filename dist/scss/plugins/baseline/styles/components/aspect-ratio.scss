@@ -1,0 +1,19 @@
+@use "shilpcss" as *;
+
+/* ============================================================================================= */
+
+.aspect-ratio {
+  @include layout("ratio-auto");
+  @include size("is-fit");
+  @include border("rounded");
+
+  @include for("childs-only") {
+    @include size("is-full");
+    @include border("rounded-inherit");
+  }
+
+  img,
+  video {
+    @include layout("object-fit-cover object-position-center");
+  }
+}

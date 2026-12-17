@@ -1,0 +1,28 @@
+@use "./components";
+@use "./properties";
+@use "./selectors";
+@use "./theme";
+
+/* ============================================================================================= */
+
+$default: (
+  components: (
+    properties: components.$properties,
+    configs: components.$configs
+  ),
+  properties: properties.$properties,
+  selectors: (
+    variants: selectors.$variants,
+    functions: selectors.$functions,
+    mixins: selectors.$mixins
+  ),
+  theme: theme.$theme,
+  inlineTheme: theme.$inlineTheme
+);
+
+/* ============================================================================================= */
+
+$plugin: (
+  name: "shilpcss",
+  extend: $default
+);

@@ -1,0 +1,196 @@
+@use "../utils/arr";
+@use "../utils/obj";
+@use "../utils/str";
+@use "../utils/type";
+
+@use "./values";
+
+/* ============================================================================================= */
+
+@function resolve($theme, $propertyConfig, $valuePath, $variant, $utilityStr, $utility) {
+  //
+  $customConfig: obj.get($utility, "config");
+  $propertyConfig: obj.merge($propertyConfig, $customConfig, $deep: true);
+
+  $propertyValue: null;
+  $customValue: obj.get($customConfig, "value");
+
+  @if $customValue {
+    $propertyValue: (
+      DEFAULT: $customValue
+    );
+  } @else {
+    $propertyValue: _getPropertyValues($theme, $propertyConfig);
+  }
+
+  $value: values.resolve(
+    $obj: $propertyValue,
+    $path: $valuePath,
+    $variant: $variant,
+    $resolve: obj.get($propertyConfig, "resolve"),
+    $raw: obj.get($propertyConfig, "rawValue"),
+    $fullPath: $utilityStr
+  );
+
+  @if not $value {
+    @error "invalid `#{$valuePath}` in `#{$utilityStr}`.";
+  }
+
+  $declaration: obj.get($propertyConfig, "property");
+
+  $value: str.trim($value);
+
+  // WARN: for negative value with `calc`, use `calc(value * -1)` as `-calc(value)` is invalid.
+  @if str.includes($declaration, "<n>calc(<v>") and obj.get($utility, "negative") {
+    $declaration: str.replace($declaration, "<n>calc(<v>", "calc(calc(<v> * -1)", $all: true);
+  }
+
+  $declaration: str.replace($declaration, "<v>", $value, $all: true);
+
+  $declaration: str.replace(
+    $declaration,
+    "<n>",
+    if(sass(obj.get($utility, "negative")): "-"; else: ""),
+    $all: true
+  );
+
+  $declaration: str.replace(
+    $declaration,
+    "<i>",
+    if(sass(obj.get($utility, "important")): " !important"; else: ""),
+    $all: true
+  );
+
+  $properties: ();
+
+  @each $item in str.split($declaration, ";") {
+    //
+    @if $item != "" and str.trim($item) != "" {
+      //
+      $item: str.trim($item);
+
+      $i: str.getIndex($item, ":");
+
+      $key: str.trim(str.slice($item, $end: $i));
+      $value: str.trim(str.slice($item, $i + 1));
+
+      $properties: obj.set($properties, $key, $value);
+    }
+  }
+
+  @return $properties;
+}
+
+@function _getPropertyValues($theme, $propertyConfig) {
+  //
+  @if not obj.has($propertyConfig, "values") and not obj.has($propertyConfig, "themeKey") {
+    @error "provide `values` and/or `themeKey` for `#{obj.get($propertyConfig, "property")}`.";
+  }
+
+  //
+  $propertyValues: ();
+
+  @if obj.get($propertyConfig, "property") != "<v>" {
+    $propertyValues: obj.get($theme, "global", $fullPath: "theme-global");
+  }
+
+  //
+  $themeKey: obj.get($propertyConfig, "themeKey");
+
+  @if $themeKey {
+    //
+    $themeValues: obj.get($theme, $themeKey, $fullPath: "theme-#{$themeKey}");
+
+    @if not $themeValues {
+      @error "invalid `themeKey: #{$themeKey},` provided for `property: #{obj.get($propertyConfig, "property")},`.";
+    }
+
+    $propertyValues: obj.merge($propertyValues, $themeValues, $deep: true);
+  }
+
+  //
+  $values: obj.get($propertyConfig, "values");
+
+  @if $values {
+    $propertyValues: obj.merge($propertyValues, $values, $deep: true);
+  }
+
+  //
+  @return $propertyValues;
+}
+
+@function resolveConfig($obj, $tokens, $i, $parent: null, $path: null) {
+  //
+  @if obj.valid($obj, arr.join($tokens)) {
+    //
+    @if not $path {
+      $path: arr.join($tokens);
+    }
+
+    // if the index is greater than the number of tokens, we have reached the end of the path.
+    // check for DEFAULT if the current object is a map, otherwise return the current value.
+    @if $i > arr.len($tokens) {
+      //
+      $current: $obj;
+      $parentFallback: false;
+
+      @while type.obj($current) and not obj.has($current, "property") {
+        //
+        $parentFallback: false;
+
+        $next: obj.get($current, "DEFAULT", $fullPath: $path);
+
+        // animate("rotate") → animate-DEFAULT-rotate, animate-rotate-*
+        @if not $next and $parent {
+          $next: obj.get($parent, "DEFAULT", $fullPath: $path);
+          $parentFallback: true;
+        }
+
+        @if not $next {
+          @error "invalid path `#{$path}`.";
+        }
+
+        $current: $next;
+      }
+
+      @if not type.obj($current) or not obj.has($current, "property") {
+        @error "property config not found for `#{$path}`.";
+      }
+
+      // animate("rotate") → animate-DEFAULT-rotate, animate-rotate-*
+      @if $parentFallback {
+        @return $current, arr.slice($tokens, $i - 1);
+      }
+
+      @return $current, arr.slice($tokens, $i + 1);
+    }
+
+    $token: arr.get($tokens, $i);
+    $next: obj.get($obj, $token, $fullPath: $path);
+
+    // exact match found, continue to the next token.
+    @if type.obj($next) {
+      //
+      @if obj.has($next, "property") {
+        @return $next, arr.slice($tokens, $i + 1);
+      }
+
+      @return resolveConfig($next, $tokens, $i + 1, $obj, $path: $path);
+    }
+
+    // exact match not found. try DEFAULT only if it's another object.
+    $default: obj.get($obj, "DEFAULT", $fullPath: $path);
+
+    @if type.obj($default) {
+      //
+      @if obj.has($default, "property") {
+        @return $default, arr.slice($tokens, $i);
+      }
+
+      // retry the SAME token inside DEFAULT
+      @return resolveConfig($default, $tokens, $i, $path: $path);
+    }
+
+    @error "invalid path `#{$path}`. no match found for `#{$token}`.";
+  }
+}

@@ -13,8 +13,8 @@ metadata:
 
 This skill is for developing the Shilp CSS library in this repository. Shilp CSS is currently
 distributed to application developers from the GitHub `beta` branch, not the npm registry; consumer
-setup is downstream work. For application-level usage help, use the separate Baseline consumer skill at
-`src/cli/skills/shilpcss-baseline/SKILL.md`.
+setup is downstream work. For application-level usage help, use the separate Baseline consumer skill
+at `src/cli/skills/shilpcss-baseline/SKILL.md`.
 
 Treat the current source, types, and package metadata as authoritative. Verify details there when
 behavior may have changed.
@@ -62,9 +62,9 @@ behavior may have changed.
 - Store color values as quoted `"L% C H"` strings. Capitalized `Oklch(...)` can bypass Sass
   validation when interpolating `theme(...)`; the CLI lowercases `Oklch` when purge or transform is
   enabled.
-- The Baseline animation stylesheet disables transitions and animations while
-  `theme-switching` is on `html` or a shadow host. Application code must add the class before
-  changing theme state and remove it after the updated theme renders.
+- The Baseline animation stylesheet disables transitions and animations while `theme-switching` is
+  on `html` or a shadow host. Application code must add the class before changing theme state and
+  remove it after the updated theme renders.
 - `obj.get()` uses native lookup by default (`$native: true`). To resolve paths through `DEFAULT`
   keys, pass `$native: false`. `getConfig()` and `getSystemConfig()` use native lookup by default;
   `getVar()` and `getVarKey()` enable Shilp lookup by default.

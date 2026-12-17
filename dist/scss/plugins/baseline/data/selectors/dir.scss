@@ -1,0 +1,19 @@
+$variants: (
+  rtl: (
+    // class on parent, style self
+    DEFAULT: ".rtl &",
+    // class on self, style on self
+    self: "&.rtl",
+    // class on parent or self, style on self
+    any: ".rtl &, &.rtl"
+  ),
+
+  ltr: (
+    // class on parent, style self
+    DEFAULT: ".ltr &",
+    // class on self, style on self
+    self: "&.ltr",
+    // class on parent or self, style on self
+    any: ".ltr &, &.ltr"
+  )
+);

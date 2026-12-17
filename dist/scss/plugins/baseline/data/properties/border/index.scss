@@ -1,0 +1,13 @@
+@use "./color";
+@use "./rounded";
+@use "./style";
+@use "./thick";
+
+/* ============================================================================================= */
+
+$properties: (
+  color: color.$properties,
+  rounded: rounded.$properties,
+  style: style.$properties,
+  thick: thick.$properties
+);

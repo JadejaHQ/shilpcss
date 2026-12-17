@@ -1,0 +1,108 @@
+@use "shilpcss/lib/utils/obj";
+
+/* ============================================================================================= */
+
+$utilities: (
+  // all sides
+  DEFAULT: "border-radius: <v><i>;",
+
+  // individual
+  tl: "border-top-left-radius: <v><i>;",
+  tr: "border-top-right-radius: <v><i>;",
+  br: "border-bottom-right-radius: <v><i>;",
+  bl: "border-bottom-left-radius: <v><i>;",
+
+  // group
+  top:
+    "\
+		border-top-left-radius: <v><i>;\
+		border-top-right-radius: <v><i>;\
+	",
+  left:
+    "\
+		border-top-left-radius: <v><i>;\
+		border-bottom-left-radius: <v><i>;\
+	",
+  bottom:
+    "\
+		border-bottom-left-radius: <v><i>;\
+		border-bottom-right-radius: <v><i>;\
+	",
+  right:
+    "\
+		border-top-right-radius: <v><i>;\
+		border-bottom-right-radius: <v><i>;\
+	",
+
+  // logical
+  ss: "border-start-start-radius: <v><i>;",
+  se: "border-start-end-radius: <v><i>;",
+  es: "border-end-start-radius: <v><i>;",
+  ee: "border-end-end-radius: <v><i>;",
+
+  // logical group
+  // NOTE:
+  // native(first): start = top, end = bottom
+  // native(last): start = left, end = right
+  //
+  //    SS   SE
+  //
+  //    ES   EE
+  //
+  //
+  // shilpcss(first): start = left, end = right
+  // shilpcss(last): start = top, end = bottom
+  //
+  //    SS   ES
+  //
+  //    SE   EE
+  //
+  start:
+    "\
+		border-start-start-radius: <v><i>;\
+		border-end-start-radius: <v><i>;\
+	",
+  end:
+    "\
+		border-start-end-radius: <v><i>;\
+		border-end-end-radius: <v><i>;\
+	"
+);
+
+/* ============================================================================================= */
+
+$properties: (
+  block: (
+    end: (
+      property:
+        "\
+        border-end-start-radius: <v><i>;\
+        border-end-end-radius: <v><i>;\
+      ",
+      resolve: "length",
+      themeKey: "radius"
+    ),
+
+    start: (
+      property:
+        "\
+        border-start-start-radius: <v><i>;\
+        border-start-end-radius: <v><i>;\
+      ",
+      resolve: "length",
+      themeKey: "radius"
+    )
+  )
+);
+
+@each $key, $value in $utilities {
+  $properties: obj.set(
+    $properties,
+    $key,
+    (
+      property: $value,
+      resolve: "length",
+      themeKey: "radius"
+    )
+  );
+}
