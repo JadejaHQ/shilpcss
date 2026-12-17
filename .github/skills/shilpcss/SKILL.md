@@ -5,15 +5,15 @@ description:
   implementation, examples, tests, package changes, documentation, debugging, or code review."
 user-invocable: true
 metadata:
-  version: 1.0.0-beta.0
+  version: 1.0.0-beta.1
   author: Pradipsinh Jadeja
 ---
 
 # Shilp CSS Contributor
 
-This skill is for developing the Shilp CSS library in this repository. Shilp CSS is the engine
-distributed to application developers as an npm package; consumer setup is downstream work. For
-application-level usage help, use the separate Baseline consumer skill at
+This skill is for developing the Shilp CSS library in this repository. Shilp CSS is currently
+distributed to application developers from the GitHub `beta` branch, not the npm registry; consumer
+setup is downstream work. For application-level usage help, use the separate Baseline consumer skill at
 `src/cli/skills/shilpcss-baseline/SKILL.md`.
 
 Treat the current source, types, and package metadata as authoritative. Verify details there when
@@ -27,8 +27,9 @@ behavior may have changed.
   data. The Baseline plugins are the official starting dataset.
 - Basic SCSS knowledge is required: syntax, nesting, `@use`, mixins and `@include`, functions, and
   arguments including optional arguments.
-- Consumers install the built npm package. This repository's `src/` is the library and CLI source,
-  not an application using the package.
+- Consumers install the built package with `JadejaHQ/shilpcss#beta`. Keep the built `dist` output
+  available on that branch. This repository's `src/` is the library and CLI source, not an
+  application using the package.
 
 ## Source map
 
@@ -61,6 +62,9 @@ behavior may have changed.
 - Store color values as quoted `"L% C H"` strings. Capitalized `Oklch(...)` can bypass Sass
   validation when interpolating `theme(...)`; the CLI lowercases `Oklch` when purge or transform is
   enabled.
+- The Baseline animation stylesheet disables transitions and animations while
+  `theme-switching` is on `html` or a shadow host. Application code must add the class before
+  changing theme state and remove it after the updated theme renders.
 - `obj.get()` uses native lookup by default (`$native: true`). To resolve paths through `DEFAULT`
   keys, pass `$native: false`. `getConfig()` and `getSystemConfig()` use native lookup by default;
   `getVar()` and `getVarKey()` enable Shilp lookup by default.

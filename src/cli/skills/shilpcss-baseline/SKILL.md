@@ -1,18 +1,19 @@
 ---
 name: shilpcss-baseline
 description:
-  "Use when helping application developers use Shilp CSS Baseline from npm: configure SCSS, use
+  "Use when helping application developers use Shilp CSS Baseline from the beta branch: configure SCSS, use
   Baseline plugins and mixins, integrate a framework, run the optimizer, or troubleshoot styles."
 user-invocable: true
 metadata:
-  version: 1.0.0-beta.0
+  version: 1.0.0-beta.1
   author: Pradipsinh Jadeja
 ---
 
 # Shilp CSS Baseline for Application Developers
 
-Help developers use the Shilp CSS npm package and its Baseline dataset in their own applications. Do
-not treat package consumers as contributors to the Shilp CSS repository.
+Help developers use Shilp CSS and its Baseline dataset in their own applications. The current beta
+build is installed from the GitHub `beta` branch, not the npm registry. Do not treat package
+consumers as contributors to the Shilp CSS repository.
 
 ## Start with the User's Context
 
@@ -50,7 +51,14 @@ When answering about a utility, selector, property, value, component, or theme:
 
 ## Installation and Setup
 
-Install `shilpcss` and the framework's Sass compiler, `sass-embedded`. Shilp CSS installs its
+For pnpm, install the current beta build and the framework's Sass compiler:
+
+```sh
+pnpm add -D JadejaHQ/shilpcss#beta sass-embedded
+```
+
+The beta branch contains the built `dist` package. Git dependencies are pinned to a resolved commit
+in the lockfile, so update the dependency to pick up a newer beta build. Shilp CSS installs its
 optimizer runtime dependencies automatically. If the Vite config selects
 `transformer: "lightningcss"`, install `lightningcss` directly for Vite as well.
 
@@ -81,6 +89,10 @@ Use the framework examples as references and tailor their output paths to the us
 - Keep full, statically visible class names when PurgeCSS is enabled. Include the relevant built
   HTML and JavaScript in the optimizer's `shilpConfig.content` glob; avoid dynamically concatenating
   class names.
+- During a runtime theme change, temporarily add `theme-switching` to `document.documentElement`
+  before changing the active theme selector, and remove it after the new theme has rendered. The
+  Baseline animation stylesheet disables transitions and animations on that root and its
+  descendants. For a shadow root, use its host; adding the class only to `body` does not activate it.
 
 ### Custom Config Values
 

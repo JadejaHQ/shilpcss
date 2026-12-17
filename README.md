@@ -24,7 +24,7 @@ Shilp CSS provides skills for application developers and contributors.
 
 The
 [Shilp CSS Baseline skill](https://github.com/JadejaHQ/shilpcss/blob/main/src/cli/skills/shilpcss-baseline/SKILL.md)
-helps coding agents use the npm package. Set `shilpConfig.skills.destination` and
+helps coding agents use Shilp CSS in applications. Set `shilpConfig.skills.destination` and
 `shilpConfig.skills.pick` in your config, then use:
 
 ```sh
@@ -127,12 +127,14 @@ The steps below configure the official Baseline plugins and the optional optimiz
 ### 1. Install
 
 ```sh
-pnpm add -D shilpcss sass-embedded
+pnpm add -D JadejaHQ/shilpcss#beta sass-embedded
 ```
 
-Shilp CSS installs the optimizer's runtime dependencies automatically. The Vite example also
-installs `lightningcss` directly because its Vite config selects Lightning CSS as the CSS
-transformer; see
+Shilp CSS is currently installed from the GitHub `beta` branch, not the npm registry. The branch
+contains the built `dist` package. The package manager lockfile pins the resolved commit; update the
+Git dependency to move to a newer beta build. Shilp CSS installs the optimizer's runtime
+dependencies automatically. The Vite example also installs `lightningcss` directly because its Vite
+config selects Lightning CSS as the CSS transformer; see
 [`examples/vite/package.json`](https://github.com/JadejaHQ/shilpcss/blob/main/examples/vite/package.json).
 
 ### 2. Configure the styles
@@ -251,6 +253,13 @@ The main stylesheet has two jobs:
   @include meta.load-css("shilpcss/plugins/baseline/styles/utilities");
 }
 ```
+
+During a runtime theme change, temporarily add `theme-switching` to the document root
+(`document.documentElement`) before changing your app's active theme class or attribute. Keep it
+through the render that applies the new theme, then remove it. The Baseline animation stylesheet
+disables transitions and animations on `html.theme-switching` (and its descendants and
+pseudo-elements), preventing foreground and page colors from transitioning out of sync. For a shadow
+root, put the class on its host; adding it only to `body` does not activate this behavior.
 
 ### 4. Configure the optimizer
 
