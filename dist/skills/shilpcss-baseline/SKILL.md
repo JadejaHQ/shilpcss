@@ -6,7 +6,7 @@ description:
   styles."
 user-invocable: true
 metadata:
-  version: 1.0.0-beta.1
+  version: 1.0.0-beta.2
   author: Pradipsinh Jadeja
 ---
 
@@ -55,7 +55,7 @@ When answering about a utility, selector, property, value, component, or theme:
 For pnpm, install the current beta build and the framework's Sass compiler:
 
 ```sh
-pnpm add -D JadejaHQ/shilpcss#beta sass-embedded
+pnpm add -D github:JadejaHQ/shilpcss#beta sass-embedded
 ```
 
 The beta branch contains the built `dist` package. Git dependencies are pinned to a resolved commit
