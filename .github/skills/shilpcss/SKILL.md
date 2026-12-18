@@ -27,9 +27,9 @@ behavior may have changed.
   data. The Baseline plugins are the official starting dataset.
 - Basic SCSS knowledge is required: syntax, nesting, `@use`, mixins and `@include`, functions, and
   arguments including optional arguments.
-- Consumers install the built package with `github:JadejaHQ/shilpcss#v1.0.0-beta.3`. Keep the built `dist`
-  output available on that branch. This repository's `src/` is the library and CLI source, not an
-  application using the package.
+- Consumers install the built package with `github:JadejaHQ/shilpcss#v1.0.0-beta.3`. Keep the built
+  `dist` output available on that branch. This repository's `src/` is the library and CLI source,
+  not an application using the package.
 - Keep every Shilp CSS release-version reference in sync with `package.json`, including skill
   metadata, GitHub install refs, and documentation or examples. Consumers install from GitHub rather
   than npm, so changing the version or publishing a new ref does not automatically update an
