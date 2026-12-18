@@ -127,7 +127,7 @@ The steps below configure the official Baseline plugins and the optional optimiz
 ### 1. Install
 
 ```sh
-pnpm add -D github:JadejaHQ/shilpcss#beta sass-embedded
+pnpm add -D github:JadejaHQ/shilpcss#v1.0.0-beta.3 sass-embedded
 ```
 
 Shilp CSS is currently installed from the GitHub `beta` branch, not the npm registry. The branch
