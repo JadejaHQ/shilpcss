@@ -111,10 +111,17 @@ body * {
 
     This style creates a separate stacking context for your application’s `#root` element. This way, popups always appear above the page contents, and any `z-index` property in your styles won’t interfere with them.
   */
-  isolation: isolate;
+  @include layout("isolate");
 
-  width: 100%;
-  height: 100%;
+  @include size("is-full");
+  @include space("gap-0");
+}
+
+/* cover available space in successive layout containers */
+.layout {
+  @include layout("overflow-hidden");
+  @include size("is-full");
+  @include space("gap-0");
 }
 
 /*
@@ -234,14 +241,21 @@ span {
 }
 
 /* ================================================================================================
-	DEFAULT CODE FONTS
+	DEFAULT TEXT STYLES
 ================================================================================================ */
 
+/* set default font family */
 code,
 kbd,
 samp,
 pre {
   @include text("font-code");
+}
+
+/* cut text at the end of the line and add an ellipsis */
+.truncate {
+  @include layout("overflow-hidden");
+  @include text("space-nowrap overflow-ellipsis");
 }
 
 /* ================================================================================================

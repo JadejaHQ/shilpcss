@@ -23,7 +23,7 @@ $variants: (
 
   // `inert` attribute
   frozen: (
-      DEFAULT: "[inert] &",
-      self: "&[inert]"
-    )
+    DEFAULT: "[inert] &",
+    self: "&[inert]"
+  )
 );

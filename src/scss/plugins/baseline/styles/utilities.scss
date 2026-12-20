@@ -39,17 +39,3 @@ override in your own styles to change behavior globally.
 .expand {
   @include flex("expand");
 }
-
-.layout {
-  @include layout("overflow-hidden");
-  @include size("is-full");
-  @include space("gap-0");
-}
-
-/* ============================================================================================= */
-
-.truncate {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}

@@ -11,16 +11,16 @@ $properties: (
 
   // text-area
   resize: (
-      property: "resize: <v><i>;",
-      values: (
-        none: "none",
-        DEFAULT: "both",
-        x: "horizontal",
-        y: "vertical",
-        block: "block",
-        inline: "inline"
-      )
-    ),
+    property: "resize: <v><i>;",
+    values: (
+      none: "none",
+      DEFAULT: "both",
+      x: "horizontal",
+      y: "vertical",
+      block: "block",
+      inline: "inline"
+    )
+  ),
 
   skin: (
     property: "appearance: <v><i>;",

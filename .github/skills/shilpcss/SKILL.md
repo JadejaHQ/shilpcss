@@ -5,8 +5,9 @@ description:
   implementation, examples, tests, package changes, documentation, debugging, or code review."
 user-invocable: true
 metadata:
-  version: 1.0.0-beta.3
   author: Pradipsinh Jadeja
+  version: 1.0.0-beta.4
+  source: https://github.com/JadejaHQ/shilpcss/blob/main/.github/skills/shilpcss/SKILL.md
 ---
 
 # Shilp CSS Contributor
@@ -19,17 +20,24 @@ at `src/cli/skills/shilpcss-baseline/SKILL.md`.
 Treat the current source, types, and package metadata as authoritative. Verify details there when
 behavior may have changed.
 
+Use [`README.md`](../../../README.md) for additional context.
+
 ## Project model
 
+- Shilp CSS is distributed to application developers from the GitHub `beta` branch, not the npm
+  registry. Release updates require the GitHub tag/ref/build to be kept in sync.
 - Shilp CSS is an intent-first styling engine built with SCSS. Check `package.json` for its current
   release version and runtime requirements.
 - The engine provides styling logic. Plugins provide property, value, selector, component, and theme
   data. The Baseline plugins are the official starting dataset.
 - Basic SCSS knowledge is required: syntax, nesting, `@use`, mixins and `@include`, functions, and
   arguments including optional arguments.
-- Consumers install the built package with `github:JadejaHQ/shilpcss#v1.0.0-beta.3`. Keep the built `dist`
-  output available on that branch. This repository's `src/` is the library and CLI source, not an
-  application using the package.
+- The browser target follows Baseline Widely Available: Chrome `119`, Edge `119`, Firefox `128`, and
+  Safari `17.5`. Lightning CSS transforms supported syntax and prefixes, but cannot add missing browser
+  support. Preserve the README's Safari caveats for `::selection`, `inert`, and frozen/state selectors.
+- Consumers install the built package with `github:JadejaHQ/shilpcss#v1.0.0-beta.4`. Keep the built
+  `dist` output available on that branch. This repository's `src/` is the library and CLI source,
+  not an application using the package.
 - Keep every Shilp CSS release-version reference in sync with `package.json`, including skill
   metadata, GitHub install refs, and documentation or examples. Consumers install from GitHub rather
   than npm, so changing the version or publishing a new ref does not automatically update an
@@ -70,6 +78,12 @@ behavior may have changed.
 - The Baseline animation stylesheet disables transitions and animations while `theme-switching` is
   on `html` or a shadow host. Application code must add the class before changing theme state and
   remove it after the updated theme renders.
+- Baseline layout defaults use a viewport meta tag, `position: fixed` with `inset: 0` on `html`,
+  `100%` width and height on `body`, and `100dvh` only as an application override for dynamic-height
+  layouts. Safe-area insets require `env(...)` values. Writing modes use `rtl`/`ltr` classes and
+  matching `dir` attributes. Reduced motion, `:focus-visible`, and `@media (hover: hover)` behavior belong
+  to the default styles, not application specificity rules.
+- Baseline default styles define `16px = 1rem`, and make `body` and descendants flex layouts.
 - `obj.get()` uses native lookup by default (`$native: true`). To resolve paths through `DEFAULT`
   keys, pass `$native: false`. `getConfig()` and `getSystemConfig()` use native lookup by default;
   `getVar()` and `getVarKey()` enable Shilp lookup by default.
@@ -81,7 +95,9 @@ behavior may have changed.
   build output. In this repository, use an example application or an isolated fixture when testing
   optimizer behavior.
 - `shilpcss skills install --config <path>` is also a consumer command. It copies selected packaged
-  skills to the destination configured by the application.
+  skills to the absolute destination configured by the application; the destination folder must exist.
+  Matching files are replaced, unselected folders are untouched, and missing or empty selections do
+  nothing. Neither skills command runs the optimizer.
 - `shilpcss skills list` lists the available skills and their latest version. It does not validate
   the skills' contents or the application's SCSS usage.
 - When changing CLI behavior, follow the current structure: `src/cli/lib/config.ts` loads the config
@@ -102,7 +118,7 @@ behavior may have changed.
   task-scoped changes.
 - Preserve meaningful comments and upstream documentation links; they often explain behavior or
   limitations.
-- Keep consumer examples representative of installed npm usage. Do not silently convert their
+- Keep consumer examples representative of installed GitHub beta branch usage. Do not silently convert their
   package dependencies to local or workspace dependencies.
 - Root checks are `pnpm check` and `pnpm build`. Run focused checks appropriate to the change;
   report unrun or blocked checks plainly.

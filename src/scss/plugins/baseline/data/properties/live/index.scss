@@ -55,33 +55,33 @@ $properties: (
 
       // zoom
       zoom: (
-          in: "zoom-in",
-          out: "zoom-out"
-        ),
+        in: "zoom-in",
+        out: "zoom-out"
+      ),
 
       // resize
       resize: (
-          col: "col-resize",
-          row: "row-resize",
-          top: (
-            DEFAULT: "n-resize",
-            right: "ne-resize",
-            left: "nw-resize"
-          ),
-          bottom: (
-            DEFAULT: "s-resize",
-            right: "se-resize",
-            left: "sw-resize"
-          ),
-          right: "e-resize",
-          left: "w-resize",
-          y: "ns-resize",
-          x: "ew-resize",
-          diagonal: (
-            forward: "nesw-resize",
-            backward: "nwse-resize"
-          )
+        col: "col-resize",
+        row: "row-resize",
+        top: (
+          DEFAULT: "n-resize",
+          right: "ne-resize",
+          left: "nw-resize"
+        ),
+        bottom: (
+          DEFAULT: "s-resize",
+          right: "se-resize",
+          left: "sw-resize"
+        ),
+        right: "e-resize",
+        left: "w-resize",
+        y: "ns-resize",
+        x: "ew-resize",
+        diagonal: (
+          forward: "nesw-resize",
+          backward: "nwse-resize"
         )
+      )
     )
   ),
 
@@ -225,7 +225,7 @@ $properties: (
               start: "start",
               center: "center",
               end: "end",
-              none: "none",
+              none: "none"
               // can add two values here for x and y
               // https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-snap-align#syntax
             )

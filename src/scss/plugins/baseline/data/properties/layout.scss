@@ -9,32 +9,32 @@ $properties: (
 
       // inline
       inline: (
-          DEFAULT: "inline",
-          block: "inline-block",
-          flex: "inline-flex",
-          grid: "inline-grid",
-          table: "inline-table"
-        ),
+        DEFAULT: "inline",
+        block: "inline-block",
+        flex: "inline-flex",
+        grid: "inline-grid",
+        table: "inline-table"
+      ),
 
       // table
       table: (
-          DEFAULT: "table",
-          head: "table-header-group",
-          body: "table-row-group",
-          footer: "table-footer-group",
-          row: "table-row",
-          column: (
-            DEFAULT: "table-column",
-            group: "table-column-group"
-          ),
-          cell: "table-cell",
-          caption: "table-caption"
+        DEFAULT: "table",
+        head: "table-header-group",
+        body: "table-row-group",
+        footer: "table-footer-group",
+        row: "table-row",
+        column: (
+          DEFAULT: "table-column",
+          group: "table-column-group"
         ),
+        cell: "table-cell",
+        caption: "table-caption"
+      ),
 
       // list
       list: (
-          item: "list-item"
-        )
+        item: "list-item"
+      )
     )
   ),
 

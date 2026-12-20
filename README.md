@@ -2,6 +2,8 @@
 
 _An intent-first styling engine._
 
+<br />
+
 ## Project Overview
 
 Shilp CSS has three main parts:
@@ -10,11 +12,15 @@ Shilp CSS has three main parts:
 - **Plugins:** Add property, value, selector, and component data for those APIs.
 - **Optimization CLI:** Optionally optimize compiled CSS after your framework build.
 
+<br />
+
 ## README Scope
 
 - **Purpose:** Introduce the project and provide a practical trial setup.
 - **Reference:** This is not a complete API reference. Use the examples and source for more detail.
 - **Future documentation:** A full documentation site depends on community interest.
+
+<br />
 
 ## AI Agent Skills
 
@@ -43,6 +49,8 @@ The
 [contributor skill](https://github.com/JadejaHQ/shilpcss/blob/main/.github/skills/shilpcss/SKILL.md)
 covers this repository's source and development conventions.
 
+<br />
+
 ## Before You Start
 
 - **Basic SCSS is required.** Know the syntax, nested rules, `@use`, mixins with `@include`,
@@ -55,6 +63,8 @@ covers this repository's source and development conventions.
 - **HMR can be slow**, especially on lower-end hardware.
 - **Browser limitations:** Check [Browser Compatibility](#browser-compatibility) before relying on
   affected features.
+
+<br />
 
 ## Contents
 
@@ -73,6 +83,8 @@ covers this repository's source and development conventions.
 - [Examples](#examples)
 - [Contributing](#contributing)
 - [License](#license)
+
+<br />
 
 ## Quick Look
 
@@ -93,6 +105,8 @@ You write normal SCSS selectors and use mixins to express styling intent:
 
 The core engine has no built-in design dataset. The official Baseline plugins provide the common
 properties, values, selectors, and styles used in the setup below.
+
+<br />
 
 ## Browser Compatibility
 
@@ -120,6 +134,8 @@ Some of known Safari limitations:
 - Page search (`Cmd+F`) may not work with the `inert` attribute or
   `@include for("state-frozen") { ... }`.
 
+<br />
+
 ## Setup
 
 The steps below configure the official Baseline plugins and the optional optimization CLI.
@@ -127,7 +143,7 @@ The steps below configure the official Baseline plugins and the optional optimiz
 ### 1. Install
 
 ```sh
-pnpm add -D github:JadejaHQ/shilpcss#v1.0.0-beta.3 sass-embedded
+pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.4" sass-embedded
 ```
 
 Shilp CSS is currently installed from the GitHub `beta` branch, not the npm registry. The branch
@@ -205,11 +221,15 @@ The main stylesheet has two jobs:
 
 @use "sass:meta";
 
+/* ========================================================== */
+
 @use "./shilp.system" as shilpSystem;
 
 @use "shilpcss/config/system" with (
   $config: shilpSystem.$config
 );
+
+/* ========================================================== */
 
 @use "./shilp.data" as shilpData;
 
@@ -217,7 +237,11 @@ The main stylesheet has two jobs:
   $config: shilpData.$config
 );
 
+/* ========================================================== */
+
 @layer reset, colors, vars, base, animate, components, layout, app, utilities;
+
+/* ========================================================== */
 
 @layer reset {
   @include meta.load-css("shilpcss/plugins/baseline/styles/reset.css");
@@ -244,22 +268,20 @@ The main stylesheet has two jobs:
   @include meta.load-css("shilpcss/plugins/baseline/styles/components");
 }
 
-// Add project styles in these layers as needed.
-// @layer layout { @include meta.load-css("./layout"); }
+// Add project layout styles in this layers as needed.
+// @layer layout {
+//   @include meta.load-css("./layout");
+// }
 
-// @layer app { @include meta.load-css("./app"); }
+// Add project app styles in this layers as needed.
+// @layer app {
+//   @include meta.load-css("./app");
+// }
 
 @layer utilities {
   @include meta.load-css("shilpcss/plugins/baseline/styles/utilities");
 }
 ```
-
-During a runtime theme change, temporarily add `theme-switching` to the document root
-(`document.documentElement`) before changing your app's active theme class or attribute. Keep it
-through the render that applies the new theme, then remove it. The Baseline animation stylesheet
-disables transitions and animations on `html.theme-switching` (and its descendants and
-pseudo-elements), preventing foreground and page colors from transitioning out of sync. For a shadow
-root, put the class on its host; adding it only to `body` does not activate this behavior.
 
 ### 4. Configure the optimizer
 
@@ -413,7 +435,9 @@ const nextConfig = {
 export default nextConfig;
 ```
 
-### 7. Write Shilp CSS
+<br />
+
+## Writing Shilp CSS
 
 Import Shilp CSS in each SCSS file that uses its mixins or functions. Keep the normal selector
 structure, then describe the styles through mixin arguments:
@@ -440,7 +464,7 @@ structure, then describe the styles through mixin arguments:
     @include bg("color-primary");
     @include text("color-primary-fg");
 
-    @include for("aria", "disabled") {
+    @include for("aria-disabled") {
       @include live("events-none");
       @include layout("opacity-60");
     }
@@ -458,6 +482,8 @@ structure, then describe the styles through mixin arguments:
 }
 ```
 
+### Mixin Syntax
+
 The mixin syntax has a few separate parts:
 
 - **Named mixins:** The mixin name selects the intent (`flex`, `text`). Pass utility values in its
@@ -470,8 +496,100 @@ The mixin syntax has a few separate parts:
   `screen` and `parent`, not an exhaustive list of `use()` behavior.
 - **More APIs:** See [Mixins, Functions, and Modules](#mixins-functions-and-modules).
 
-**PurgeCSS:** Include your built HTML and JavaScript in its content paths. Avoid runtime-generated
-class names that are absent from those files. NO DYNAMIC CLASS STRING CONCATENATION.
+### Viewport & Mobile Layout
+
+Make sure the viewport meta tag is included in the document's `<head>`:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+```
+
+Shilp CSS uses `position: fixed` with `inset: 0` on the `<html>` element, and `<body>` occupy `100%`
+of the available width and height. This establishes a viewport-sized layout foundation, allowing
+subsequent child elements to use the available space without having to manage viewport positioning
+themselves.
+
+This approach also helps minimize unwanted layout shifts caused by mobile browser UI changes during
+scrolling.
+
+For layouts that need to adapt dynamically to changes in the viewport height, you can override the
+default sizing with `100dvh`.
+
+**Note**: Safe-area insets are not automatically handled by this setup. If your content extends into
+areas around device notches or home indicators, account for them using CSS environment variables
+such as `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)` in property values and use with
+`calc` function.
+
+### Theme Switching
+
+Shilp CSS uses class based approach for theming by default. add `dark` or `light` class on `html`
+element.
+
+During a runtime theme change, temporarily add `theme-switching` to the `html` element
+(`document.documentElement`) before changing your app's active theme class or attribute. Keep it
+through the render that applies the new theme, then remove it.
+
+The Baseline animation stylesheet disables transitions and animations on `html.theme-switching`
+(_and its descendants and pseudo-elements_), preventing foreground elements and background page
+colors from transitioning out of sync.
+
+For a shadow root, put the class on its host; adding it only to `html` does not activate this
+behavior.
+
+```js
+export const toggleTheme = (theme) => {
+  const html = document.documentElement;
+
+  html.classList.remove("light", "dark");
+  html.classList.add("theme-switching", theme);
+
+  // remove temporary class in next frame
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      html.classList.remove("theme-switching");
+    });
+  });
+};
+```
+
+### Writing Mode: RTL & LTR
+
+Shilp CSS uses a **class-based approach** to handle writing modes by default. Simply add the `rtl`
+or `ltr` class to the `<html>` element along with the corresponding `dir="rtl"` or `dir="ltr"`
+attribute.
+
+```scss
+@include for("dir-rtl") {
+  // RTL-specific styles
+}
+
+@include for("dir-ltr") {
+  // LTR-specific styles
+}
+```
+
+### Reduced Motion
+
+Shilp CSS automatically handles **duration**, **delay**, **iteration count**, and **scroll
+behavior** based on the user's `reduced-motion` preference. This allows you to use **animations**
+and **transitions** safely without worrying about respecting individual motion preferences.
+
+### Focus & Hover States
+
+Shilp CSS applies **focus styles only for keyboard** interactions using `:focus-visible`, rendering
+an `outline`.
+
+Hover styles are applied using `@media (hover: hover)`, ensuring they work only on devices that
+support actual hover interactions and are ignored on touchscreens.
+
+### Purge CSS
+
+Include your built HTML and JavaScript in `shilpConfig.content`.
+
+🚨 Avoid dynamic class name concatenation. Always use complete, static class names in your code. So,
+PurgeCSS can detect and retain them during optimization process.
+
+<br />
 
 ## Architecture
 
@@ -560,6 +678,8 @@ Quote CSS string values, including `content` and Unicode `list-style-type`, for 
 For a custom URL value, use Sass interpolation: `url(#{"/assets/icon.svg"})`. Prefer a public-root
 path or a remote URL; relative asset paths may be inlined by your bundler as data URLs.
 
+<br />
+
 ## Official Plugins and Default Styles
 
 - [Baseline System Plugin](https://github.com/JadejaHQ/shilpcss/tree/main/src/scss/plugins/baseline/system)
@@ -570,6 +690,8 @@ The default styles establish these base behaviors:
 
 - `16px = 1rem`.
 - `body` and its descendants use flex layout by default.
+
+<br />
 
 ## Mixins, Functions, and Modules
 
@@ -599,6 +721,8 @@ Shilp CSS also includes wrappers around selected
 - [String](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/lib/utils/str.scss)
 - [Type Checker](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/lib/utils/type.scss)
 
+<br />
+
 ## CLI
 
 The CLI runs after your framework build. Depending on your config, it can:
@@ -613,19 +737,27 @@ Compression has two separate considerations:
 - **Serving files:** Saving `.gz` and `.br` files does not enable HTTP compression. Configure your
   server or CDN to serve them. Set `compression.saveFiles` to `true` to generate the files.
 
+<br />
+
 ## Examples
 
 See the [Vite and Next.js setup examples](https://github.com/JadejaHQ/shilpcss/tree/main/examples).
+
+<br />
 
 ## Contributing
 
 If you plan to contribute, contact the email listed in `package.json` before starting work.
 
+<br />
+
 ## License
 
 [MIT License](https://github.com/JadejaHQ/shilpcss/blob/main/LICENSE)
 
+<br />
+
 ---
 
-Thank you for spending time with Shilp CSS. To every developer and AI assistant who reads this page:
-your time and consideration are sincerely appreciated. :)
+Thank you for spending time with Shilp CSS. To every developer and AI assistant/agent who reads this
+page: your time, tokens and consideration are sincerely appreciated. :)

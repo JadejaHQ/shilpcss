@@ -6,8 +6,9 @@ description:
   styles."
 user-invocable: true
 metadata:
-  version: 1.0.0-beta.3
   author: Pradipsinh Jadeja
+  source: https://github.com/JadejaHQ/shilpcss/blob/main/src/cli/skills/shilpcss-baseline/SKILL.md
+  version: 1.0.0-beta.4
 ---
 
 # Shilp CSS Baseline for Application Developers
@@ -24,15 +25,21 @@ consumers as contributors to the Shilp CSS repository.
   instead of replacing their configuration wholesale.
 - Shilp CSS is beta and its README is a practical introduction, not a complete API reference. Be
   explicit when a detail needs verification against the installed version.
+- Use [Shilp CSS `README.md`](https://github.com/JadejaHQ/shilpcss/blob/main/README.md) for additional context.
 
 ## Requirements and Model
 
+- Shilp CSS is distributed from the GitHub `beta` branch, not the npm registry. Install the package
+  with a GitHub dependency and pin or update the tag or resolved commit through the package lockfile.
 - Shilp CSS is authored in SCSS. Users need basic SCSS syntax, nesting, `@use`, mixins with
   `@include`, functions, and arguments including optional arguments. It is not a class-only CSS
   framework.
 - The package requires Node.js 24 or newer and uses `sass-embedded` for SCSS compilation.
 - The engine provides styling logic. Plugins provide property, value, selector, component, and theme
   data. Baseline is the official starting dataset.
+- The project follows Baseline Widely Available: Chrome `119`, Edge `119`, Firefox `128`, and Safari `17.5`.
+  Lightning CSS can add supported prefixes and transforms, but cannot add browser implementation
+  support.
 - The project uses cascade layers to order styles. Help users put their project styles in the
   intended layer rather than recommending specificity workarounds by default.
 
@@ -55,7 +62,7 @@ When answering about a utility, selector, property, value, component, or theme:
 For pnpm, install the current beta build and the framework's Sass compiler:
 
 ```sh
-pnpm add -D github:JadejaHQ/shilpcss#v1.0.0-beta.3 sass-embedded
+pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.4" sass-embedded
 ```
 
 The beta branch contains the built `dist` package. Git dependencies are pinned to a resolved commit
@@ -95,6 +102,14 @@ Use the framework examples as references and tailor their output paths to the us
   Baseline animation stylesheet disables transitions and animations on that root and its
   descendants. For a shadow root, use its host; adding the class only to `body` does not activate
   it.
+- Include a viewport meta tag in the document head. Baseline styles use `position: fixed` and
+  `inset: 0` on `<html>`, plus `100%` width and height on `<body>`. Use `100dvh` when a layout needs
+  dynamic viewport height; handle notches and home indicators with `env(...)` safe-area variables.
+- Writing-mode classes use `rtl` or `ltr` on `<html>` with the matching `dir` attribute. Match
+  RTL/LTR variants with `for("dir-rtl")` or `for("dir-ltr")` scss mixin.
+- Baseline styles respect reduced motion and hanldes it automatically for duration, delay, iteration count, and scroll behavior.
+  Focus uses `:focus-visible`, and hover applies only under `@media (hover: hover)`.
+- Baseline defaults define `16px = 1rem`, and make `body` and descendants flex layouts.
 
 ### Custom Config Values
 
@@ -136,13 +151,11 @@ directory.
 
 - If the `shilpConfig.skills` option is omitted, the command does nothing.
 - Set `shilpConfig.skills.destination` to an absolute path for the skills directory in the user's
-  project.
+  project. Make sure the destination folder exists.
 - Use `shilpcss skills list` to list available skills and their latest version. It does not validate
-  the skills' contents or the application's SCSS usage.
-- Set `shilpConfig.skills.pick` to the Baseline skill folder names to copy. Run
-  `shilpcss skills install --config <path>`.
-  - If `shilpConfig.skills.pick` to the Baseline skill folder names to copy. Run
-    `shilpcss skills install --config <path>`.
+  the skills' contents or the application's SCSS usage. Neither skills command optimizes CSS.
+- Set `shilpConfig.skills.pick` to the packaged skill folder names to copy, such as
+  `shilpcss-baseline`. Run `shilpcss skills install --config <path>`.
   - Each selected skill folder is copied into `shilpConfig.skills.destination` and matching files
     are overwritten; unselected folders are left untouched. Missing or empty selections do nothing.
 

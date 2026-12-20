@@ -7,7 +7,9 @@ $properties: (
       min: "min-content",
       max: "max-content",
       fit: "fit-content",
-      screen: "100vh"
+      screen: "100vh",
+      dscreen: "100dvh",
+      stretch: "stretch"
     )
   ),
 
@@ -23,7 +25,8 @@ $properties: (
       values: (
         min: "min-content",
         max: "max-content",
-        fit: "fit-content"
+        fit: "fit-content",
+        stretch: "stretch"
       )
     ),
 
@@ -34,7 +37,8 @@ $properties: (
       values: (
         min: "min-content",
         max: "max-content",
-        fit: "fit-content"
+        fit: "fit-content",
+        stretch: "stretch"
       )
     ),
 
@@ -45,7 +49,8 @@ $properties: (
       values: (
         min: "min-content",
         max: "max-content",
-        fit: "fit-content"
+        fit: "fit-content",
+        stretch: "stretch"
       )
     )
   ),
@@ -62,7 +67,8 @@ $properties: (
       values: (
         min: "min-content",
         max: "max-content",
-        fit: "fit-content"
+        fit: "fit-content",
+        stretch: "stretch"
       )
     ),
 
@@ -73,7 +79,8 @@ $properties: (
       values: (
         min: "min-content",
         max: "max-content",
-        fit: "fit-content"
+        fit: "fit-content",
+        stretch: "stretch"
       )
     ),
 
@@ -85,7 +92,9 @@ $properties: (
         min: "min-content",
         max: "max-content",
         fit: "fit-content",
-        screen: "100vh"
+        screen: "100vh",
+        dscreen: "100dvh",
+        stretch: "stretch"
       )
     ),
 
@@ -96,7 +105,8 @@ $properties: (
       values: (
         min: "min-content",
         max: "max-content",
-        fit: "fit-content"
+        fit: "fit-content",
+        stretch: "stretch"
       )
     ),
 
@@ -109,6 +119,7 @@ $properties: (
         max: "max-content",
         fit: "fit-content",
         screen: "100vw",
+        dscreen: "100dvw",
         stretch: "stretch",
         xs: "320px",
         sm: "384px",
@@ -139,7 +150,8 @@ $properties: (
       values: (
         min: "min-content",
         max: "max-content",
-        fit: "fit-content"
+        fit: "fit-content",
+        stretch: "stretch"
       )
     ),
 
@@ -150,7 +162,8 @@ $properties: (
       values: (
         min: "min-content",
         max: "max-content",
-        fit: "fit-content"
+        fit: "fit-content",
+        stretch: "stretch"
       )
     ),
 
@@ -162,7 +175,9 @@ $properties: (
         min: "min-content",
         max: "max-content",
         fit: "fit-content",
-        screen: "100vh"
+        screen: "100vh",
+        dscreen: "100dvh",
+        stretch: "stretch"
       )
     ),
 
@@ -173,7 +188,8 @@ $properties: (
       values: (
         min: "min-content",
         max: "max-content",
-        fit: "fit-content"
+        fit: "fit-content",
+        stretch: "stretch"
       )
     ),
 
@@ -186,6 +202,7 @@ $properties: (
         max: "max-content",
         fit: "fit-content",
         screen: "100vw",
+        dscreen: "100dvw",
         stretch: "stretch",
         xs: "320px",
         sm: "384px",
@@ -213,6 +230,7 @@ $properties: (
       max: "max-content",
       fit: "fit-content",
       screen: "100vw",
+      dscreen: "100dvw",
       stretch: "stretch",
       xs: "320px",
       sm: "384px",

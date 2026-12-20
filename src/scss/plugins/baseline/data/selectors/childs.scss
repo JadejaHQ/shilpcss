@@ -13,10 +13,10 @@ $variants: (
 
   // not nested, not from other parents
   ignore: (
-      first: "& > * + *",
-      last: "& > :not(:last-child)",
-      only: "& > :not(:only-child)"
-    ),
+    first: "& > * + *",
+    last: "& > :not(:last-child)",
+    only: "& > :not(:only-child)"
+  ),
 
   any: "& *",
   direct: "& > *"
