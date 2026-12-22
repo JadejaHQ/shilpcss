@@ -1,0 +1,16 @@
+@use "shilpcss" as *;
+
+/* ============================================================================================= */
+
+.layout {
+  @include size("is-full");
+  @include space("gap-0");
+}
+
+.scroll-layout {
+  @include layout("overflow-auto");
+}
+
+.no-scroll-layout {
+  @include layout("overflow-hidden");
+}

@@ -10,6 +10,12 @@
 
 $values: (
   auto: "auto",
+  safe: (
+    top: "env(safe-area-inset-top)",
+    right: "env(safe-area-inset-right)",
+    bottom: "env(safe-area-inset-bottom)",
+    left: "env(safe-area-inset-left)"
+  ),
   //
   half: "50%",
   full: "100%",

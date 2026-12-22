@@ -33,8 +33,9 @@ Use [`README.md`](../../../README.md) for additional context.
 - Basic SCSS knowledge is required: syntax, nesting, `@use`, mixins and `@include`, functions, and
   arguments including optional arguments.
 - The browser target follows Baseline Widely Available: Chrome `119`, Edge `119`, Firefox `128`, and
-  Safari `17.5`. Lightning CSS transforms supported syntax and prefixes, but cannot add missing browser
-  support. Preserve the README's Safari caveats for `::selection`, `inert`, and frozen/state selectors.
+  Safari `17.5`. Lightning CSS transforms supported syntax and prefixes, but cannot add missing
+  browser support. Preserve the README's Safari caveats for `::selection`, `inert`, and frozen/state
+  selectors.
 - Consumers install the built package with `github:JadejaHQ/shilpcss#v1.0.0-beta.4`. Keep the built
   `dist` output available on that branch. This repository's `src/` is the library and CLI source,
   not an application using the package.
@@ -81,8 +82,8 @@ Use [`README.md`](../../../README.md) for additional context.
 - Baseline layout defaults use a viewport meta tag, `position: fixed` with `inset: 0` on `html`,
   `100%` width and height on `body`, and `100dvh` only as an application override for dynamic-height
   layouts. Safe-area insets require `env(...)` values. Writing modes use `rtl`/`ltr` classes and
-  matching `dir` attributes. Reduced motion, `:focus-visible`, and `@media (hover: hover)` behavior belong
-  to the default styles, not application specificity rules.
+  matching `dir` attributes. Reduced motion, `:focus-visible`, and `@media (hover: hover)` behavior
+  belong to the default styles, not application specificity rules.
 - Baseline default styles define `16px = 1rem`, and make `body` and descendants flex layouts.
 - `obj.get()` uses native lookup by default (`$native: true`). To resolve paths through `DEFAULT`
   keys, pass `$native: false`. `getConfig()` and `getSystemConfig()` use native lookup by default;
@@ -95,9 +96,9 @@ Use [`README.md`](../../../README.md) for additional context.
   build output. In this repository, use an example application or an isolated fixture when testing
   optimizer behavior.
 - `shilpcss skills install --config <path>` is also a consumer command. It copies selected packaged
-  skills to the absolute destination configured by the application; the destination folder must exist.
-  Matching files are replaced, unselected folders are untouched, and missing or empty selections do
-  nothing. Neither skills command runs the optimizer.
+  skills to the absolute destination configured by the application; the destination folder must
+  exist. Matching files are replaced, unselected folders are untouched, and missing or empty
+  selections do nothing. Neither skills command runs the optimizer.
 - `shilpcss skills list` lists the available skills and their latest version. It does not validate
   the skills' contents or the application's SCSS usage.
 - When changing CLI behavior, follow the current structure: `src/cli/lib/config.ts` loads the config
@@ -118,7 +119,7 @@ Use [`README.md`](../../../README.md) for additional context.
   task-scoped changes.
 - Preserve meaningful comments and upstream documentation links; they often explain behavior or
   limitations.
-- Keep consumer examples representative of installed GitHub beta branch usage. Do not silently convert their
-  package dependencies to local or workspace dependencies.
+- Keep consumer examples representative of installed GitHub beta branch usage. Do not silently
+  convert their package dependencies to local or workspace dependencies.
 - Root checks are `pnpm check` and `pnpm build`. Run focused checks appropriate to the change;
   report unrun or blocked checks plainly.
