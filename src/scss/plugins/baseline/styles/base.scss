@@ -46,9 +46,7 @@ html,
 
   /* enable pull to refresh behavior if configured */
   // WARN: enabled where browser (mobile/tablet/touchscreen) supports pull to refresh behavior
-  @if $pullToRefresh == true {
-    @include live("scroll-lock-y-bounce");
-  } @else if $pullToRefresh == "auto" {
+  @if $pullToRefresh == true or $pullToRefresh == "auto" {
     @include live("scroll-lock-y-auto");
   } @else {
     @include live("scroll-lock-y");

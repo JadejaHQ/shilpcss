@@ -2,11 +2,13 @@
 
 /* ============================================================================================= */
 
+/* base class */
 .layout {
   @include size("is-full");
   @include space("gap-0");
 }
 
+/* assistive classes for scroll behavior */
 .scroll-layout {
   @include layout("overflow-auto");
 }
