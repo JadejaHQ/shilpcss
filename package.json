@@ -1,7 +1,7 @@
 {
   "name": "shilpcss",
   "description": "an intent-first styling engine",
-  "version": "1.0.0-beta.4",
+  "version": "1.0.0-beta.5",
   "private": false,
   "type": "module",
   "bin": {
@@ -27,7 +27,7 @@
     "purgecss": "^9.1.0"
   },
   "devDependencies": {
-    "@types/node": "^24.19.4",
+    "@types/node": "^24.19.5",
     "cac": "^7.1.1",
     "oxfmt": "^0.83.0",
     "tsdown": "^0.23.11",
