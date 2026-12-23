@@ -8,7 +8,7 @@ user-invocable: true
 metadata:
   author: Pradipsinh Jadeja
   source: https://github.com/JadejaHQ/shilpcss/blob/main/src/cli/skills/shilpcss-baseline/SKILL.md
-  version: 1.0.0-beta.4
+  version: 1.0.0-beta.5
 ---
 
 # Shilp CSS Baseline for Application Developers
@@ -64,7 +64,7 @@ When answering about a utility, selector, property, value, component, or theme:
 For pnpm, install the current beta build and the framework's Sass compiler:
 
 ```sh
-pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.4" sass-embedded
+pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.5" sass-embedded
 ```
 
 The beta branch contains the built `dist` package. Git dependencies are pinned to a resolved commit
@@ -104,15 +104,22 @@ Use the framework examples as references and tailor their output paths to the us
   Baseline animation stylesheet disables transitions and animations on that root and its
   descendants. For a shadow root, use its host; adding the class only to `body` does not activate
   it.
-- Include a viewport meta tag in the document head. Baseline styles use `position: fixed` and
-  `inset: 0` on `<html>`, plus `100%` width and height on `<body>`. Use `100dvh` when a layout needs
-  dynamic viewport height; handle notches and home indicators with `env(...)` safe-area variables.
+- Include a viewport meta tag in the document head. Baseline layout behavior is class-based: use
+  `layout-dynamic`, `layout-fixed`, `layout-fixed-scroll`, or `layout-safe-area` on `<html>` for the
+  desired viewport behavior. Without a `layout-*` class, the default layout is almost identical as
+  `layout-dynamic`. Use `layout` as base class with `scroll-layout`, and `no-scroll-layout` as
+  assistive component classes where appropriate. Safe-area helpers are `safe-area-padding`,
+  `safe-area-margin`, and `safe-area-inset`, with `safe-top`, `safe-right`, `safe-bottom`, and
+  `safe-left` length values. A temporary `body { @include border("thick-2 rounded color-red"); }`
+  can help inspect and compare layout boundaries.
+- Configure mobile _pull-to-refresh_ with the system `pullToRefresh` value: `true`, `false`, or
+  `"auto"` (_default_).
 - Writing-mode classes use `rtl` or `ltr` on `<html>` with the matching `dir` attribute. Match
   RTL/LTR variants with `for("dir-rtl")` or `for("dir-ltr")` scss mixin.
 - Baseline styles respect reduced motion and hanldes it automatically for duration, delay, iteration
   count, and scroll behavior. Focus uses `:focus-visible`, and hover applies only under
   `@media (hover: hover)`.
-- Baseline defaults define `16px = 1rem`, and make `body` and descendants flex layouts.
+- Baseline defaults define `16px = 1rem`, and make `body` flex and full-size with overflow handling.
 
 ### Custom Config Values
 

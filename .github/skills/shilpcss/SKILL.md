@@ -6,7 +6,7 @@ description:
 user-invocable: true
 metadata:
   author: Pradipsinh Jadeja
-  version: 1.0.0-beta.4
+  version: 1.0.0-beta.5
   source: https://github.com/JadejaHQ/shilpcss/blob/main/.github/skills/shilpcss/SKILL.md
 ---
 
@@ -36,7 +36,7 @@ Use [`README.md`](../../../README.md) for additional context.
   Safari `17.5`. Lightning CSS transforms supported syntax and prefixes, but cannot add missing
   browser support. Preserve the README's Safari caveats for `::selection`, `inert`, and frozen/state
   selectors.
-- Consumers install the built package with `github:JadejaHQ/shilpcss#v1.0.0-beta.4`. Keep the built
+- Consumers install the built package with `github:JadejaHQ/shilpcss#v1.0.0-beta.5`. Keep the built
   `dist` output available on that branch. This repository's `src/` is the library and CLI source,
   not an application using the package.
 - Keep every Shilp CSS release-version reference in sync with `package.json`, including skill
@@ -79,15 +79,23 @@ Use [`README.md`](../../../README.md) for additional context.
 - The Baseline animation stylesheet disables transitions and animations while `theme-switching` is
   on `html` or a shadow host. Application code must add the class before changing theme state and
   remove it after the updated theme renders.
-- Baseline layout defaults use a viewport meta tag, `position: fixed` with `inset: 0` on `html`,
-  `100%` width and height on `body`, and `100dvh` only as an application override for dynamic-height
-  layouts. Safe-area insets require `env(...)` values. Writing modes use `rtl`/`ltr` classes and
-  matching `dir` attributes. Reduced motion, `:focus-visible`, and `@media (hover: hover)` behavior
-  belong to the default styles, not application specificity rules.
-- Baseline default styles define `16px = 1rem`, and make `body` and descendants flex layouts.
+- Baseline layout behavior is class-based: `layout-dynamic`, `layout-fixed`, `layout-fixed-scroll`,
+  and `layout-safe-area` select viewport modes on `html`. Without a `layout-*` class, the default
+  layout is almost identical as `layout-dynamic`. `layout` as base class with `scroll-layout`, and
+  `no-scroll-layout` as assistive component classes are reusable. Safe-area helpers use `env(...)`
+  values. `pullToRefresh` is an auto-enabled system setting by default and accepts `true`, `false`,
+  or `"auto"` (_default_). Writing modes use `rtl`/`ltr` classes and matching `dir` attributes.
+  Reduced motion, `:focus-visible`, and `@media (hover: hover)` behavior belong to the default
+  styles, not application specificity rules. A temporary
+  `body { @include border("thick-2 rounded color-red"); }` helps inspect and compare layout
+  boundaries.
+- Baseline default styles define `16px = 1rem`, and make `body` flex and full-size with overflow
+  handling.
 - `obj.get()` uses native lookup by default (`$native: true`). To resolve paths through `DEFAULT`
   keys, pass `$native: false`. `getConfig()` and `getSystemConfig()` use native lookup by default;
-  `getVar()` and `getVarKey()` enable Shilp lookup by default.
+  `getVar()` and `getVarKey()` enable Shilp lookup by default. `getConfig()` and `getSystemConfig()`
+  treat only `null` as missing (_and throws error_), so falsy values are valid config values and are
+  not considered missing.
 
 ## Consumer CLI boundary
 
