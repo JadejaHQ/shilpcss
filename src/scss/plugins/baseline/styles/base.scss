@@ -114,16 +114,12 @@ body * {
 }
 
 .layout-dynamic {
-  @include size("w-full min-h-dscreen");
-
   body {
     @include size("is-full");
     @include layout("overflow-hidden overflow-y-auto");
   }
 }
 .layout-fixed {
-  @include position("fixed inset-0");
-
   body {
     @include size("is-full");
     @include layout("overflow-hidden");
@@ -135,31 +131,16 @@ body * {
   in terms of covering the full viewport and handling scroll behaviour
 */
 .layout-fixed-scroll {
-  @include position("fixed inset-0");
-
   body {
     @include size("is-full");
     @include layout("overflow-hidden overflow-y-auto");
   }
 }
 .layout-safe-area {
-  @include size("w-full h-dscreen");
-
   body {
     @include size("is-full");
     @include layout("overflow-hidden overflow-y-auto");
   }
-}
-
-/* viewport area excluding browser top/bottom toolbar and home button */
-.safe-area-padding {
-  @include space("pt-safe-top pb-safe-bottom");
-}
-.safe-area-margin {
-  @include space("mt-safe-top mb-safe-bottom");
-}
-.safe-area-inset {
-  @include position("top-safe-top bottom-safe-bottom");
 }
 
 /*

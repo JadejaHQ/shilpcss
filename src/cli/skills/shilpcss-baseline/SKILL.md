@@ -8,7 +8,7 @@ user-invocable: true
 metadata:
   author: Pradipsinh Jadeja
   source: https://github.com/JadejaHQ/shilpcss/blob/main/src/cli/skills/shilpcss-baseline/SKILL.md
-  version: 1.0.0-beta.5
+  version: 1.0.0-beta.6
 ---
 
 # Shilp CSS Baseline for Application Developers
@@ -64,7 +64,7 @@ When answering about a utility, selector, property, value, component, or theme:
 For pnpm, install the current beta build and the framework's Sass compiler:
 
 ```sh
-pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.5" sass-embedded
+pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.6" sass-embedded
 ```
 
 The beta branch contains the built `dist` package. Git dependencies are pinned to a resolved commit
@@ -99,6 +99,7 @@ Use the framework examples as references and tailor their output paths to the us
 - Keep full, statically visible class names when PurgeCSS is enabled. Include the relevant built
   HTML and JavaScript in the optimizer's `shilpConfig.content` glob; avoid dynamically concatenating
   class names.
+- Baseline theming is class-based: it uses `color-scheme: light;` by default and switches to `dark` on `html.dark`; configure `light` or `dark` class explicitly with JavaScript because themes do not follow the operating-system preference automatically.
 - During a runtime theme change, temporarily add `theme-switching` to `document.documentElement`
   before changing the active theme selector, and remove it after the new theme has rendered. The
   Baseline animation stylesheet disables transitions and animations on that root and its

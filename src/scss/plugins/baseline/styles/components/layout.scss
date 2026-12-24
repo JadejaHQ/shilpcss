@@ -2,17 +2,43 @@
 
 /* ============================================================================================= */
 
-/* base class */
+/* base classes */
 .layout {
   @include size("is-full");
   @include space("gap-0");
+}
+.layout-dynamic {
+  @include size("w-full min-h-dscreen");
+}
+.layout-fixed {
+  @include position("fixed inset-0");
+}
+/*
+  `layout-fixed-scroll` and `layout-safe-area` are almost similar
+  in terms of covering the full viewport and handling scroll behaviour
+*/
+.layout-fixed-scroll {
+  @include position("fixed inset-0");
+}
+.layout-safe-area {
+  @include size("w-full h-dscreen");
 }
 
 /* assistive classes for scroll behavior */
 .scroll-layout {
   @include layout("overflow-auto");
 }
-
 .no-scroll-layout {
   @include layout("overflow-hidden");
+}
+
+/* viewport area excluding browser top/bottom toolbar and home button */
+.safe-area-padding {
+  @include space("pt-safe-top pb-safe-bottom");
+}
+.safe-area-margin {
+  @include space("mt-safe-top mb-safe-bottom");
+}
+.safe-area-inset {
+  @include position("top-safe-top bottom-safe-bottom");
 }

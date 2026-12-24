@@ -135,6 +135,7 @@ input::file-selector-button {
   6. disable tap/focus styles.
   7. `:host` is a CSS pseudo-class selector used to target the host element within a shadow DOM, enabling styling directly applied to the custom element itself.
   8. set font settings (browser default).
+  9. set color scheme for browser default UI to adapt.
 */
 html, :host /* 7 */ {
   font-size: 16px; /* 1 */
@@ -149,6 +150,11 @@ html, :host /* 7 */ {
   -webkit-focus-ring-color: transparent; /* 6 */
   font-feature-settings: normal; /* 8 */
   font-variation-settings: normal; /* 8 */
+  color-scheme: light; /* 9 */
+}
+
+:where(html, :host).dark /* 7 */ {
+  color-scheme: dark; /* 9 */
 }
 
 /*

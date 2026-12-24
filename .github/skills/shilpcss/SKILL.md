@@ -6,7 +6,7 @@ description:
 user-invocable: true
 metadata:
   author: Pradipsinh Jadeja
-  version: 1.0.0-beta.5
+  version: 1.0.0-beta.6
   source: https://github.com/JadejaHQ/shilpcss/blob/main/.github/skills/shilpcss/SKILL.md
 ---
 
@@ -36,7 +36,7 @@ Use [`README.md`](../../../README.md) for additional context.
   Safari `17.5`. Lightning CSS transforms supported syntax and prefixes, but cannot add missing
   browser support. Preserve the README's Safari caveats for `::selection`, `inert`, and frozen/state
   selectors.
-- Consumers install the built package with `github:JadejaHQ/shilpcss#v1.0.0-beta.5`. Keep the built
+- Consumers install the built package with `github:JadejaHQ/shilpcss#v1.0.0-beta.6`. Keep the built
   `dist` output available on that branch. This repository's `src/` is the library and CLI source,
   not an application using the package.
 - Keep every Shilp CSS release-version reference in sync with `package.json`, including skill
@@ -76,6 +76,7 @@ Use [`README.md`](../../../README.md) for additional context.
 - Store color values as quoted `"L% C H"` strings. Capitalized `Oklch(...)` can bypass Sass
   validation when interpolating `theme(...)`; the CLI lowercases `Oklch` when purge or transform is
   enabled.
+- Baseline theming is class-based: it uses `color-scheme: light;` by default and switches to `dark` on `html.dark`; configure `light` or `dark` class explicitly with JavaScript because themes do not follow the operating-system preference automatically.
 - The Baseline animation stylesheet disables transitions and animations while `theme-switching` is
   on `html` or a shadow host. Application code must add the class before changing theme state and
   remove it after the updated theme renders.

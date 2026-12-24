@@ -143,7 +143,7 @@ The steps below configure the official Baseline plugins and the optional optimiz
 ### 1. Install
 
 ```sh
-pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.5" sass-embedded
+pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.6" sass-embedded
 ```
 
 Shilp CSS is currently installed from the GitHub `beta` branch, not the npm registry. The branch
@@ -535,8 +535,12 @@ Set `pullToRefresh` in the **system config** to control mobile _pull-to-refresh 
 
 ### Theme Switching
 
-Shilp CSS uses class based approach for theming by default. add `dark` or `light` class on `html`
-element.
+Shilp CSS uses a class-based approach for theming by default. Add `dark` or `light` class to the
+`html` element.
+
+Baseline sets `color-scheme: light;` by default and `color-scheme: dark;` on `html.dark`; configure
+`light` or `dark` class explicitly because themes do not follow the operating-system preference
+automatically.
 
 During a runtime theme change, temporarily add `theme-switching` to the `html` element
 (`document.documentElement`) before changing your app's active theme class or attribute. Keep it
