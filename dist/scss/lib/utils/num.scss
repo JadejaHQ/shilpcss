@@ -1,0 +1,27 @@
+@use "sass:math";
+
+@use "./type";
+
+/* ============================================================================================= */
+
+@function valid($number) {
+  @if not type.num($number) {
+    @error "$number must be a number. provided `#{$number}`.";
+  }
+  @return true;
+}
+
+/* ============================================================================================= */
+
+@function round($number, $places: 2) {
+  @if valid($number) {
+    $factor: math.pow(10, $places);
+    @return math.div(math.round($number * $factor), $factor);
+  }
+}
+
+@function div($number, $divisor) {
+  @if valid($number) and valid($divisor) {
+    @return math.div($number, $divisor);
+  }
+}

@@ -1,0 +1,14 @@
+$variants: (
+  first: (
+    letter: "&::first-letter",
+    line: "&::first-line"
+  ),
+
+  // NOTE: Safari support is limited to color and font-size.
+  // use `list-style-type` for custom marker
+  // can also use intent `list("marker-*")`
+  marker: "&::marker",
+
+  // WARN: Safari iOS doesn't support this.
+  selection: "&::selection"
+);

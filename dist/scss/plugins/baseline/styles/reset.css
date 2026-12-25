@@ -1,0 +1,528 @@
+/*
+
+Shilp CSS Reset
+
+purpose:
+provide a consistent baseline across browsers without enforcing design choices.
+
+this reset focuses on:
+- predictable layout behavior.
+- normalized typography.
+- consistent form elements.
+- accessibility-friendly defaults.
+
+browser compatibility:
+- Chrome, Safari, Firefox and Edge released in Jun 2024 and/or later (~ baseline widely available).
+- IE, Opera and other browsers are not in scope.
+
+re-evaluation:
+Jun 2027
+
+REFERENCES:
+- https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility
+- https://github.com/necolas/normalize.css/blob/master/normalize.css
+- https://cdn.jsdelivr.net/npm/modern-normalize/modern-normalize.css
+- https://unpkg.com/tailwindcss@3.4.17/src/css/preflight.css
+- https://github.com/tailwindlabs/tailwindcss/blob/main/packages/tailwindcss/preflight.css
+- https://github.com/twbs/bootstrap/blob/v5.3.3/scss/_reboot.scss
+
+NOTE:
+KEEP THIS IN PLAIN CSS.
+
+*/
+
+/* ============================================================================================= */
+
+/* ================================================================================================
+	GLOBAL RESET
+================================================================================================ */
+
+/*
+  1. prevent padding and border from affecting element width.
+     - https://github.com/mozdevs/cssremedy/issues/4
+  2. remove browser's default margin and padding.
+  3. turn off font synthesis.
+     - https://developer.mozilla.org/en-US/docs/Web/CSS/font-synthesis
+     - https://www.reddit.com/r/Safari/comments/17sa9w9/safari_you_are_killing_me_with_the_700_font/?rdt=39338
+     - https://stackoverflow.com/questions/9450706/safari-font-weight-issue-text-too-bold
+     - https://stackoverflow.com/questions/13296868/webkit-font-smoothing-antialiased-equivalent-in-firefox
+     - https://usabilitypost.com/2012/11/05/stop-fixing-font-smoothing/
+  4. reset all borders.
+  5. set smooth scroll.
+*/
+
+*,
+*::before,
+*::after,
+input::file-selector-button {
+  box-sizing: border-box; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 2 */
+  font-synthesis: none !important; /* 3 */
+  border-width: 0; /* 4 */
+  border-style: solid; /* 4 */
+  border-color: inherit; /* 4 */
+  scroll-behavior: smooth; /* 5 */
+}
+
+/*
+  honor user motion preference and constrain it
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /*
+      non-zero value ensure that motion are still recognized as transitions/animations by browser APIs and automated testing tools
+    */
+
+    /* transition */
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+
+    /* animation */
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+
+    /* other */
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ================================================================================================
+	KEYBOARD FOCUS
+================================================================================================ */
+
+/*
+  make outline consitent for focused element.
+
+  1. use the modern Firefox focus style for all focusable elements.
+  2. move outline to parent. becuase, setting `overflow` hides it.
+  3. remove transition to prevent outline offset scaling up effect.
+*/
+*:focus,
+*:focus-visible,
+.focus-parent:focus-visible /* 2 */ {
+  outline: 0;
+}
+*:focus-visible,
+*:has(> .focus-parent:focus-visible), /* 2 */
+:-moz-focusring /* 1 */ {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: #000;
+  outline-offset: 2px;
+  transition: none; /* 3 */
+}
+.dark *:focus-visible,
+.dark *:has(> .focus-parent:focus-visible), /* 2 */
+.dark :-moz-focusring /* 1 */ {
+  outline-color: #fff;
+}
+
+/* ================================================================================================
+	HTML, HOST & BODY
+================================================================================================ */
+
+/*
+  1. set base font-size.
+  2. prevent adjustments of font size after orientation changes in iOS.
+  3. set base line-height.
+  4. use sans-serif font-family by default with system font-family as fallback.
+     - also, add symbol and emoji render support.
+  5. use consistent tab size.
+  6. disable tap/focus styles.
+  7. `:host` is a CSS pseudo-class selector used to target the host element within a shadow DOM, enabling styling directly applied to the custom element itself.
+  8. set font settings (browser default).
+  9. set color scheme for browser default UI to adapt.
+*/
+html, :host /* 7 */ {
+  font-size: 16px; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  line-height: 1.5; /* 3 */
+  font-family:
+    ui-sans-serif, sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji"; /* 4 */
+  tab-size: 2; /* 5 */
+  -moz-tab-size: 2; /* 5 */
+  -webkit-tap-highlight-color: transparent; /* 6 */
+  -webkit-focus-ring-color: transparent; /* 6 */
+  font-feature-settings: normal; /* 8 */
+  font-variation-settings: normal; /* 8 */
+  color-scheme: light; /* 9 */
+}
+
+:where(html, :host).dark /* 7 */ {
+  color-scheme: dark; /* 9 */
+}
+
+/*
+  1. set text alignment.
+  2. set cursor to arrow (default) for all the elements.
+  3. set background and text color explicitely.
+  4. inherit line-height and font-size.
+*/
+body {
+  text-align: left; /* 1 */
+  cursor: default; /* 2 */
+  background-color: #fff; /* 3 */
+  color: #000; /* 3 */
+  font-size: inherit; /* 4 */
+  line-height: inherit; /* 4 */
+}
+.rtl body {
+  text-align: right; /* 1 */
+}
+.dark body {
+  background-color: #000; /* 3 */
+  color: #fff; /* 3 */
+}
+
+/* ================================================================================================
+	TYPOGRAPHY
+================================================================================================ */
+
+/**
+  set text selection colors.
+
+  NOTE: iOS safari (incl. webview) not supported.
+*/
+::selection {
+  background-color: #000;
+  color: #fff;
+}
+
+.dark ::selection {
+  background-color: #fff;
+  color: #000;
+}
+
+/* remove the default font size and weight for headings. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+/* reset links to optimize for opt-in styling instead of opt-out. */
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* add the correct font weight in Edge and Safari. */
+b,
+strong {
+  font-weight: 700;
+}
+
+/*
+  1. use the user's configured mono font-family by default.
+  2. correct the odd `em` font sizing in all browsers.
+  3. set font settings (browser default).
+*/
+code,
+kbd,
+samp,
+pre {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace; /* 1 */
+  font-size: 1em; /* 2 */
+  font-feature-settings: normal; /* 3 */
+  font-variation-settings: normal; /* 3 */
+}
+
+/* add the correct font size. */
+small {
+  font-size: 0.8em;
+}
+
+/* prevent from affecting the line height. */
+sub,
+sup {
+  font-size: 0.75em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sub {
+  bottom: -0.25em;
+}
+sup {
+  top: -0.5em;
+}
+
+/* set default style. */
+address {
+  font-style: normal;
+  line-height: inherit;
+}
+
+/*
+  1. reset the default placeholder opacity in Firefox.
+     - https://github.com/tailwindlabs/tailwindcss/issues/3300
+  2. set the default placeholder color.
+*/
+::placeholder {
+  opacity: 1; /* 1 */
+  color: #777; /* 2 */
+}
+
+/* restore default font weight and indentation. */
+select:is([multiple], [size]) optgroup {
+  font-weight: 700;
+}
+
+/* add the correct text decoration. */
+abbr[title] {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: inherit;
+  cursor: help;
+}
+
+/* add default style. */
+blockquote {
+  font-style: italic;
+}
+
+/* hightlight  */
+mark {
+  padding: 0.125rem 0.25rem;
+  background-color: #ff0;
+  color: #000;
+}
+
+/* ================================================================================================
+	LAYOUT
+================================================================================================ */
+
+/* consistent backdrop style. */
+::backdrop {
+  background-color: #777;
+  opacity: 0.6;
+}
+
+/* make elements with the HTML hidden attribute stay hidden by default. */
+[hidden]:not([hidden="until-found"]) {
+  display: none !important;
+}
+
+/*
+  complement non-interactive behaviour visually.
+
+  browser removes:
+  - click
+  - focus
+  - accessibility
+  - other interactions.
+  - hides from `ctrl + f` or `cmd + f` search results.
+    - NOTE: not supported by safari (iOS, webview on iOS, macOS)
+*/
+[inert] {
+  /* `cursor: not-allowed;` not needed, `pointer-events: none;` will rule. */
+  pointer-events: none;
+  user-select: none;
+}
+
+/*
+  1. make replaced elements `display: block` by default.
+     - https://github.com/mozdevs/cssremedy/issues/14
+  2. Add `vertical-align: middle` to align replaced elements more sensibly by default.
+    - https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210
+    - This can trigger a poorly considered lint error in some tools but is included by design.
+    - tldr, if user choose inline styles then this will be active.
+*/
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/**
+  constrain images and videos to the parent width and preserve their intrinsic aspect ratio.
+
+  - https://github.com/mozdevs/cssremedy/issues/14
+*/
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+/*
+  1. add the correct height in Firefox.
+  2. correct the inheritance of border color in Firefox.
+    - https://bugzilla.mozilla.org/show_bug.cgi?id=190655
+  3. ensure horizontal rules are visible by default.
+*/
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-width: 0; /* 3 */
+  border-top-width: 1px; /* 3 */
+  width: 100%; /* 3 */
+}
+
+/* add the correct display in Chrome and Safari. */
+summary {
+  display: list-item;
+}
+
+/* removes the default list style. */
+ol,
+ul,
+dl,
+menu {
+  list-style: none;
+}
+
+/*
+  1. remove text indentation from table contents in Chrome and Safari.
+     - https://bugs.chromium.org/p/chromium/issues/detail?id=999088
+     - https://bugs.webkit.org/show_bug.cgi?id=201297
+  2. correct table border color inheritance in Chrome and Safari.
+     - https://bugs.chromium.org/p/chromium/issues/detail?id=935729
+     - https://bugs.webkit.org/show_bug.cgi?id=195016
+  3. remove gaps between table borders by default.
+*/
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/* change the font styles. */
+button,
+input,
+optgroup,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  font-size: 1em;
+  line-height: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+  letter-spacing: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  border-radius: 0;
+  background-color: transparent;
+  opacity: 1;
+}
+
+/* remove the inheritance of text transform in Edge and Firefox. */
+button,
+select {
+  text-transform: none;
+}
+
+/*
+  1. correct the inability to style clickable types in iOS and Safari (not `role=["button"]`).
+  2. remove default button styles.
+  3. set the default cursor (not related to point 1).
+  4. restore space after button.
+  5. inherit font styles.
+  6. correct the alignment.
+*/
+button,
+[role="button"],
+:where(input, button):where([type="button"], [type="reset"], [type="submit"]),
+input::file-selector-button {
+  appearance: button; /* 1 */
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+  border-radius: 0; /* 2 */
+  opacity: 1; /* 2 */
+  cursor: pointer; /* 3 */
+}
+input::file-selector-button {
+  font: inherit; /* 5 */
+  color: inherit; /* 5 */
+  letter-spacing: inherit; /* 5 */
+  word-spacing: inherit; /* 5 */
+  line-height: inherit; /* 5 */
+  margin-inline-end: 8px; /* 4 */
+}
+a,
+button {
+  text-align: left; /* 6 */
+}
+.rtl :where(a, button) {
+  text-align: right; /* 6 */
+}
+
+/* prevent resizing textareas horizontally by default. */
+textarea {
+  resize: vertical;
+}
+
+/* add the correct vertical alignment in Chrome and Firefox. */
+progress {
+  vertical-align: baseline;
+}
+
+/*
+  1. correct the odd appearance in Chrome and Safari.
+  2. correct the outline style in Safari.
+*/
+input[type="search"] {
+  appearance: textfield; /* 1 */
+  -webkit-appearance: textfield; /* 1 */
+}
+
+/*
+  1. add the correct pointer to the disabled element.
+  2. set uniform opacity.
+*/
+:disabled,
+[data-disabled],
+[aria-disabled="true"] {
+  /* `cursor: not-allowed;` not needed, `pointer-events: none;` will rule. */
+  pointer-events: none !important; /* 1 */
+  opacity: 0.6 !important; /* 2 */
+}
+
+/* remove the inner padding in Chrome and Safari on macOS. */
+::-webkit-search-decoration {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* correct the cursor style of increment and decrement buttons in Safari. */
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/**
+  remove the additional `:invalid` styles in Firefox.
+
+  - https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737
+*/
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/* remove the inner border and padding in Firefox. */
+::-moz-focus-inner {
+  border-style: none;
+  padding: 0;
+}

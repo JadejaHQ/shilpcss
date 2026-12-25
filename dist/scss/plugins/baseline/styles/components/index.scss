@@ -1,0 +1,31 @@
+/*
+
+Shilp CSS Default Components
+
+purpose:
+provide a small set of commonly used component classes.
+
+components are regular CSS classes meant for direct usage in markup.
+they solve recurring layout and accessibility patterns.
+
+includes:
+- container
+- line clamping
+- screen-reader accessibility helpers
+- and many more...
+
+customization:
+override in your own styles to change behavior globally.
+
+documentation:
+https://shilp.dev/docs/plugins/baseline/styles/components
+
+*/
+
+/* ============================================================================================= */
+
+@use "./aspect-ratio";
+@use "./container";
+@use "./layout";
+@use "./limit-lines";
+@use "./screen-reader";

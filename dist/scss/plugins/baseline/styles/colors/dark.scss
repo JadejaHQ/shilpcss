@@ -1,0 +1,82 @@
+/*
+
+Shilp CSS Dark Theme Overrides
+
+purpose:
+override color role variables defined in `~/styles/colors/index.scss` when dark mode is active.
+
+this file does not introduce new colors. it only reassigns existing color
+variables to darker equivalents so the UI adapts automatically.
+
+how it works:
+dark values are applied with the `@include for("theme-dark-self")` mixin. when the dark theme
+is active, these variables replace the light theme variables.
+
+example:
+`--bg`  → switches from light background to dark background
+`--fg`  → switches from dark text to light text
+
+customization:
+override these variables in your own styles if your design system uses
+different dark colors.
+
+*/
+
+/* ============================================================================================= */
+
+@use "shilpcss" as *;
+
+/* ============================================================================================= */
+
+/* ================================================================================================
+	HTML, HOST
+================================================================================================ */
+
+/* define CSS variables with optional value or standalone variables. */
+html,
+:host {
+  /* */
+
+  /* ==============================================================================================
+		DARK MODE
+	============================================================================================== */
+
+  /* dark theme overrides */
+  @include for("theme-dark-self") {
+    /*  */
+
+    /* ============================================================================================
+			MAIN BACKGROUND AND TEXT COLORS
+		============================================================================================ */
+
+    /* background color (dark) */
+    --bg: var(--base-950);
+    /* text color on background (dark) */
+    --fg: var(--base-50);
+
+    /* ============================================================================================
+			MUTED COLORS
+		============================================================================================ */
+
+    /* muted color (dark) */
+    --muted: var(--base-800);
+    /* text color on muted (dark) */
+    --muted-fg: var(--base-400);
+
+    /* ============================================================================================
+			SURFACE COLORS
+		============================================================================================ */
+
+    /* surface color (dark) */
+    --surface: var(--black);
+    /* text color on surface (dark) */
+    --surface-fg: var(--white);
+
+    /* ============================================================================================
+			BORDER COLOR
+		============================================================================================ */
+
+    /* border color (dark) */
+    --border: var(--base-700);
+  }
+}

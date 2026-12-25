@@ -1,0 +1,64 @@
+@use "shilpcss/lib/utils/obj";
+
+/* ============================================================================================= */
+
+$utilities: (
+  // all sides
+  DEFAULT: "border-style: <v><i>;",
+
+  // individual
+  top: "border-top-style: <v><i>;",
+  right: "border-right-style: <v><i>;",
+  bottom: "border-bottom-style: <v><i>;",
+  left: "border-left-style: <v><i>;",
+
+  // group
+  x:
+    "\
+		border-left-style: <v><i>;\
+		border-right-style: <v><i>;\
+	",
+  y:
+    "\
+		border-top-style: <v><i>;\
+		border-bottom-style: <v><i>;\
+	",
+
+  // logical
+  inline: "border-inline-style: <v><i>;",
+  start: "border-inline-start-style: <v><i>;",
+  end: "border-inline-end-style: <v><i>;"
+  //// divider - can be created with childs or self mixin
+);
+
+/* ============================================================================================= */
+
+$properties: (
+  block: (
+    DEFAULT: (
+      property: "border-block-style: <v><i>;",
+      themeKey: "style"
+    ),
+
+    end: (
+      property: "border-block-end-style: <v><i>;",
+      themeKey: "style"
+    ),
+
+    start: (
+      property: "border-block-start-style: <v><i>;",
+      themeKey: "style"
+    )
+  )
+);
+
+@each $key, $value in $utilities {
+  $properties: obj.set(
+    $properties,
+    $key,
+    (
+      property: $value,
+      themeKey: "style"
+    )
+  );
+}

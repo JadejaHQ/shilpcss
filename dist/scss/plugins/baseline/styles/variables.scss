@@ -1,0 +1,285 @@
+/*
+
+Shilp CSS Core Variables
+
+purpose:
+provide CSS variables used by utilities to build complex styles such
+as fonts, shadows, transforms, typography, etc.
+
+instead of writing final CSS properties directly, many utilities update these
+variables. final properties are composed from them.
+
+this prevents utilities from overriding each other and allows multiple utilities
+to combine safely.
+
+customization:
+override variables in your own styles to change behavior globally.
+
+*/
+
+/* ============================================================================================= */
+
+@use "shilpcss" as *;
+
+/* ============================================================================================= */
+
+$zoomKey: getVarKey("zoom");
+$zoom: getSystemConfig("zoom");
+
+$enableButtonPress: getSystemConfig("motion-buttonPress");
+$buttonPressKey: getVarKey("buttonPress");
+$buttonPressScale: getSystemConfig("motion-buttonPress");
+
+$radius: getSystemConfig("radius");
+
+$mono: getSystemConfig("fonts-mono");
+$sans: getSystemConfig("fonts-sans");
+$serif: getSystemConfig("fonts-serif");
+
+$body: getSystemConfig("fonts-body");
+$bodyFallback: var(--fallback-#{getSystemConfig("fonts-bodyFallback")});
+
+$code: getSystemConfig("fonts-code");
+$codeFallback: var(--fallback-#{getSystemConfig("fonts-codeFallback")});
+
+$display: getSystemConfig("fonts-display");
+$displayFallback: var(--fallback-#{getSystemConfig("fonts-displayFallback")});
+
+/* ================================================================================================
+	BASE VARIABLES - HTML, HOST
+================================================================================================ */
+
+/* define CSS variables with optional value or standalone variables. */
+html,
+:host {
+  /* */
+
+  /* ==============================================================================================
+		LAYOUT ZOOM
+	============================================================================================== */
+
+  #{$zoomKey}: #{$zoom};
+
+  /* ==============================================================================================
+		PHYSICAL TO LOGICAL
+	============================================================================================== */
+  --dir: 1;
+  --start: left;
+  --end: right;
+
+  &.rtl {
+    --dir: -1;
+    --start: right;
+    --end: left;
+  }
+
+  /* ==============================================================================================
+		FONT FAMILIES
+	============================================================================================== */
+
+  --fallback-mono: #{$mono};
+  --fallback-sans: #{$sans};
+  --fallback-serif: #{$serif};
+
+  /* ==============================================================================================
+		FONT SIZES
+	============================================================================================== */
+
+  /* NOTE:
+	  not using rem values here, when zoomed or provided higher values of base font size,
+		this will render the font's very large.
+		if you still want scaling or repsonsiveness, overwrite this with rem counterparts.
+	*/
+
+  --h1: clamp(32px, 5vw, 48px);
+  --h2: clamp(28px, 4vw, 36px);
+  --h3: clamp(22px, 3vw, 28px);
+  --h4: clamp(18px, 2vw, 22px);
+  --h5: 18px;
+  --h6: 16px;
+
+  /* ==============================================================================================
+		BORDER RADIUS
+	============================================================================================== */
+
+  --radius: #{$radius}; /* absolute value (px) */
+
+  /* ==============================================================================================
+		BUTTON PRESS EFFECT
+	============================================================================================== */
+
+  // scale for active button
+  @if $enableButtonPress {
+    #{$buttonPressKey}: #{$buttonPressScale};
+  }
+
+  /* ==============================================================================================
+		SHADOWS
+	============================================================================================== */
+
+  /* box shadow */
+  --in-sdw: ; /* inset */
+  --b-sdw: 0 0 #0000;
+  --b-sdw-clr: #0000;
+  --b-sdw-thk: 0;
+
+  /* text shadow */
+  --t-sdw-clr: #0000;
+
+  /* drop shadow */
+  --d-sdw-clr: #0000;
+
+  /* backdrop shadow */
+  --bd-sdw-clr: #0000;
+
+  /* ==============================================================================================
+		FILTER
+	============================================================================================== */
+
+  --blr: ;
+  --bri: ;
+  --con: ;
+  --gr: ;
+  --hu: ;
+  --inv: ;
+  --opa: ;
+  --sat: ;
+  --sep: ;
+  --dsdw: ;
+
+  /* ==============================================================================================
+		BACKDROP FILTER
+	============================================================================================== */
+
+  --bblr: ;
+  --bbri: ;
+  --bcon: ;
+  --bgr: ;
+  --bhu: ;
+  --binv: ;
+  --bopa: ;
+  --bsat: ;
+  --bsep: ;
+  --bdsdw: ;
+
+  /* ==============================================================================================
+		TRANSFORM
+	============================================================================================== */
+
+  /* translate */
+  --mv-x: 0;
+  --mv-y: 0;
+  --mv-z: 0;
+  /* skew */
+  --skw-x: 0;
+  --skw-y: 0;
+  /* scale */
+  --scl-x: 1;
+  --scl-y: 1;
+  --scl-z: 1;
+
+  /* ==============================================================================================
+		CONTAINER QUERY
+	============================================================================================== */
+
+  --cq-id: none;
+  --cq-alw: inline-size;
+}
+
+/* ================================================================================================
+	COMPOSITION VARIABLES - GLOBAL
+================================================================================================ */
+
+/* define CSS variables composition or variable depends on other variables. */
+*,
+*::before,
+*::after {
+  /* */
+
+  /* ==============================================================================================
+		FONT FAMILIES
+	============================================================================================== */
+
+  --font-display: #{$display}, #{$displayFallback};
+  --font-body: #{$body}, #{$bodyFallback};
+  --font-code: #{$code}, #{$codeFallback};
+
+  /* ==============================================================================================
+		BOX SHADOW
+	============================================================================================== */
+
+  --bx-sdw: var(--in-sdw) var(--b-sdw);
+
+  /* variants */
+  --b-sdw-bdr: 0 0 0 var(--b-sdw-thk) var(--b-sdw-clr);
+  --b-sdw-2xs: 0 1px var(--b-sdw-clr);
+  --b-sdw-xs: 0 1px 2px 0 var(--b-sdw-clr);
+  --b-sdw-sm: 0 1px 3px 0 var(--b-sdw-clr), 0 1px 2px -1px var(--b-sdw-clr);
+  --b-sdw-md: 0 4px 6px -1px var(--b-sdw-clr), 0 2px 4px -2px var(--b-sdw-clr);
+  --b-sdw-lg: 0 10px 15px -3px var(--b-sdw-clr), 0 4px 6px -4px var(--b-sdw-clr);
+  --b-sdw-xl: 0 20px 25px -5px var(--b-sdw-clr), 0 8px 10px -6px var(--b-sdw-clr);
+  --b-sdw-2xl: 0 25px 50px -12px var(--b-sdw-clr);
+
+  /* ==============================================================================================
+		TEXT SHADOW
+	============================================================================================== */
+
+  /* variants */
+  --t-sdw-2xs: 0 1px 0 var(--t-sdw-clr);
+  --t-sdw-xs: 0 1px 1px var(--t-sdw-clr);
+  --t-sdw-sm: 0 1px 0 var(--t-sdw-clr), 0 1px 1px var(--t-sdw-clr);
+  --t-sdw-md: 0 1px 1px var(--t-sdw-clr), 0 1px 2px var(--t-sdw-clr);
+  --t-sdw-lg: 0 1px 2px var(--t-sdw-clr), 0 3px 2px var(--t-sdw-clr);
+
+  /* ==============================================================================================
+		DROP SHADOW
+	============================================================================================== */
+
+  /* variants */
+  --d-sdw-xs: 0 1px 1px var(--d-sdw-clr);
+  --d-sdw-sm: 0 1px 2px var(--d-sdw-clr);
+  --d-sdw-md: 0 3px 3px var(--d-sdw-clr);
+  --d-sdw-lg: 0 4px 4px var(--d-sdw-clr);
+  --d-sdw-xl: 0 9px 7px var(--d-sdw-clr);
+  --d-sdw-2xl: 0 25px 25px var(--d-sdw-clr);
+
+  /* ==============================================================================================
+		BACKDROP SHADOWS
+	============================================================================================== */
+
+  /* variants */
+  --bd-sdw-xs: 0 1px 1px var(--bd-sdw-clr);
+  --bd-sdw-sm: 0 1px 2px var(--bd-sdw-clr);
+  --bd-sdw-md: 0 3px 3px var(--bd-sdw-clr);
+  --bd-sdw-lg: 0 4px 4px var(--bd-sdw-clr);
+  --bd-sdw-xl: 0 9px 7px var(--bd-sdw-clr);
+  --bd-sdw-2xl: 0 25px 25px var(--bd-sdw-clr);
+
+  /* ==============================================================================================
+		TRANSFORM
+	============================================================================================== */
+
+  --mv: var(--mv-x) var(--mv-y) var(--mv-z);
+  --scl: var(--scl-x) var(--scl-y) var(--scl-z);
+  --skw: var(--skw-x) var(--skw-y);
+
+  /* ==============================================================================================
+		FILTER
+	============================================================================================== */
+
+  --fltr: var(--blr) var(--bri) var(--con) var(--gr) var(--hu) var(--inv) var(--opa) var(--sat)
+    var(--sep) var(--dsdw);
+
+  /* ==============================================================================================
+		BACKDROP FILTER
+	============================================================================================== */
+
+  --bfltr: var(--bblr) var(--bbri) var(--bcon) var(--bgr) var(--bhu) var(--binv) var(--bopa)
+    var(--bsat) var(--bsep) var(--bdsdw);
+
+  /* ==============================================================================================
+		CONTAINER QUERY
+	============================================================================================== */
+
+  --cq: var(--cq-id) / var(--cq-alw);
+}

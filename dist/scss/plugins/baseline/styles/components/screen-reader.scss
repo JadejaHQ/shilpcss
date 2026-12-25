@@ -1,0 +1,36 @@
+/* https://webaim.org/techniques/css/invisiblecontent */
+/* https://v3.tailwindcss.com/docs/screen-readers */
+
+/* ============================================================================================= */
+
+/*
+  why we need `.sr` instead of aria-label?
+
+  `.sr` text can also be reused by other accessibility mechanisms, referenced by `aria-labelledby`, `aria-describedby`, and included in text-based content processing (markdown text).
+
+  it also allows you to provide accessible text without overriding a name already derived from visible content (providing the supporting partial text).
+
+  - screen reader: Save changes
+    - `<button>Save <span class="sr"> changes</span></buttton>`
+
+  when `aria-label` is present and non-empty, it takes precedence over the accessible name  calculated from the element's content.
+
+  - screen reader: Save changes
+    - `<button aria-label="Save changes">Save</button>`
+    - here it overrides the accessible name calculated from the button's content. the accessible name is "Save changes", not "Save".
+*/
+
+/* ============================================================================================= */
+
+.sr {
+  display: inline;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  border-width: 0;
+  clip-path: polygon(0 0);
+  white-space: nowrap;
+  overflow: hidden;
+}

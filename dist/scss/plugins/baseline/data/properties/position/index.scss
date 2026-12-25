@@ -1,0 +1,41 @@
+@use "shilpcss/lib/utils/obj";
+
+@use "./offset";
+
+/* ============================================================================================= */
+
+$properties: obj.merge(
+  offset.$properties,
+  (
+    DEFAULT: (
+      property: "position: <v><i>;",
+      values: (
+        static: "static",
+        fixed: "fixed",
+        absolute: "absolute",
+        relative: "relative",
+        sticky: "sticky"
+      )
+    ),
+
+    block: (
+      DEFAULT: (
+        property: "inset-block: <n><v><i>;",
+        resolve: "length",
+        themeKey: "length"
+      ),
+
+      end: (
+        property: "inset-block-end: <n><v><i>;",
+        resolve: "length",
+        themeKey: "length"
+      ),
+
+      start: (
+        property: "inset-block-start: <n><v><i>;",
+        resolve: "length",
+        themeKey: "length"
+      )
+    )
+  )
+);

@@ -1,0 +1,34 @@
+@use "../lib/utils/obj";
+
+/* ============================================================================================= */
+
+$config: () !default;
+
+/* ============================================================================================= */
+
+// WARN: `DEFAULT` is not handled automatically due to `$native: true`
+@function getConfig($path, $args...) {
+  //
+  $val: obj.get($config, $path, $args...);
+
+  @if $val == null {
+    @error "system config not found for `#{$path}`";
+  }
+
+  @return $val;
+}
+
+/* ============================================================================================= */
+
+@function getVarKey($path, $args...) {
+  @return getConfig("vars-#{$path}", $deep: true, $native: false, $args...);
+}
+
+@function getVar($path, $fallback: null, $args...) {
+  //
+  @if $fallback {
+    @return "var(#{getVarKey($path, $args...)}, #{$fallback})";
+  }
+
+  @return "var(#{getVarKey($path, $args...)})";
+}

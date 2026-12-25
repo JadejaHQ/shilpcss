@@ -1,0 +1,51 @@
+$variants: (
+  first: "& > :first-child",
+  last: "& > :last-child",
+  only: "& > :only-child",
+  odd: "& > :nth-child(odd)",
+  even: "& > :nth-child(even)",
+
+  type: (
+    first: "& > :first-of-type",
+    last: "& > :last-of-type",
+    only: "& > :only-of-type"
+  ),
+
+  // not nested, not from other parents
+  ignore: (
+    first: "& > * + *",
+    last: "& > :not(:last-child)",
+    only: "& > :not(:only-child)"
+  ),
+
+  any: "& *",
+  direct: "& > *"
+);
+
+/* ============================================================================================= */
+
+@function any($value) {
+  @return "& #{$value}";
+}
+
+@function direct($value) {
+  @return "& > #{$value}";
+}
+
+@function DEFAULT($value, $last: false, $type: false) {
+  //
+  @if $type {
+    //
+    @if $last {
+      @return "& > :nth-last-of-type(#{$value})";
+    }
+
+    @return "& > :nth-of-type(#{$value})";
+  }
+
+  @if $last {
+    @return "& > :nth-last-child(#{$value})";
+  }
+
+  @return "& > :nth-child(#{$value})";
+}

@@ -1,0 +1,74 @@
+@use "./lib/utils/str";
+
+@use "./main";
+
+/* ============================================================================================= */
+
+@function get($path, $raw: false) {
+  @return main.theme(
+    $path,
+    $config: (
+      rawValue: $raw
+    )
+  );
+}
+
+@function getRaw($path) {
+  @return get(
+    $path,
+    $config: (
+      rawValue: true
+    )
+  );
+}
+
+/* ============================================================================================= */
+
+@function rawColor($path, $prefix: true) {
+  @return color($path, $raw: true, $prefix: $prefix);
+}
+
+@function color($path, $raw: false, $prefix: true) {
+  //
+  @if $prefix {
+    $path: "colors-" + $path;
+  }
+
+  @return main.theme(
+    $path,
+    $config: (
+      rawValue: $raw,
+      resolve: "color"
+    )
+  );
+}
+
+/* ============================================================================================= */
+
+@function rawLength($path, $prefix: true) {
+  @return length($path, $raw: true, $prefix: $prefix);
+}
+
+@function length($path, $raw: false, $prefix: true) {
+  //
+  @if $prefix {
+    //
+    $prefix: "length";
+
+    @if str.startsWith($path, "-") {
+      $prefix: "-" + $prefix;
+    } @else {
+      $prefix: $prefix + "-";
+    }
+
+    $path: $prefix + $path;
+  }
+
+  @return main.theme(
+    $path,
+    $config: (
+      rawValue: $raw,
+      resolve: "length"
+    )
+  );
+}

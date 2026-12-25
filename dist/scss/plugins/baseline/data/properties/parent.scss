@@ -1,0 +1,41 @@
+// https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries
+// https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@container
+// https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/container
+// https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/container-name
+// https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/container-type
+
+/* ============================================================================================= */
+
+$properties: (
+  init: (
+    property: "container: <v><i>; width: 100%<i>;",
+    values: (
+      DEFAULT: "var(--cq)"
+    )
+  ),
+
+  DEFAULT: (
+    property: "container: <v><i>;",
+    values: (
+      none: "unset"
+    )
+  ),
+
+  id: (
+    property: "--cq-id: <v><i>;",
+    values: (
+      none: "none"
+    )
+  ),
+
+  allow: (
+    property: "--cq-alw: <v><i>;",
+    values: (
+      w: "inline-size",
+      size: "size",
+      id: (
+        only: "normal"
+      )
+    )
+  )
+);

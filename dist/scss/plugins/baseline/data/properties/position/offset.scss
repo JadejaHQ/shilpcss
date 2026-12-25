@@ -1,0 +1,45 @@
+@use "shilpcss/lib/utils/obj";
+
+/* ============================================================================================= */
+
+$utilities: (
+  // individual
+  top: "top: <n><v><i>;",
+  right: "right: <n><v><i>;",
+  bottom: "bottom: <n><v><i>;",
+  left: "left: <n><v><i>;",
+
+  // group
+  x:
+    "\
+		left: <n><v><i>;\
+		right: <n><v><i>;\
+	",
+  y:
+    "\
+		top: <n><v><i>;\
+		bottom: <n><v><i>;\
+	",
+
+  // logical
+  inset: "inset: <n><v><i>;",
+  start: "inset-inline-start: <n><v><i>;",
+  end: "inset-inline-end: <n><v><i>;",
+  inline: "inset-inline: <n><v><i>;"
+);
+
+/* ============================================================================================= */
+
+$properties: ();
+
+@each $key, $value in $utilities {
+  $properties: obj.set(
+    $properties,
+    $key,
+    (
+      property: $value,
+      resolve: "length",
+      themeKey: "length"
+    )
+  );
+}

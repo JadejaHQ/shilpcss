@@ -1,0 +1,41 @@
+@use "../utils/obj";
+@use "../utils/str";
+
+@use "./utilities";
+@use "./values";
+
+/* ============================================================================================= */
+
+@function get($inlineThemeConfig, $path) {
+  @if str.valid($path) {
+    //
+    $utility: utilities.create($path);
+
+    $valuePath: obj.get($utility, "path");
+    $variant: obj.get($utility, "variant");
+
+    @if $variant and obj.get($inlineThemeConfig, "variant") != true {
+      $valuePath: $valuePath + "/" + $variant;
+      $variant: null;
+    }
+
+    $value: values.resolve(
+      $obj: obj.get($inlineThemeConfig, "values"),
+      $path: $valuePath,
+      $variant: $variant,
+      $resolve: obj.get($inlineThemeConfig, "resolve"),
+      $raw: obj.get($inlineThemeConfig, "rawValue"),
+      $fullPath: $path
+    );
+
+    @if obj.get($utility, "negative") {
+      $value: "-" + $value;
+    }
+
+    @if obj.get($utility, "important") {
+      $value: $value + " !important";
+    }
+
+    @return #{$value};
+  }
+}

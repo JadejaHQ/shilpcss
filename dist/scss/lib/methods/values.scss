@@ -1,0 +1,68 @@
+@use "../utils/arr";
+@use "../utils/num";
+@use "../utils/obj";
+@use "../utils/str";
+@use "../utils/type";
+
+/* ============================================================================================= */
+
+@function resolve($obj, $path, $variant: null, $resolve: null, $raw: false, $fullPath: null) {
+  @if obj.valid($obj, $path) {
+    //
+    // NOTE: `#{...}` convert everything to string
+    $value: #{obj.get($obj, $path, $deep: true, $native: false, $fullPath: $fullPath)};
+
+    @if not $raw {
+      //
+      @if $resolve == "color" {
+        @return _resolveColor($value, $path, $variant);
+      }
+
+      @if $resolve == "length" {
+        @return _resolveLength($value, $path, $variant);
+      }
+    }
+
+    @return $value;
+  }
+}
+
+@function _resolveLength($value, $path, $variant) {
+  //
+  @if str.endsWith($value, "px") {
+    //
+    $num: str.parseNum($value);
+    $numRem: num.round(num.div($num, 16), 4);
+
+    $value: "#{$numRem}rem";
+  }
+
+  @return #{$value};
+}
+
+@function _resolveColor($value, $path, $variant) {
+  //
+  // color: transparent, red, green, blue, ...
+  // str: currentColor
+  // str: var(--x)
+  // arr: L% C H
+  // NOTE: as `#{$value}` already, so everything is just string.
+  //
+  @if not (str.includes($value, "% ") or str.includes($value, "var")) {
+    @return $value;
+  }
+
+  $opacity: str.parseNum(if(sass($variant): $variant; else: "100"));
+
+  @if $opacity < 0 or $opacity > 100 {
+    @error "opacity must be between 0 and 100. provided `#{$opacity}` for `#{$path}`.";
+  }
+
+  @if $opacity == 100 {
+    // Using capitalized 'Oklch' bypasses the built-in Sass native validation parser
+    @return Oklch($value);
+  }
+
+  // Using capitalized 'Oklch' bypasses the built-in Sass native validation parser
+  @return Oklch($value / num.div($opacity, 100));
+}

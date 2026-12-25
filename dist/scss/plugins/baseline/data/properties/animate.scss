@@ -1,0 +1,289 @@
+$properties: (
+  DEFAULT: (
+    property: "animation: <v><i>;",
+    values: (
+      // animation: name [duration] [flow] [delay] [loop] [path] [mode] [state];
+      none: "none",
+      bounce: "bounce 1s infinite",
+      ping: "ping 1s var(--ease-out) infinite",
+      pulse: "pulse 2s var(--ease-pulse) infinite",
+      rotate: "rotate 1s linear infinite",
+      shake: "shake 0.3s ease-in-out",
+      wiggle: "wiggle 1s var(--ease-in-out) infinite"
+    )
+  ),
+
+  delay: (
+    property: "animation-delay: <n><v><i>;",
+    themeKey: "time"
+  ),
+
+  direction: (
+    property: "animation-direction: <v><i>;",
+    values: (
+      // from -> to
+      normal: "normal",
+      // to -> from
+      reverse: "reverse",
+      // from -> to -> from
+      boomerang: "alternate-reverse",
+      // to -> from -> to
+      strikeBack: "alternate"
+    )
+  ),
+
+  duration: (
+    property: "animation-duration: <v><i>;",
+    themeKey: "time",
+    values: (
+      auto: "auto"
+    )
+  ),
+
+  enter: (
+    property: "<v>",
+    values: (
+      DEFAULT: "animation-name: enter<i>;",
+      unset:
+        "\
+				--entr-opct: unset<i>;\
+				--entr-scl: unset<i>;\
+				--entr-rtt: unset<i>;\
+				--entr-mv-x: unset<i>;\
+				--entr-mv-y: unset<i>;\
+			"
+    )
+  ),
+
+  exit: (
+    property: "<v>",
+    values: (
+      DEFAULT: "animation-name: exit<i>;",
+      unset:
+        "\
+				--ext-opct: unset<i>;\
+				--ext-scl: unset<i>;\
+				--ext-rtt: unset<i>;\
+				--ext-mv-x: unset<i>;\
+				--ext-mv-y: unset<i>;\
+			"
+    )
+  ),
+
+  fade: (
+    in: (
+      property: "--entr-opct: <v><i>;",
+      themeKey: "fractions",
+      values: (
+        DEFAULT: "1"
+      )
+    ),
+
+    out: (
+      property: "--ext-opct: <v><i>;",
+      themeKey: "fractions",
+      values: (
+        DEFAULT: "1"
+      )
+    )
+  ),
+
+  flow: (
+    property: "animation-timing-function: <v><i>;",
+    themeKey: "flow"
+  ),
+
+  loop: (
+    property: "animation-iteration-count: <v><i>;",
+    values: (
+      infinite: "infinite",
+      none: "none",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4"
+    )
+  ),
+
+  mode: (
+    property: "animation-fill-mode: <v><i>;",
+    values: (
+      backward: "backwards",
+      forward: "forwards",
+      both: "both",
+      none: "none"
+    )
+  ),
+
+  name: (
+    property: "animation-name: <v><i>;",
+    values: (
+      enter: "enter",
+      exit: "exit"
+    )
+  ),
+
+  rotate: (
+    in: (
+      property: "--entr-rtt: <n><v><i>;",
+      themeKey: "angles",
+      values: (
+        none: "none"
+      )
+    ),
+
+    out: (
+      property: "--ext-rtt: <n><v><i>;",
+      themeKey: "angles",
+      values: (
+        none: "none"
+      )
+    )
+  ),
+
+  scale: (
+    in: (
+      property: "--entr-scl: <n><v><i>;",
+      themeKey: "fractions",
+      values: (
+        DEFAULT: "1.1",
+        none: "none"
+      )
+    ),
+
+    out: (
+      property: "--ext-scl: <n><v><i>;",
+      themeKey: "fractions",
+      values: (
+        DEFAULT: "1.1",
+        none: "none"
+      )
+    )
+  ),
+
+  slide: (
+    in: (
+      from: (
+        top: (
+          property: "--entr-mv-y: <n>calc(<v> * -1)<i>;",
+          themeKey: "length",
+          resolve: "length",
+          values: (
+            DEFAULT: "100%"
+          )
+        ),
+
+        bottom: (
+          property: "--entr-mv-y: <n><v><i>;",
+          themeKey: "length",
+          resolve: "length",
+          values: (
+            DEFAULT: "100%"
+          )
+        ),
+
+        left: (
+          property: "--entr-mv-x: <n>calc(<v> * -1)<i>;",
+          themeKey: "length",
+          resolve: "length",
+          values: (
+            DEFAULT: "100%"
+          )
+        ),
+
+        right: (
+          property: "--entr-mv-x: <n><v><i>;",
+          themeKey: "length",
+          resolve: "length",
+          values: (
+            DEFAULT: "100%"
+          )
+        ),
+
+        start: (
+          property: "--entr-mv-x: <n>calc(<v> * -1 * var(--dir))<i>;",
+          themeKey: "length",
+          resolve: "length",
+          values: (
+            DEFAULT: "100%"
+          )
+        ),
+
+        end: (
+          property: "--entr-mv-x: <n>calc(<v> * var(--dir))<i>;",
+          themeKey: "length",
+          resolve: "length",
+          values: (
+            DEFAULT: "100%"
+          )
+        )
+      )
+    ),
+
+    out: (
+      to: (
+        top: (
+          property: "--ext-mv-y: <n>calc(<v> * -1)<i>;",
+          themeKey: "length",
+          resolve: "length",
+          values: (
+            DEFAULT: "100%"
+          )
+        ),
+
+        bottom: (
+          property: "--ext-mv-y: <n><v><i>;",
+          themeKey: "length",
+          resolve: "length",
+          values: (
+            DEFAULT: "100%"
+          )
+        ),
+
+        left: (
+          property: "--ext-mv-x: <n>calc(<v> * -1)<i>;",
+          themeKey: "length",
+          resolve: "length",
+          values: (
+            DEFAULT: "100%"
+          )
+        ),
+
+        right: (
+          property: "--ext-mv-x: <n><v><i>;",
+          themeKey: "length",
+          resolve: "length",
+          values: (
+            DEFAULT: "100%"
+          )
+        ),
+
+        start: (
+          property: "--ext-mv-x: <n>calc(<v> * -1 * var(--dir))<i>;",
+          themeKey: "length",
+          resolve: "length",
+          values: (
+            DEFAULT: "100%"
+          )
+        ),
+
+        end: (
+          property: "--ext-mv-x: <n>calc(<v> * var(--dir))<i>;",
+          themeKey: "length",
+          resolve: "length",
+          values: (
+            DEFAULT: "100%"
+          )
+        )
+      )
+    )
+  ),
+
+  state: (
+    property: "animation-play-state: <v><i>;",
+    values: (
+      paused: "paused",
+      playing: "running"
+    )
+  )
+);

@@ -1,0 +1,314 @@
+/*
+
+Shilp CSS Base Styles
+
+purpose:
+apply default visual styles using the design system and establish global UI
+defaults.
+
+this file sets baseline styles for:
+- page colors
+- typography defaults
+- heading hierarchy
+- interactive element behavior
+- and so on...
+
+the goal is to provide sensible defaults styles and most values are driven by CSS variables so the appearance can be customized without rewriting the styles (mostly).
+
+customization:
+override in your own styles to change behavior globally.
+
+*/
+
+/* ============================================================================================= */
+
+@use "shilpcss" as *;
+
+/* ============================================================================================= */
+
+$enableButtonPress: getSystemConfig("motion-buttonPress");
+$pullToRefresh: getSystemConfig("pullToRefresh");
+
+$buttonPress: getVar("buttonPress");
+$zoom: getVar("zoom");
+
+/* ================================================================================================
+	DEFAULT BORDER COLOR
+================================================================================================ */
+
+/* set zoom size explicitely (helps with accessible sizing) */
+html,
+:host {
+  zoom: #{$zoom};
+
+  /* necessary for pull to refresh behavior on mobile devices */
+  @include layout("overflow-hidden overflow-y-auto");
+
+  /* enable pull to refresh behavior if configured */
+  // WARN: enabled where browser (mobile/tablet/touchscreen) supports pull to refresh behavior
+  @if $pullToRefresh == true or $pullToRefresh == "auto" {
+    @include live("scroll-lock-y-auto");
+  } @else {
+    @include live("scroll-lock-y");
+  }
+}
+
+/* ================================================================================================
+	DEFAULT BORDER COLOR
+================================================================================================ */
+
+/* set default border color to element, if it has border. */
+*,
+*::before,
+*::after,
+input::file-selector-button {
+  @include border("color-border");
+}
+
+/* ================================================================================================
+	DEFAULT BODY COLORS, FONT & SPACING
+================================================================================================ */
+
+/*
+  1. set default colors, font family and increase default letter spacing.
+  2. cover full viewport and set scroll.
+*/
+body {
+  @include bg("color-bg");
+  @include text("color-fg font-body gap");
+  @include size("is-full");
+  @include layout("overflow-hidden overflow-y-auto");
+  @include flex("dir-col");
+}
+
+/* ================================================================================================
+	DEFAULT TEXT SELECTION COLORS
+================================================================================================ */
+
+/* set default colors. */
+::selection {
+  @include bg("color-primary");
+  @include text("color-primary-fg");
+}
+
+/* ================================================================================================
+  DEFAULT LAYOUT STYLES
+================================================================================================ */
+
+/* make everything flex inside body. */
+body,
+body *,
+*::before,
+*::after {
+  @include layout("flex");
+  @include flex("dir-row");
+}
+
+/* make every flex child to be not shrink */
+body,
+body * {
+  @include for("childs-direct") {
+    @include flex("shrink-0");
+    @include size("min-0");
+  }
+}
+
+.layout-dynamic {
+  body {
+    @include size("is-full");
+    @include layout("overflow-hidden overflow-y-auto");
+  }
+}
+.layout-fixed {
+  body {
+    @include size("is-full");
+    @include layout("overflow-hidden");
+    @include position("relative");
+  }
+}
+/*
+  `layout-fixed-scroll` and `layout-safe-area` are almost similar
+  in terms of covering the full viewport and handling scroll behaviour
+*/
+.layout-fixed-scroll {
+  body {
+    @include size("is-full");
+    @include layout("overflow-hidden overflow-y-auto");
+  }
+}
+.layout-safe-area {
+  body {
+    @include size("is-full");
+    @include layout("overflow-hidden overflow-y-auto");
+  }
+}
+
+/*
+  CSR always need a root element. but, frameworks like next, nuxt, svelte-kit doesn't.
+  Implement same in these frameworks to keep the layout behaviour consistent.
+*/
+#root {
+  /*
+    https://base-ui.com/react/overview/quick-start#portals
+
+    This style creates a separate stacking context for your application’s `#root` element. This way, popups always appear above the page contents, and any `z-index` property in your styles won’t interfere with them.
+  */
+  @include layout("isolate");
+
+  @include size("is-full");
+  @include space("gap-0");
+}
+
+/*
+  complement non-interactive behaviour visually.
+
+  browser removes:
+  - click
+  - focus
+  - accessibility
+  - other interactions.
+  - hides from `ctrl + f` or `cmd + f` search results.
+    - NOTE: not supported by safari (iOS, webview on iOS, macOS)
+*/
+[inert]:not([data-inert-visible]) {
+  @include filter("init blur-sm");
+}
+
+/* ================================================================================================
+	DEFAULT BUTTONS & LINKS STYLES
+================================================================================================ */
+
+/* reset line height to prevent unconsistent vertical spacing. */
+
+.btn,
+button,
+[role="button"],
+:where(input, button):where([type="button"], [type="reset"], [type="submit"]),
+input::file-selector-button {
+  @include live("select-none");
+  @include text("h-1");
+}
+
+a {
+  @include live("select-none");
+}
+
+@if $enableButtonPress {
+  :where(
+      .btn,
+      button,
+      [role="button"],
+      :where(input, button):where([type="button"], [type="reset"], [type="submit"])
+    ):active:not([aria-haspopup]):not(.no-press),
+  input:active:not([aria-haspopup]):not(.no-press)::file-selector-button {
+    //
+    @include phase("for-scale duration-50 flow-warp");
+    @include adjust("origin-center");
+
+    @include adjust(
+      "scale",
+      $config: (
+        value: $buttonPress
+      )
+    );
+  }
+}
+
+/* ================================================================================================
+	DEFAULT HEADINGS STYLES
+================================================================================================ */
+
+/*
+  1. set default font family.
+  2. set sensible line height.
+*/
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @include text("font-display"); /* 1 */
+  @include text("h-base"); /* 2 */
+}
+
+/* set sensible font weights. */
+h1,
+h2 {
+  @include text("thick-6");
+}
+h3,
+h4,
+h5,
+h6 {
+  @include text("thick-5");
+}
+
+/* set dynamic font sizes. */
+@each $level in ("h1", "h2", "h3", "h4", "h5", "h6") {
+  #{$level} {
+    font-size: var(--#{$level});
+  }
+}
+
+/* ================================================================================================
+  DEFAULT SEMANTICS
+================================================================================================ */
+
+li {
+  @include layout("list-item");
+}
+
+span {
+  @include layout("inline-flex");
+}
+
+* {
+  @include for("aria-invalid") {
+    @include border("color-danger");
+    @include text("color-danger");
+    @include live("outline-color-danger");
+  }
+}
+
+.danger {
+  @include live("outline-color-danger");
+}
+
+/* ================================================================================================
+	DEFAULT TEXT STYLES
+================================================================================================ */
+
+/* set default font family */
+code,
+kbd,
+samp,
+pre {
+  @include text("font-code");
+}
+
+/* cut text at the end of the line and add an ellipsis */
+.truncate {
+  @include layout("overflow-hidden");
+  @include text("space-nowrap overflow-ellipsis");
+}
+
+/* ================================================================================================
+	DEFAULT SVG STYLE
+================================================================================================ */
+
+svg {
+  @include layout("inline");
+  @include flex("shrink-0");
+  @include live("events-none");
+  @include size("is-4");
+
+  @include for("match-ignore", "[fill]") {
+    @include svg("fill-current");
+  }
+}
+
+/* flip the horizontal direction of icon */
+.rtl [data-rtl="true"] {
+  @include adjust("rotate-y-180");
+}

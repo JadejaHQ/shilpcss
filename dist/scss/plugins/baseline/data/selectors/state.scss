@@ -1,0 +1,29 @@
+$variants: (
+  disabled: "&:disabled",
+  enabled: "&:enabled",
+  empty: "&:empty",
+  hover: (
+    DEFAULT: (
+      "@media (hover: hover)",
+      "&:hover"
+    ),
+    media: "@media (hover: hover)",
+    real: "&:hover"
+  ),
+  focus: (
+    DEFAULT: "&:focus-visible",
+    real: "&:focus",
+    within: "&:focus-within"
+  ),
+  visited: "&:visited",
+  target: "&:target",
+
+  // active during user interaction (press/hold/trigger)
+  active: "&:active",
+
+  // `inert` attribute
+  frozen: (
+    DEFAULT: "[inert] &",
+    self: "&[inert]"
+  )
+);

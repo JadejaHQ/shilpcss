@@ -1,0 +1,49 @@
+$values: (
+  // --radius: 8px;
+  // NOTE: unit of `--radius` wiil be inferred, px --> px, rem --> rem
+  radius: (
+    "0": "0px",
+    none: "0px",
+    // 4px
+    xs: "calc(var(--radius) * 0.5)",
+    // 6px
+    sm: "calc(var(--radius) * 0.75)",
+    // 8px
+    DEFAULT: "var(--radius)",
+    // 12px
+    md: "calc(var(--radius) * 1.5)",
+    // 16px
+    lg: "calc(var(--radius) * 2)",
+    // 20px
+    xl: "calc(var(--radius) * 2.5)",
+    // 24px
+    "2xl": "calc(var(--radius) * 3)",
+
+    // WARN: always fully rounded untill explicitely set to 0
+    full: "calc(infinity * 1px)"
+  ),
+
+  style: (
+    none: "none",
+    hidden: "hidden",
+    dashed: "dashed",
+    dotted: "dotted",
+    solid: "solid",
+    DEFAULT: "solid",
+    double: "double",
+    groove: "groove",
+    ridge: "ridge",
+    inset: "inset",
+    outset: "outset"
+  ),
+
+  thickness: (
+    "0": "0px",
+    none: "0px",
+    DEFAULT: "1px",
+    px: "1px",
+    "2": "2px",
+    "3": "3px",
+    "4": "4px"
+  )
+);

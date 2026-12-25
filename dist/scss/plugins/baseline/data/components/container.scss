@@ -1,0 +1,22 @@
+// https://v3.tailwindcss.com/docs/container#using-the-container
+// https://getbootstrap.com/docs/5.3/layout/containers/
+
+/* ============================================================================================= */
+
+$config: (
+  // max-width = breakpoint - 2 * spacing
+  spacing: (
+    sm: "40px",
+    md: "48px",
+    lg: "56px",
+    xl: "60px",
+    mac: "80px",
+    max: "240px"
+  ),
+
+  // horizontal padding
+  inlinePadding: (
+    DEFAULT: "16px",
+    xs: "24px"
+  )
+);

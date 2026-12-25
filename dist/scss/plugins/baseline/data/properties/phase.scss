@@ -1,0 +1,44 @@
+$properties: (
+  DEFAULT: (
+    property: "transition: <v><i>;",
+    values: (
+      none: "none"
+      // transition: property duration [flow] [delay];
+    )
+  ),
+
+  delay: (
+    property: "transition-delay: <v><i>;",
+    themeKey: "time"
+  ),
+
+  duration: (
+    property: "transition-duration: <v><i>;",
+    themeKey: "time"
+  ),
+
+  flow: (
+    property: "transition-timing-function: <v><i>;",
+    themeKey: "flow"
+  ),
+
+  for: (
+    property: "transition-property: <v><i>;",
+    values: (
+      none: "none",
+      all: "all",
+      properties: "var(--trnst-pprts)",
+      colors: "var(--trnst-clrs)",
+      filters: "var(--trnst-fltrs)",
+      animate: "var(--trnst-anmt)",
+      adjust: "transform",
+      move: "translate",
+      rotate: "rotate",
+      scale: "scale",
+      opacity: "opacity",
+      shadow: "box-shadow",
+      w: "width",
+      h: "height"
+    )
+  )
+);

@@ -1,0 +1,99 @@
+@use "../utils/arr";
+@use "../utils/obj";
+@use "../utils/str";
+@use "../utils/type";
+
+@use "./properties";
+
+/* ============================================================================================= */
+
+@function resolve($theme, $obj, $utilitiesStr, $config: ()) {
+  @if str.valid($utilitiesStr) and obj.valid($obj, $utilitiesStr) {
+    //
+    $properties: ();
+
+    @if obj.has($config, "value") and not obj.has($config, "rawValue") {
+      $config: obj.set($config, "rawValue", true);
+    }
+
+    @each $utilityStr in str.split($utilitiesStr, " ") {
+      //
+      $utility: obj.set(create($utilityStr), "config", $config);
+
+      $important: obj.get($config, "important");
+
+      @if $important {
+        $utility: obj.set($utility, "important", true);
+      }
+
+      $resolved: _resolveConfig($obj, $utility);
+
+      $properties: obj.merge(
+        $properties,
+        properties.resolve(
+          $theme: $theme,
+          $propertyConfig: arr.get($resolved, 1),
+          $valuePath: arr.get($resolved, 2),
+          $variant: arr.get($resolved, 3),
+          $utilityStr: $utilityStr,
+          $utility: $utility
+        )
+      );
+    }
+
+    @return $properties;
+  }
+}
+
+@function create($utilityStr) {
+  @if str.valid($utilityStr) {
+    //
+    $path: $utilityStr;
+    $negative: false;
+    $important: false;
+    $variant: null;
+
+    @if str.startsWith($path, "-") {
+      $negative: true;
+      $path: str.slice($path, 2);
+    }
+
+    @if str.endsWith($path, "!") {
+      $important: true;
+      $path: str.slice($path, $end: -1);
+    }
+
+    @if str.includes($path, "/") {
+      $split: str.split($path, "/");
+      $path: arr.get($split, 1);
+      $variant: arr.get($split, 2);
+    }
+
+    @return (negative: $negative, path: $path, variant: $variant, important: $important);
+  }
+}
+
+@function _resolveConfig($obj, $utility) {
+  //
+  $path: obj.get($utility, "path");
+
+  $resolved: properties.resolveConfig($obj, str.split($path), 1, $path: $path);
+
+  $propertyConfig: arr.get($resolved, 1);
+  $valueTokens: arr.get($resolved, 2);
+
+  @if not type.obj($propertyConfig) or not obj.has($propertyConfig, "property") {
+    @error "invalid property configuration for `#{obj.get($utility, "path")}`.";
+  }
+
+  $valuePath: arr.join($valueTokens, $fallback: "DEFAULT");
+
+  $variant: obj.get($utility, "variant");
+
+  @if $variant and obj.get($propertyConfig, "variant") != true {
+    $valuePath: $valuePath + "/" + $variant;
+    $variant: null;
+  }
+
+  @return $propertyConfig, $valuePath, $variant;
+}

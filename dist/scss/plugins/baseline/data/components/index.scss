@@ -1,0 +1,21 @@
+@use "sass:meta";
+
+@use "shilpcss/lib/utils/obj";
+
+/* ============================================================================================= */
+
+@use "./button";
+@use "./container";
+@use "./limit-lines" as limitLines;
+
+$modules: ("button", "container", "limitLines");
+
+/* ============================================================================================= */
+
+$properties: ();
+$configs: ();
+
+@each $mod in $modules {
+  $properties: obj.set($properties, $mod, obj.get(meta.module-variables($mod), "properties"));
+  $configs: obj.set($configs, $mod, obj.get(meta.module-variables($mod), "config"));
+}

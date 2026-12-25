@@ -1,0 +1,39 @@
+@use "sass:meta";
+
+@use "shilpcss/lib/utils/obj";
+
+/* ============================================================================================= */
+
+@use "./angles";
+@use "./blend";
+@use "./border";
+@use "./colors";
+@use "./filters";
+@use "./flex-grid" as flexGrid;
+@use "./flow";
+@use "./global";
+@use "./length";
+@use "./numbers";
+@use "./time";
+
+$modules: (
+  "angles",
+  "blend",
+  "border",
+  "colors",
+  "filters",
+  "flexGrid",
+  "flow",
+  "global",
+  "length",
+  "numbers",
+  "time"
+);
+
+/* ============================================================================================= */
+
+$values: ();
+
+@each $mod in $modules {
+  $values: obj.set($values, $mod, obj.get(meta.module-variables($mod), "values"));
+}

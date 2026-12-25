@@ -1,0 +1,73 @@
+@use "shilpcss/lib/utils/obj";
+
+/* ============================================================================================= */
+
+$utilities: (
+  // all sides
+  DEFAULT: "border-color: <v><i>;",
+  shadow: "--b-sdw-clr: <v><i>;",
+
+  // individual
+  top: "border-top-color: <v><i>;",
+  right: "border-right-color: <v><i>;",
+  bottom: "border-bottom-color: <v><i>;",
+  left: "border-left-color: <v><i>;",
+
+  // group
+  x:
+    "\
+		border-left-color: <v><i>;\
+		border-right-color: <v><i>;\
+	",
+  y:
+    "\
+		border-top-color: <v><i>;\
+		border-bottom-color: <v><i>;\
+	",
+
+  // logical
+  inline: "border-inline-color: <v><i>;",
+  start: "border-inline-start-color: <v><i>;",
+  end: "border-inline-end-color: <v><i>;"
+  //// divider - can be created with childs or self mixin
+);
+
+/* ============================================================================================= */
+
+$properties: (
+  block: (
+    DEFAULT: (
+      property: "border-block-color: <v><i>;",
+      resolve: "color",
+      themeKey: "colors",
+      variant: true
+    ),
+
+    end: (
+      property: "border-block-end-color: <v><i>;",
+      resolve: "color",
+      themeKey: "colors",
+      variant: true
+    ),
+
+    start: (
+      property: "border-block-start-color: <v><i>;",
+      resolve: "color",
+      themeKey: "colors",
+      variant: true
+    )
+  )
+);
+
+@each $key, $value in $utilities {
+  $properties: obj.set(
+    $properties,
+    $key,
+    (
+      property: $value,
+      resolve: "color",
+      themeKey: "colors",
+      variant: true
+    )
+  );
+}

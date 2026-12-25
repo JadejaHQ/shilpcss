@@ -1,0 +1,41 @@
+/*
+
+Shilp CSS Utility Classes
+
+purpose:
+provide a very tiny set of utility classes to ease the work of dynamic components controlled by props.
+
+this must be in the very last item in the `@layer` system to increaes the specificity over base component styles.
+
+NOTE: this is very tiny set of utilities included within Shilp CSS. Shilp CSS stricly recommends using props to add any dynamic classes for customisation and style it in a `.scss` file. Shilp CSS is not an "utility classes in html".
+
+customization:
+override in your own styles to change behavior globally.
+
+*/
+
+/* ============================================================================================= */
+
+@use "shilpcss" as *;
+
+/* ============================================================================================= */
+
+.row {
+  @include flex("dir-row");
+}
+
+.-row {
+  @include flex("dir-row-reverse");
+}
+
+.col {
+  @include flex("dir-col");
+}
+
+.-col {
+  @include flex("dir-col-reverse");
+}
+
+.expand {
+  @include flex("expand");
+}

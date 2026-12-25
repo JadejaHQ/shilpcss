@@ -1,0 +1,243 @@
+$properties: (
+  DEFAULT: (
+    property: "transform: <v><i>;",
+    values: (
+      none: "none"
+      // transform: [translate()] [translateX()] [translateY()] [translateZ()] [translate3d()] [rotate()] [rotateX()] [rotateY()] [rotateZ()] [rotate3d()] [scale()] [scaleX()] [scaleY()] [scaleZ()] [scale3d()] [skew()] [skewX()] [skewY()] [perspective()] [matrix()] [matrix3d()];
+    )
+  ),
+
+  backside: (
+    property: "backface-visibility: <v><i>;",
+    values: (
+      show: "visible",
+      hide: "hidden"
+    )
+  ),
+
+  distance: (
+    DEFAULT: (
+      property: "perspective: <v><i>;",
+      rawValue: true,
+      values: (
+        none: "none",
+        dramatic: "100px",
+        near: "300px",
+        normal: "500px",
+        midRange: "800px",
+        distant: "1200px"
+      )
+    ),
+
+    origin: (
+      property: "perspective-origin: <n><v><i>;",
+      resolve: "length",
+      rawValue: true,
+      themeKey: "length",
+      values: (
+        // perspective-origin: x y;
+        center: "center",
+        right: "right",
+        left: "left",
+        end: "var(--end)",
+        start: "var(--start)",
+        top: (
+          DEFAULT: "top",
+          left: "left top",
+          right: "right top",
+          start: "var(--start) top",
+          end: "var(--end) top"
+        ),
+        bottom: (
+          DEFAULT: "bottom",
+          left: "left bottom",
+          right: "right bottom",
+          start: "var(--start) bottom",
+          end: "var(--end) bottom"
+        )
+      )
+    )
+  ),
+
+  move: (
+    DEFAULT: (
+      property: "translate: <n><v><i>;",
+      resolve: "length",
+      themeKey: "length",
+      values: (
+        DEFAULT: "var(--mv)",
+        none: "none"
+      )
+    ),
+
+    x: (
+      property: "--mv-x: <n><v><i>;",
+      resolve: "length",
+      themeKey: "length"
+    ),
+
+    i: (
+      property: "--mv-x: <n>calc(<v> * var(--dir))<i>;",
+      resolve: "length",
+      themeKey: "length"
+    ),
+
+    y: (
+      property: "--mv-y: <n><v><i>;",
+      resolve: "length",
+      themeKey: "length"
+    ),
+
+    z: (
+      property: "--mv-z: <n><v><i>;",
+      resolve: "length",
+      themeKey: "length"
+    )
+  ),
+
+  origin: (
+    property: "transform-origin: <n><v><i>;",
+    resolve: "length",
+    themeKey: "length",
+    values: (
+      // transform-origin: x y;
+      center: "center",
+      right: "right",
+      left: "left",
+      end: "var(--end)",
+      start: "var(--start)",
+      top: (
+        DEFAULT: "top",
+        left: "left top",
+        right: "right top",
+        start: "var(--start) top",
+        end: "var(--end) top"
+      ),
+      bottom: (
+        DEFAULT: "bottom",
+        left: "left bottom",
+        right: "right bottom",
+        start: "var(--start) bottom",
+        end: "var(--end) bottom"
+      )
+    )
+  ),
+
+  rotate: (
+    DEFAULT: (
+      property: "rotate: calc(<v> * var(--dir))<i>;",
+      themeKey: "angles",
+      values: (
+        none: "none"
+      )
+    ),
+
+    x: (
+      property: "rotate: x <n><v><i>;",
+      themeKey: "angles",
+      values: (
+        none: "none"
+      )
+    ),
+
+    i: (
+      property: "rotate: y <n>calc(<v> * var(--dir))<i>;",
+      themeKey: "angles",
+      values: (
+        none: "none"
+      )
+    ),
+
+    y: (
+      property: "rotate: y <n><v><i>;",
+      themeKey: "angles",
+      values: (
+        none: "none"
+      )
+    ),
+
+    z: (
+      property: "rotate: z <n><v><i>;",
+      themeKey: "angles",
+      values: (
+        none: "none"
+      )
+    )
+  ),
+
+  scale: (
+    DEFAULT: (
+      property: "scale: <v><i>;",
+      themeKey: "fractions",
+      values: (
+        DEFAULT: "var(--scl)",
+        none: "none"
+      )
+    ),
+
+    x: (
+      property: "--scl-x: <n><v><i>;",
+      themeKey: "fractions",
+      values: (
+        DEFAULT: "1.1"
+      )
+    ),
+
+    i: (
+      property: "--scl-x: <n>calc(<v> * var(--dir))<i>;",
+      themeKey: "fractions",
+      values: (
+        DEFAULT: "1.1"
+      )
+    ),
+
+    y: (
+      property: "--scl-y: <n><v><i>;",
+      themeKey: "fractions",
+      values: (
+        DEFAULT: "1.1"
+      )
+    ),
+
+    z: (
+      property: "--scl-z: <n><v><i>;",
+      themeKey: "fractions",
+      values: (
+        DEFAULT: "1.1"
+      )
+    )
+  ),
+
+  shape: (
+    property: "transform-style: <v><i>;",
+    values: (
+      "2d": "flat",
+      "3d": "preserve-3d"
+    )
+  ),
+
+  skew: (
+    DEFAULT: (
+      property: "transform: skew(<v>)<i>;",
+      themeKey: "angles",
+      values: (
+        DEFAULT: "var(--skw)"
+      )
+    ),
+
+    x: (
+      property: "--skw-x: <n><v><i>;",
+      themeKey: "angles"
+    ),
+
+    i: (
+      property: "--skw-x: <n>calc(<v> * var(--dir))<i>;",
+      themeKey: "angles"
+    ),
+
+    y: (
+      property: "--skw-y: <n><v><i>;",
+      themeKey: "angles"
+    )
+  )
+);

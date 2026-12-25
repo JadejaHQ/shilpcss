@@ -1,0 +1,19 @@
+@use "../lib/utils/obj";
+
+/* ============================================================================================= */
+
+$config: () !default;
+
+/* ============================================================================================= */
+
+// WARN: `DEFAULT` is not hanlded automatically due to `$native: true`
+@function getConfig($path, $args...) {
+  //
+  $val: obj.get($config, $path, $args...);
+
+  @if $val == null {
+    @error "config not found for `#{$path}`";
+  }
+
+  @return $val;
+}
