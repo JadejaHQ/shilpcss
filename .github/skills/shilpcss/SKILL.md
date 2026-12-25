@@ -76,7 +76,9 @@ Use [`README.md`](../../../README.md) for additional context.
 - Store color values as quoted `"L% C H"` strings. Capitalized `Oklch(...)` can bypass Sass
   validation when interpolating `theme(...)`; the CLI lowercases `Oklch` when purge or transform is
   enabled.
-- Baseline theming is class-based: it uses `color-scheme: light;` by default and switches to `dark` on `html.dark`; configure `light` or `dark` class explicitly with JavaScript because themes do not follow the operating-system preference automatically.
+- Baseline theming is class-based: it uses `color-scheme: light;` by default and switches to `dark`
+  on `html.dark`; configure `light` or `dark` class explicitly with JavaScript because themes do not
+  follow the operating-system preference automatically.
 - The Baseline animation stylesheet disables transitions and animations while `theme-switching` is
   on `html` or a shadow host. Application code must add the class before changing theme state and
   remove it after the updated theme renders.

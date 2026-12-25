@@ -15,12 +15,12 @@
   "scripts": {
     "check": "oxfmt --check && tsc && echo \"\nTypeScript compilation check succeeded.\n\"",
     "fix": "oxfmt",
-    "build:nc": "tsdown",
+    "build:nc": "tsdown && echo \"\n✅ Build succeeded.\n\"",
     "build": "pnpm check && pnpm build:nc",
     "prepare:publish": "pnpm build && git add -f dist/"
   },
   "dependencies": {
-    "browserslist": "^4.29.6",
+    "browserslist": "^4.30.0",
     "fast-glob": "^3.3.3",
     "front-matter": "^4.0.2",
     "lightningcss": "^1.33.0",
@@ -29,12 +29,12 @@
   "devDependencies": {
     "@types/node": "^24.19.5",
     "cac": "^7.1.1",
-    "oxfmt": "^0.83.0",
-    "tsdown": "^0.23.11",
+    "oxfmt": "^0.84.0",
+    "tsdown": "^0.23.12",
     "typescript": "^7.1.2"
   },
   "peerDependencies": {
-    "sass-embedded": "^2.2.0"
+    "sass-embedded": "^2.3.0"
   },
   "keywords": [
     "shilpcss",

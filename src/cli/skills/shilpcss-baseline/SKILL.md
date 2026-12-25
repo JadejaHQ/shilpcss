@@ -99,7 +99,9 @@ Use the framework examples as references and tailor their output paths to the us
 - Keep full, statically visible class names when PurgeCSS is enabled. Include the relevant built
   HTML and JavaScript in the optimizer's `shilpConfig.content` glob; avoid dynamically concatenating
   class names.
-- Baseline theming is class-based: it uses `color-scheme: light;` by default and switches to `dark` on `html.dark`; configure `light` or `dark` class explicitly with JavaScript because themes do not follow the operating-system preference automatically.
+- Baseline theming is class-based: it uses `color-scheme: light;` by default and switches to `dark`
+  on `html.dark`; configure `light` or `dark` class explicitly with JavaScript because themes do not
+  follow the operating-system preference automatically.
 - During a runtime theme change, temporarily add `theme-switching` to `document.documentElement`
   before changing the active theme selector, and remove it after the new theme has rendered. The
   Baseline animation stylesheet disables transitions and animations on that root and its
