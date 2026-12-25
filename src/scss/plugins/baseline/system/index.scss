@@ -12,6 +12,8 @@ $default: (
   fonts: fonts.$config,
   motion: motion.$config,
   parent: parent.$config,
+  // WARN: enabled where browser (mobile/tablet/touchscreen) supports pull to refresh behavior
+  pullToRefresh: "auto",
   radius: "8px",
   screens: screens.$config,
   vars: vars.$config,

@@ -143,7 +143,7 @@ The steps below configure the official Baseline plugins and the optional optimiz
 ### 1. Install
 
 ```sh
-pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.4" sass-embedded
+pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.6" sass-embedded
 ```
 
 Shilp CSS is currently installed from the GitHub `beta` branch, not the npm registry. The branch
@@ -504,26 +504,43 @@ Make sure the viewport meta tag is included in the document's `<head>`:
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 ```
 
-Shilp CSS uses `position: fixed` with `inset: 0` on the `<html>` element, and `<body>` occupy `100%`
-of the available width and height. This establishes a viewport-sized layout foundation, allowing
-subsequent child elements to use the available space without having to manage viewport positioning
-themselves.
+Baseline layout behavior is class-based. Add a layout class to `<html>` when the application needs a
+specific viewport strategy:
 
-This approach also helps minimize unwanted layout shifts caused by mobile browser UI changes during
-scrolling.
+- `layout-dynamic`: fills the dynamic viewport height and moves scrolling to `body`.
+- `layout-fixed`: fixes the viewport in place and makes `body` a relative, full-size scroll region.
+- `layout-fixed-scroll`: fixes the viewport and allows `body` to scroll vertically.
+- `layout-safe-area`: uses `100dvh` and keeps scrolling in `body` outside browser safe areas.
 
-For layouts that need to adapt dynamically to changes in the viewport height, you can override the
-default sizing with `100dvh`.
+Without any `layout-*` class, It uses an almost identical layout as `layout-dynamic`. The layout
+classes remain available when you need to explicitly choose other behavior.
 
-**Note**: Safe-area insets are not automatically handled by this setup. If your content extends into
-areas around device notches or home indicators, account for them using CSS environment variables
-such as `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)` in property values and use with
-`calc` function.
+To inspect the exact layout boundaries in your application, add a temporary border to `body`:
+
+```scss
+body {
+  @include border("thick-2 rounded color-red");
+}
+```
+
+Use this visual check to compare the layout modes and choose the one that fits the project.
+
+The reusable component classes are `layout` as base class with `scroll-layout` and
+`no-scroll-layout` assistive classes. Safe-area spacing and positioning helpers are
+`safe-area-padding`, `safe-area-margin`, and `safe-area-inset`; the length data also exposes
+`safe-top`, `safe-right`, `safe-bottom`, and `safe-left`.
+
+Set `pullToRefresh` in the **system config** to control mobile _pull-to-refresh scrolling_: `true`,
+`false`, or `"auto"` (_default_).
 
 ### Theme Switching
 
-Shilp CSS uses class based approach for theming by default. add `dark` or `light` class on `html`
-element.
+Shilp CSS uses a class-based approach for theming by default. Add `dark` or `light` class to the
+`html` element.
+
+Baseline sets `color-scheme: light;` by default and `color-scheme: dark;` on `html.dark`; configure
+`light` or `dark` class explicitly because themes do not follow the operating-system preference
+automatically.
 
 During a runtime theme change, temporarily add `theme-switching` to the `html` element
 (`document.documentElement`) before changing your app's active theme class or attribute. Keep it
@@ -636,6 +653,9 @@ These functions differ in whether they apply the `DEFAULT` path rule automatical
 | `getConfig`, `getSystemConfig` | Native lookup (`$native: true`) | Pass `$native: false`; this adds traversal. |
 | `getVar`, `getVarKey`          | Shilp lookup (`$native: false`) | Already applied by default.                 |
 
+`getConfig()` and `getSystemConfig()` report missing values (**as error**) only when the resolved
+value is `null`; falsy values such as `false`, `0`, and empty values are not treated as missing.
+
 ### Writing custom data
 
 When extending a config, follow these rules:
@@ -689,7 +709,8 @@ path or a remote URL; relative asset paths may be inlined by your bundler as dat
 The default styles establish these base behaviors:
 
 - `16px = 1rem`.
-- `body` and its descendants use flex layout by default.
+- `body` uses flex layout and a full-size, scrollable viewport region by default.
+- Layout modes and _pull-to-refresh_ behavior are configured with classes and system values.
 
 <br />
 

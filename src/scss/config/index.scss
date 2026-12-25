@@ -11,7 +11,7 @@ $config: () !default;
   //
   $val: obj.get($config, $path, $args...);
 
-  @if not $val {
+  @if $val == null {
     @error "config not found for `#{$path}`";
   }
 

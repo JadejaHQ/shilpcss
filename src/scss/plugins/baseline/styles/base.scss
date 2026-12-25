@@ -27,6 +27,7 @@ override in your own styles to change behavior globally.
 /* ============================================================================================= */
 
 $enableButtonPress: getSystemConfig("motion-buttonPress");
+$pullToRefresh: getSystemConfig("pullToRefresh");
 
 $buttonPress: getVar("buttonPress");
 $zoom: getVar("zoom");
@@ -39,6 +40,17 @@ $zoom: getVar("zoom");
 html,
 :host {
   zoom: #{$zoom};
+
+  /* necessary for pull to refresh behavior on mobile devices */
+  @include layout("overflow-hidden overflow-y-auto");
+
+  /* enable pull to refresh behavior if configured */
+  // WARN: enabled where browser (mobile/tablet/touchscreen) supports pull to refresh behavior
+  @if $pullToRefresh == true or $pullToRefresh == "auto" {
+    @include live("scroll-lock-y-auto");
+  } @else {
+    @include live("scroll-lock-y");
+  }
 }
 
 /* ================================================================================================
@@ -58,15 +70,15 @@ input::file-selector-button {
 ================================================================================================ */
 
 /*
-  1. set default colors.
-  2. set default font family.
-  3. increase default letter spacing.
+  1. set default colors, font family and increase default letter spacing.
+  2. cover full viewport and set scroll.
 */
 body {
-  @include bg("color-bg"); /* 1 */
-  @include text("color-fg"); /* 1 */
-  @include text("font-body"); /* 2 */
-  @include text("gap"); /* 3 */
+  @include bg("color-bg");
+  @include text("color-fg font-body gap");
+  @include size("is-full");
+  @include layout("overflow-hidden overflow-y-auto");
+  @include flex("dir-col");
 }
 
 /* ================================================================================================
@@ -101,6 +113,36 @@ body * {
   }
 }
 
+.layout-dynamic {
+  body {
+    @include size("is-full");
+    @include layout("overflow-hidden overflow-y-auto");
+  }
+}
+.layout-fixed {
+  body {
+    @include size("is-full");
+    @include layout("overflow-hidden");
+    @include position("relative");
+  }
+}
+/*
+  `layout-fixed-scroll` and `layout-safe-area` are almost similar
+  in terms of covering the full viewport and handling scroll behaviour
+*/
+.layout-fixed-scroll {
+  body {
+    @include size("is-full");
+    @include layout("overflow-hidden overflow-y-auto");
+  }
+}
+.layout-safe-area {
+  body {
+    @include size("is-full");
+    @include layout("overflow-hidden overflow-y-auto");
+  }
+}
+
 /*
   CSR always need a root element. but, frameworks like next, nuxt, svelte-kit doesn't.
   Implement same in these frameworks to keep the layout behaviour consistent.
@@ -113,13 +155,6 @@ body * {
   */
   @include layout("isolate");
 
-  @include size("is-full");
-  @include space("gap-0");
-}
-
-/* cover available space in successive layout containers */
-.layout {
-  @include layout("overflow-hidden");
   @include size("is-full");
   @include space("gap-0");
 }

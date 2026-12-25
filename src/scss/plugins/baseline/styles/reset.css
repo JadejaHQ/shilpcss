@@ -135,6 +135,7 @@ input::file-selector-button {
   6. disable tap/focus styles.
   7. `:host` is a CSS pseudo-class selector used to target the host element within a shadow DOM, enabling styling directly applied to the custom element itself.
   8. set font settings (browser default).
+  9. set color scheme for browser default UI to adapt.
 */
 html, :host /* 7 */ {
   font-size: 16px; /* 1 */
@@ -149,6 +150,11 @@ html, :host /* 7 */ {
   -webkit-focus-ring-color: transparent; /* 6 */
   font-feature-settings: normal; /* 8 */
   font-variation-settings: normal; /* 8 */
+  color-scheme: light; /* 9 */
+}
+
+:where(html, :host).dark /* 7 */ {
+  color-scheme: dark; /* 9 */
 }
 
 /*
@@ -171,29 +177,6 @@ body {
 .dark body {
   background-color: #000; /* 3 */
   color: #fff; /* 3 */
-}
-
-/* ================================================================================================
-	VIEWPORT
-================================================================================================ */
-
-/*
-  1. prevent viewport height issue in mobile browser due to browser UI like top and bottom toolbar.
-  2. fill the available space.
-  3. move the overflow to `body`.
-  4. move the positional ref to the body (use `absolute` on child instead of `fixed`).
-*/
-html {
-  position: fixed; /* 1 */
-  inset: 0; /* 2 */
-  overflow: hidden; /* 1,3 */
-}
-body {
-  width: 100%; /* 2 */
-  height: 100%; /* 2 */
-  overflow: hidden; /* 1,3 */
-  overflow-y: auto; /* 1,3 */
-  position: relative; /* 4 */
 }
 
 /* ================================================================================================
