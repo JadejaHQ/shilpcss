@@ -15,7 +15,7 @@
   "scripts": {
     "check": "oxfmt --check && tsc && echo \"\nTypeScript compilation check succeeded.\n\"",
     "fix": "oxfmt",
-    "build:nc": "tsdown && echo \"\n✅ Build succeeded.\n\"",
+    "build:nc": "tsdown && node -e \"console.log('\\n✅ Build succeeded.\\n')\"",
     "build": "pnpm check && pnpm build:nc",
     "prepare:publish": "pnpm build && git add -f dist/"
   },
@@ -30,7 +30,7 @@
     "@types/node": "^24.19.5",
     "cac": "^7.1.1",
     "oxfmt": "^0.84.0",
-    "tsdown": "^0.23.12",
+    "tsdown": "^0.23.13",
     "typescript": "^7.1.2"
   },
   "peerDependencies": {

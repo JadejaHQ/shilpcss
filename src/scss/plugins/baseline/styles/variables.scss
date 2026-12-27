@@ -20,6 +20,7 @@ override variables in your own styles to change behavior globally.
 /* ============================================================================================= */
 
 @use "shilpcss" as *;
+@use "shilpcss/theme" as *;
 
 /* ============================================================================================= */
 
@@ -114,6 +115,17 @@ html,
   }
 
   /* ==============================================================================================
+		SAFE AREA
+	============================================================================================== */
+
+  /* It is observed that browsers automatically handles the safe area for `inline` and `block-start`, so we set it to 0. */
+  // --safe-inline: calc(#{length("safe-left")} + #{length("safe-right")});
+  // --safe-block: calc(#{length("safe-top")} + #{length("safe-bottom")});
+
+  --safe-inline: 0px;
+  --safe-block: #{length("safe-bottom")};
+
+  /* ==============================================================================================
 		SHADOWS
 	============================================================================================== */
 
@@ -203,6 +215,19 @@ html,
   --font-display: #{$display}, #{$displayFallback};
   --font-body: #{$body}, #{$bodyFallback};
   --font-code: #{$code}, #{$codeFallback};
+
+  /* ==============================================================================================
+		SAFE AREA
+	============================================================================================== */
+
+  // shrink safe area
+  --safe-inset: #{length("4")};
+  --safe-inset-inline: var(--safe-inset, 0px);
+  --safe-inset-block: var(--safe-inset, 0px);
+
+  // can be used with `max-width` and `max-height` to account for safe areas
+  --safe-w: calc(100dvw - var(--safe-inline) - var(--safe-inset-inline, var(--safe-inset, 0px)));
+  --safe-h: calc(100dvh - var(--safe-block) - var(--safe-inset-block, var(--safe-inset, 0px)));
 
   /* ==============================================================================================
 		BOX SHADOW
