@@ -160,7 +160,7 @@ html, :host /* 7 */ {
 /*
   1. set text alignment.
   2. set cursor to arrow (default) for all the elements.
-  3. set background and text color explicitely.
+  3. set background and text color explicitly.
   4. inherit line-height and font-size.
 */
 body {
@@ -317,7 +317,7 @@ mark {
 }
 
 /*
-  complement non-interactive behaviour visually.
+  complement non-interactive behavior visually.
 
   browser removes:
   - click

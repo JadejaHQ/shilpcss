@@ -12,6 +12,21 @@ import packageJson from "../../package.json";
 
 const cli = cac("shilpcss");
 
+const fail = (error: unknown): void => {
+  const message = error instanceof Error ? error.message : String(error);
+
+  console.error(message.startsWith("[Shilp CSS]") ? message : `[Shilp CSS] ${message}`);
+  process.exitCode = 1;
+};
+
+const run = async (action: () => Promise<void>): Promise<void> => {
+  try {
+    await action();
+  } catch (error) {
+    fail(error);
+  }
+};
+
 cli
   .command(
     "optimize",
@@ -19,24 +34,35 @@ cli
   )
   .option("--config <path>", "Shilp CSS config file (`./shilp.config.{ts,js}`)")
   .action(async ({ config }) => {
-    await optimize({ path: config });
+    await run(async () => {
+      if (typeof config !== "string" || config.trim() === "") {
+        throw new Error("Missing required option `--config <path>`.");
+      }
+
+      await optimize({ path: config });
+    });
   });
 
 cli
   .command("skills <action>", "Manage skills (list, install)")
   .option("--config <path>", "Shilp CSS config file (`./shilp.config.{ts,js}`)")
   .action(async (action, { config }) => {
-    switch (action) {
-      case "install":
-        await installSkills({ path: config });
-        break;
-      case "list":
-        await listSkills();
-        break;
-      default:
-        console.log(`Unknown action: ${action}`);
-        break;
-    }
+    await run(async () => {
+      switch (action) {
+        case "install":
+          if (typeof config !== "string" || config.trim() === "") {
+            throw new Error("Missing required option `--config <path>`.");
+          }
+
+          await installSkills({ path: config });
+          break;
+        case "list":
+          await listSkills();
+          break;
+        default:
+          throw new Error(`Unknown skills action \`${action}\`. Use \`list\` or \`install\`.`);
+      }
+    });
   });
 
 cli.help();

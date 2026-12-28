@@ -6,7 +6,7 @@ $config: () !default;
 
 /* ============================================================================================= */
 
-// WARN: `DEFAULT` is not hanlded automatically due to `$native: true`
+// WARN: `DEFAULT` is not handled automatically when `$native: true`.
 @function getConfig($path, $args...) {
   //
   $val: obj.get($config, $path, $args...);

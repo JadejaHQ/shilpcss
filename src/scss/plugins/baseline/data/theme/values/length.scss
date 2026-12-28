@@ -10,11 +10,24 @@
 
 $values: (
   auto: "auto",
+  cap: "1.25cap",
+  lh: "1lh",
+  dvw: "100dvw",
+  dvh: "100dvh",
   safe: (
     top: "env(safe-area-inset-top)",
-    right: "env(safe-area-inset-right)",
     bottom: "env(safe-area-inset-bottom)",
-    left: "env(safe-area-inset-left)"
+    left: "env(safe-area-inset-left)",
+    right: "env(safe-area-inset-right)",
+    inline: "var(--safe-inline)",
+    block: "var(--safe-block)",
+    inset: (
+      DEFAULT: "var(--safe-inset)",
+      inline: "var(--safe-inset-inline)",
+      block: "var(--safe-inset-block)"
+    ),
+    w: "var(--safe-w)",
+    h: "var(--safe-h)"
   ),
   //
   half: "50%",
@@ -24,8 +37,6 @@ $values: (
   //
   //
   "0": "0px",
-  cap: "1.25cap",
-  lh: "1lh",
   px: "1px",
   "0.5": "2px",
   "0.75": "3px",
