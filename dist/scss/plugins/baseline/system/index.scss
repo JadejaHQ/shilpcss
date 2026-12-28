@@ -12,9 +12,11 @@ $default: (
   fonts: fonts.$config,
   motion: motion.$config,
   parent: parent.$config,
+  gridCols: 12,
   // WARN: enabled where browser (mobile/tablet/touchscreen) supports pull to refresh behavior
   pullToRefresh: "auto",
-  radius: "8px",
+  radius: 8,
+  fullRadius: "auto",
   screens: screens.$config,
   vars: vars.$config,
   zoom: 1

@@ -9,7 +9,7 @@ utilities, and custom styles.
 all values are resolved from the theme dataset using the inline function.
 
 features:
-- color design stystem.
+- color design system.
 - full color scales.
 - dark mode compatibility.
 - easy overrides.
@@ -131,7 +131,7 @@ html,
     --color: #{"var(--#{$k})"};
     /* text color */
     --color-fg: #{"var(--#{$k}-fg)"};
-    /* aleternate text color */
+    /* alternate text color */
     --color-fg-alt: #{"var(--#{$k}-fg-alt)"};
 
     /* color scales */

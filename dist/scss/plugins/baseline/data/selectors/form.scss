@@ -7,6 +7,7 @@ $variants: (
   optional: "&:optional",
   required: "&:required",
 
+  // Browser support is mixed for the modified and autofill variants.
   valid: (
     // applied when field is valid without any other actions
     DEFAULT: "&:valid",
@@ -30,7 +31,7 @@ $variants: (
   ),
   readOnly: "&:read-only",
 
-  // NOTE: supported via webkit, firefox has partial support
+  // NOTE: WebKit and Firefox support varies by browser and version.
   // https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:autofill#browser_compatibility
   autoFill: "&:autofill",
 

@@ -5,9 +5,9 @@ Shilp CSS Utility Classes
 purpose:
 provide a very tiny set of utility classes to ease the work of dynamic components controlled by props.
 
-this must be in the very last item in the `@layer` system to increaes the specificity over base component styles.
+This should be one of the last items in the `@layer` system to give utilities higher specificity than base component styles.
 
-NOTE: this is very tiny set of utilities included within Shilp CSS. Shilp CSS stricly recommends using props to add any dynamic classes for customisation and style it in a `.scss` file. Shilp CSS is not an "utility classes in html".
+NOTE: this is a small set of utilities for dynamic component classes. Prefer adding project-specific dynamic styles in a `.scss` file rather than expanding HTML utility usage.
 
 customization:
 override in your own styles to change behavior globally.

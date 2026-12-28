@@ -77,7 +77,7 @@
         }
       }
     } @else {
-      @error "#{$at} is not supported for selectors. kindly use css selector explicitely!";
+      @error "#{$at} is not supported for selectors. Use an explicit CSS selector instead.";
     }
   } @else {
     #{$el} {

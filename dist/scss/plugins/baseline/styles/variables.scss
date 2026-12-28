@@ -20,6 +20,9 @@ override variables in your own styles to change behavior globally.
 /* ============================================================================================= */
 
 @use "shilpcss" as *;
+@use "shilpcss/theme" as *;
+
+@use "shilpcss/lib/utils/type";
 
 /* ============================================================================================= */
 
@@ -31,6 +34,27 @@ $buttonPressKey: getVarKey("buttonPress");
 $buttonPressScale: getSystemConfig("motion-buttonPress");
 
 $radius: getSystemConfig("radius");
+$fullRadius: getSystemConfig("fullRadius");
+
+@if type.num($radius) {
+  $radius: if(sass($radius == 0): "0"; else: "#{$radius}px");
+} @else {
+  @error "radius must be a number. Provided `#{$radius}`.";
+}
+
+@if $fullRadius != "auto" {
+  @if type.num($fullRadius) {
+    $fullRadius: if(sass($fullRadius == 0): "0"; else: "#{$fullRadius}px");
+  } @else if $fullRadius != "auto" {
+    @error "fullRadius must be \"auto\" or a number. Provided `#{$fullRadius}`.";
+  }
+}
+
+$fullRadiusValue: $fullRadius;
+
+@if $fullRadius == "auto" {
+  $fullRadiusValue: if(sass($radius == 0 or $radius == "0"): "0"; else: "9999px");
+}
 
 $mono: getSystemConfig("fonts-mono");
 $sans: getSystemConfig("fonts-sans");
@@ -87,8 +111,8 @@ html,
 
   /* NOTE:
 	  not using rem values here, when zoomed or provided higher values of base font size,
-		this will render the font's very large.
-		if you still want scaling or repsonsiveness, overwrite this with rem counterparts.
+		this will make the font very large.
+		For scaling or responsive text, override this with rem values.
 	*/
 
   --h1: clamp(32px, 5vw, 48px);
@@ -103,6 +127,7 @@ html,
 	============================================================================================== */
 
   --radius: #{$radius}; /* absolute value (px) */
+  --radius-full: #{$fullRadiusValue};
 
   /* ==============================================================================================
 		BUTTON PRESS EFFECT
@@ -112,6 +137,17 @@ html,
   @if $enableButtonPress {
     #{$buttonPressKey}: #{$buttonPressScale};
   }
+
+  /* ==============================================================================================
+		SAFE AREA
+	============================================================================================== */
+
+  /* Browsers commonly handle the safe area for `inline` and `block-start`, so they are set to 0. */
+  // --safe-inline: calc(#{length("safe-left")} + #{length("safe-right")});
+  // --safe-block: calc(#{length("safe-top")} + #{length("safe-bottom")});
+
+  --safe-inline: 0px;
+  --safe-block: #{length("safe-bottom")};
 
   /* ==============================================================================================
 		SHADOWS
@@ -200,9 +236,22 @@ html,
 		FONT FAMILIES
 	============================================================================================== */
 
-  --font-display: #{$display}, #{$displayFallback};
-  --font-body: #{$body}, #{$bodyFallback};
-  --font-code: #{$code}, #{$codeFallback};
+  --font-display: #{if(sass($display != ""): "#{$display}, "; else: "")}#{$displayFallback};
+  --font-body: #{if(sass($body != ""): "#{$body}, "; else: "")}#{$bodyFallback};
+  --font-code: #{if(sass($code != ""): "#{$code}, "; else: "")}#{$codeFallback};
+
+  /* ==============================================================================================
+		SAFE AREA
+	============================================================================================== */
+
+  // shrink safe area
+  --safe-inset: #{length("4")};
+  --safe-inset-inline: var(--safe-inset, 0px);
+  --safe-inset-block: var(--safe-inset, 0px);
+
+  // can be used with `max-width` and `max-height` to account for safe areas
+  --safe-w: calc(100dvw - var(--safe-inline) - var(--safe-inset-inline, var(--safe-inset, 0px)));
+  --safe-h: calc(100dvh - var(--safe-block) - var(--safe-inset-block, var(--safe-inset, 0px)));
 
   /* ==============================================================================================
 		BOX SHADOW

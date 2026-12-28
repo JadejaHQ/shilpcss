@@ -67,8 +67,8 @@ Use [`README.md`](../../../README.md) for additional context.
   a mixin from `selectors-mixins`, passing the configured theme and arguments. The selected mixin
   defines the output; do not describe `use()` as limited to a fixed set of contexts.
 - `shilp.system.scss` configures system values. Baseline exposes `radius`, `fullRadius`, and
-  `gridCols`; all must be a positive integer. `shilp.data.scss` configures the data and may
-  extend the system config. Follow the examples' `plugins.resolve()` shape.
+  `gridCols`; all must be a positive integer. `shilp.data.scss` configures the data and may extend
+  the system config. Follow the examples' `plugins.resolve()` shape.
 - Sass can parse a parenthesized single-item list as a map. Use multiple list items, a trailing
   comma, or `arr.createOne(value)` when a one-item list is required.
 - Quote config values so Sass does not interpret them as colors, numbers, or lists. Quote keys that

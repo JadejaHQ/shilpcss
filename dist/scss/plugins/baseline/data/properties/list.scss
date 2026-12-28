@@ -34,8 +34,12 @@ $properties: (
         DEFAULT: "upper-roman"
       ),
       alpha: (
-        DEFAULT: "lower-alpha, lower-latin",
-        upper: "upper-alpha, upper-latin"
+        DEFAULT: "lower-alpha",
+        upper: "upper-alpha"
+      ),
+      latin: (
+        DEFAULT: "lower-latin",
+        upper: "upper-latin"
       ),
 
       // unicode, emoji
