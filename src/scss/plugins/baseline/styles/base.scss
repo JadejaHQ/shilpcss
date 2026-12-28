@@ -11,12 +11,12 @@ this file sets baseline styles for:
 - typography defaults
 - heading hierarchy
 - interactive element behavior
-- and so on...
+- and other interface defaults
 
-the goal is to provide sensible defaults styles and most values are driven by CSS variables so the appearance can be customized without rewriting the styles (mostly).
+The goal is to provide sensible default styles. Most values are CSS variables, so they can be customized without rewriting the styles.
 
-customization:
-override in your own styles to change behavior globally.
+Customization:
+Override these values in project styles to change behavior globally.
 
 */
 
@@ -36,7 +36,7 @@ $zoom: getVar("zoom");
 	DEFAULT SYSTEM
 ================================================================================================ */
 
-/* set zoom size explicitely (helps with accessible sizing) */
+/* Set zoom explicitly to help with accessible sizing. */
 html,
 :host {
   zoom: #{$zoom};
@@ -140,7 +140,7 @@ body * {
 }
 /*
   `layout-fixed-scroll` and `layout-safe-area` are almost similar
-  in terms of covering the full viewport and handling scroll behaviour
+  in terms of covering the full viewport and handling scroll behavior
 */
 .layout-fixed-scroll {
   body {
@@ -156,8 +156,8 @@ body * {
 }
 
 /*
-  CSR always need a root element. but, frameworks like next, nuxt, svelte-kit doesn't.
-  Implement same in these frameworks to keep the layout behaviour consistent.
+  Client-side rendering usually has a root element, but frameworks such as Next.js, Nuxt, and SvelteKit do not always provide one.
+  Keep this style in those frameworks for consistent layout behavior.
 */
 #root {
   /*
@@ -172,7 +172,7 @@ body * {
 }
 
 /*
-  complement non-interactive behaviour visually.
+  Complement non-interactive behavior visually.
 
   browser removes:
   - click
@@ -267,14 +267,6 @@ h6 {
   DEFAULT SEMANTICS
 ================================================================================================ */
 
-li {
-  @include layout("list-item");
-}
-
-span {
-  @include layout("inline-flex");
-}
-
 * {
   @include for("aria-invalid") {
     @include border("color-danger");
@@ -285,6 +277,41 @@ span {
 
 .danger {
   @include live("outline-color-danger");
+}
+
+span {
+  @include layout("inline-flex");
+}
+
+table,
+caption,
+colgroup,
+col,
+thead,
+tbody,
+tfoot,
+tr,
+td,
+th,
+summary,
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object,
+dd,
+details,
+dialog,
+dl,
+dt,
+hgroup,
+pre,
+menu,
+li {
+  display: revert-layer;
 }
 
 /* ================================================================================================

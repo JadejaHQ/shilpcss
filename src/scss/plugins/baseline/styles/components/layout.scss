@@ -15,7 +15,7 @@
 }
 /*
   `layout-fixed-scroll` and `layout-safe-area` are almost similar
-  in terms of covering the full viewport and handling scroll behaviour
+  in terms of covering the full viewport and handling scroll behavior
 */
 .layout-fixed-scroll {
   @include position("fixed inset-0");

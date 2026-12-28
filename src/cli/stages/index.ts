@@ -26,6 +26,14 @@ export const resolveStages = async ({
   //
   const stageStats: StageStats[] = [];
 
+  if (hasPurge && config.purge && contentFiles.length === 0) {
+    throw new Error("[Shilp CSS] PurgeCSS is enabled, but no content files were found.");
+  }
+
+  if (Object.keys(cssFiles).length === 0) {
+    throw new Error("[Shilp CSS] No CSS files found.");
+  }
+
   const initialBytes = Object.values(cssFiles).reduce(
     (total, content) => total + Buffer.byteLength(content, "utf8"),
     0

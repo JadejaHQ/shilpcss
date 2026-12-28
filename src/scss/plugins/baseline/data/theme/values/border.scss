@@ -1,6 +1,6 @@
 $values: (
   // --radius: 8px;
-  // NOTE: unit of `--radius` wiil be inferred, px --> px, rem --> rem
+  // NOTE: The unit of `--radius` is inferred: px remains px and rem remains rem.
   radius: (
     "0": "0px",
     none: "0px",
@@ -19,8 +19,8 @@ $values: (
     // 24px
     "2xl": "calc(var(--radius) * 3)",
 
-    // WARN: always fully rounded untill explicitely set to 0
-    full: "calc(infinity * 1px)"
+    // Uses the configurable full radius, derived from `--radius` when `fullRadius` is `"auto"`.
+    full: "var(--radius-full)"
   ),
 
   style: (

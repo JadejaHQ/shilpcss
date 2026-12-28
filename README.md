@@ -41,7 +41,7 @@ shilpcss skills list
 shilpcss skills install --config <path>
 ```
 
-if `shilpConfig.skills` is omitted, no skills are installed. Neither command optimizes CSS.
+If `shilpConfig.skills` is omitted, no skills are installed. Neither command optimizes CSS.
 
 ### Contributors
 
@@ -59,9 +59,9 @@ covers this repository's source and development conventions.
 - **New to SCSS?** Start with the [Sass guide](https://sass-lang.com/guide/) before trying Shilp
   CSS.
 - **Node.js 24 or newer is required.**
-- **Shilp CSS is in beta.** Expect changes as the project tested and improved.
+- **Shilp CSS is in beta.** The project is still being tested and improved.
 - **HMR can be slow**, especially on lower-end hardware.
-- **Browser limitations:** Check [Browser Compatibility](#browser-compatibility) before relying on
+- **Browser limitations:** Check [Browser Compatibility](#browser-compatibility) before using
   affected features.
 
 <br />
@@ -125,10 +125,8 @@ properties, values, selectors, and styles used in the setup below.
 **Prefixing and transforms:** When enabled, the CLI uses Lightning CSS to transform CSS for the
 configured browser target and add supported vendor prefixes.
 
-**Browser support:** Transforms cannot add support for features a browser does not implement. Check
-the some of known Safari limitations below before relying on those features.
-
-Some of known Safari limitations:
+**Browser support:** Transforms cannot add support for features a browser does not implement. Review
+the known Safari limitations below before relying on those features:
 
 - On iOS, `::selection` or `@include for("text-selection") { ... }` are unsupported.
 - Page search (`Cmd+F`) may not work with the `inert` attribute or
@@ -143,7 +141,7 @@ The steps below configure the official Baseline plugins and the optional optimiz
 ### 1. Install
 
 ```sh
-pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.6" sass-embedded
+pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.7" sass-embedded
 ```
 
 Shilp CSS is currently installed from the GitHub `beta` branch, not the npm registry. The branch
@@ -186,6 +184,10 @@ $config: plugins.resolve(
   )
 );
 ```
+
+The Baseline system config exposes `radius`, `fullRadius`, and `gridCols`. `fullRadius` defaults to
+`"auto"`: a zero `radius` produces `0`, and a non-zero `radius` produces `9999px`. Set a CSS length
+explicitly to override it. all must be a positive integer.
 
 ```scss
 /* file: `/src/styles/shilp.data.scss` */
@@ -268,12 +270,12 @@ The main stylesheet has two jobs:
   @include meta.load-css("shilpcss/plugins/baseline/styles/components");
 }
 
-// Add project layout styles in this layers as needed.
+// Add project layout styles to these layers as needed.
 // @layer layout {
 //   @include meta.load-css("./layout");
 // }
 
-// Add project app styles in this layers as needed.
+// Add project app styles to these layers as needed.
 // @layer app {
 //   @include meta.load-css("./app");
 // }
@@ -288,7 +290,8 @@ The main stylesheet has two jobs:
 Set up the optimizer in two steps:
 
 - Create `shilp.config.js` (or `.ts`) at your project root.
-- Pass its path explicitly to the CLI in your build script.
+- Pass the config path to the CLI in your build script. `--config` is required for `optimize` and
+  `skills install`.
 
 ```js
 /* file: `/shilp.config.js` */
@@ -333,12 +336,11 @@ export default shilpConfig;
 
 - `shilpConfig.dist` must be an absolute path to an existing directory.
 - If `shilpConfig.skills` is omitted, the skills command does nothing.
-  - `shilpConfig.skills.destination` must be an absolute path for the skills directory in your
-    project. make sure the folder exists.
-  - `shilpConfig.skills.pick` selects folder names from the packaged skills. Only `skills install`
-    command reads these options. `optimize` command is unaffected.
-    - Selected skill folders are copied into the destination, replacing matching files. Missing or
-      empty selections do nothing, and unselected folders are left untouched.
+- `shilpConfig.skills.destination` must be an absolute path. Make sure the destination folder
+  exists.
+- `shilpConfig.skills.pick` selects packaged skill folders. Only `skills install` reads this option.
+- Selected folders are copied into the destination and replace matching files. Unselected folders
+  are left untouched. Missing or empty selections do nothing.
 
 These globs match the Vite example. Next.js uses different build paths; see its
 [optimizer config](https://github.com/JadejaHQ/shilpcss/blob/main/examples/next/shilp.config.js).
@@ -512,8 +514,8 @@ specific viewport strategy:
 - `layout-fixed-scroll`: fixes the viewport and allows `body` to scroll vertically.
 - `layout-safe-area`: uses `100dvh` and keeps scrolling in `body` outside browser safe areas.
 
-Without any `layout-*` class, It uses an almost identical layout as `layout-dynamic`. The layout
-classes remain available when you need to explicitly choose other behavior.
+Without a `layout-*` class, the layout behaves almost like `layout-dynamic`. Use the layout classes
+when you need a specific viewport behavior.
 
 To inspect the exact layout boundaries in your application, add a temporary border to `body`:
 
@@ -525,10 +527,12 @@ body {
 
 Use this visual check to compare the layout modes and choose the one that fits the project.
 
-The reusable component classes are `layout` as base class with `scroll-layout` and
-`no-scroll-layout` assistive classes. Safe-area spacing and positioning helpers are
-`safe-area-padding`, `safe-area-margin`, and `safe-area-inset`; the length data also exposes
-`safe-top`, `safe-right`, `safe-bottom`, and `safe-left`.
+The reusable component classes are `layout`, `scroll-layout`, and `no-scroll-layout`. Baseline also
+provides safe-area spacing and positioning helpers. See the
+[length values](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/plugins/baseline/data/theme/values/length.scss)
+and
+[safe-area CSS variables](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/plugins/baseline/styles/variables.scss)
+for the supported names.
 
 Set `pullToRefresh` in the **system config** to control mobile _pull-to-refresh scrolling_: `true`,
 `false`, or `"auto"` (_default_).
@@ -603,8 +607,8 @@ support actual hover interactions and are ignored on touchscreens.
 
 Include your built HTML and JavaScript in `shilpConfig.content`.
 
-🚨 Avoid dynamic class name concatenation. Always use complete, static class names in your code. So,
-PurgeCSS can detect and retain them during optimization process.
+🚨 Avoid dynamic class name concatenation. PurgeCSS can retain complete, static class names, but
+cannot reliably infer names assembled at runtime.
 
 <br />
 
@@ -625,8 +629,7 @@ Config lookup follows two path rules:
 - **`DEFAULT` keys:** You can omit `DEFAULT` from a path, whether it appears between keys or at the
   end.
 
-**Important:** To skip `DEFAULT` keys during lookup, set `$native: false`. `obj.get` defaults to
-`$native: true`, so pass the option explicitly when using this behavior.
+To skip `DEFAULT` keys during lookup, set `$native: false`. `obj.get` defaults to `$native: true`.
 
 ```scss
 @use "shilpcss/lib/utils/obj";
@@ -653,8 +656,8 @@ These functions differ in whether they apply the `DEFAULT` path rule automatical
 | `getConfig`, `getSystemConfig` | Native lookup (`$native: true`) | Pass `$native: false`; this adds traversal. |
 | `getVar`, `getVarKey`          | Shilp lookup (`$native: false`) | Already applied by default.                 |
 
-`getConfig()` and `getSystemConfig()` report missing values (**as error**) only when the resolved
-value is `null`; falsy values such as `false`, `0`, and empty values are not treated as missing.
+`getConfig()` and `getSystemConfig()` report an error only when the resolved value is `null`. Falsy
+values such as `false`, `0`, and empty values are valid and are not treated as missing.
 
 ### Writing custom data
 
@@ -746,7 +749,9 @@ Shilp CSS also includes wrappers around selected
 
 ## CLI
 
-The CLI runs after your framework build. Depending on your config, it can:
+The CLI runs after your framework build. Both `optimize` and `skills install` require `--config`.
+Missing config paths, unknown skill actions, and missing matched files report a concise error and
+exit unsuccessfully. Depending on your config, optimization can:
 
 - Remove unused CSS with [PurgeCSS](https://purgecss.com/).
 - Transform and minify CSS with [Lightning CSS](https://lightningcss.dev/).
