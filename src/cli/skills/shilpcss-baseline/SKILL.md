@@ -8,7 +8,7 @@ user-invocable: true
 metadata:
   author: Pradipsinh Jadeja
   source: https://github.com/JadejaHQ/shilpcss/blob/main/src/cli/skills/shilpcss-baseline/SKILL.md
-  version: 1.0.0-beta.6
+  version: 1.0.0-beta.7
 ---
 
 # Shilp CSS Baseline for Application Developers
@@ -47,10 +47,9 @@ consumers as contributors to the Shilp CSS repository.
 
 ## Baseline Data Is Authoritative
 
-Shilp CSS is not Tailwind CSS. Similar utility names or familiar concepts do not establish a 1:1
-mapping, behavior, availability, or syntax. Never infer a Shilp utility from a Tailwind class or
-claim Tailwind compatibility unless the installed Shilp CSS version's plugin data explicitly
-confirms it.
+Shilp CSS is not Tailwind CSS. Similar names or familiar concepts do not establish a 1:1 mapping,
+behavior, availability, or syntax. Do not infer a Shilp CSS utility from Tailwind CSS or claim
+compatibility without confirming the installed plugin data.
 
 When answering about a utility, selector, property, value, component, or theme:
 
@@ -64,7 +63,7 @@ When answering about a utility, selector, property, value, component, or theme:
 For pnpm, install the current beta build and the framework's Sass compiler:
 
 ```sh
-pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.6" sass-embedded
+pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.7" sass-embedded
 ```
 
 The beta branch contains the built `dist` package. Git dependencies are pinned to a resolved commit
@@ -74,12 +73,12 @@ optimizer runtime dependencies automatically. If the Vite config selects
 
 The common SCSS setup has three parts:
 
-1. `shilp.system.scss` configures global system values through `shilpcss/plugins/baseline/system`.
-   It can extend.
-2. `shilp.data.scss` configures properties, values, selectors, and components through
-   `shilpcss/plugins/baseline/data`; it can extend.
-3. The main stylesheet loads both configs, imports Baseline styles, and orders reset, theme,
-   component, layout, app, utility and other layers.
+1. `shilp.system.scss` configures global system values with the Baseline system plugin. Baseline
+   exposes `radius`, `fullRadius`, and `gridCols`; all must be a positive integer.
+2. `shilp.data.scss` configures properties, values, selectors, and components with the Baseline data
+   plugin.
+3. The main stylesheet loads both configs, imports the Baseline styles, and defines the cascade
+   layers.
 
 Use the framework examples as references and tailor their output paths to the user's project:
 
@@ -102,24 +101,23 @@ Use the framework examples as references and tailor their output paths to the us
 - Baseline theming is class-based: it uses `color-scheme: light;` by default and switches to `dark`
   on `html.dark`; configure `light` or `dark` class explicitly with JavaScript because themes do not
   follow the operating-system preference automatically.
-- During a runtime theme change, temporarily add `theme-switching` to `document.documentElement`
-  before changing the active theme selector, and remove it after the new theme has rendered. The
-  Baseline animation stylesheet disables transitions and animations on that root and its
-  descendants. For a shadow root, use its host; adding the class only to `body` does not activate
-  it.
-- Include a viewport meta tag in the document head. Baseline layout behavior is class-based: use
-  `layout-dynamic`, `layout-fixed`, `layout-fixed-scroll`, or `layout-safe-area` on `<html>` for the
-  desired viewport behavior. Without a `layout-*` class, the default layout is almost identical as
-  `layout-dynamic`. Use `layout` as base class with `scroll-layout`, and `no-scroll-layout` as
-  assistive component classes where appropriate. Safe-area helpers are `safe-area-padding`,
-  `safe-area-margin`, and `safe-area-inset`, with `safe-top`, `safe-right`, `safe-bottom`, and
-  `safe-left` length values. A temporary `body { @include border("thick-2 rounded color-red"); }`
-  can help inspect and compare layout boundaries.
-- Configure mobile _pull-to-refresh_ with the system `pullToRefresh` value: `true`, `false`, or
-  `"auto"` (_default_).
-- Writing-mode classes use `rtl` or `ltr` on `<html>` with the matching `dir` attribute. Match
-  RTL/LTR variants with `for("dir-rtl")` or `for("dir-ltr")` scss mixin.
-- Baseline styles respect reduced motion and hanldes it automatically for duration, delay, iteration
+- During a runtime theme change, add `theme-switching` to `document.documentElement` before changing
+  the active theme selector. Remove it after the new theme renders. For a shadow root, add the class
+  to the host instead of `body`.
+- Include a viewport meta tag in the document head. Baseline layout behavior is class-based; add the
+  appropriate layout class to `<html>`.
+- The layout system provides `layout`, `scroll-layout`, and `no-scroll-layout` classes, plus
+  safe-area spacing and positioning helpers. Reference the
+  [length values](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/plugins/baseline/data/theme/values/length.scss)
+  and
+  [safe-area variables](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/plugins/baseline/styles/variables.scss).
+- A temporary `body { @include border("thick-2 rounded color-red"); }` can help inspect and compare
+  layout boundaries.
+- Configure mobile pull-to-refresh with the system `pullToRefresh` value: `true`, `false`, or
+  `"auto"` (the default).
+- Writing modes use `rtl` or `ltr` on `<html>` with the matching `dir` attribute. Use
+  `for("dir-rtl")` or `for("dir-ltr")` for RTL/LTR variants.
+- Baseline styles respect reduced motion and handle it automatically for duration, delay, iteration
   count, and scroll behavior. Focus uses `:focus-visible`, and hover applies only under
   `@media (hover: hover)`.
 - Baseline defaults define `16px = 1rem`, and make `body` flex and full-size with overflow handling.
@@ -142,13 +140,14 @@ Use the framework examples as references and tailor their output paths to the us
 
 ## Post-Build Optimizer
 
-Run `shilpcss optimize --config <path>` after the framework build. The config requires
-`shilpConfig.dist`; `shilpConfig.content` and `shilpConfig.css` globs are relative to that build
-directory.
+Run `shilpcss optimize --config <path>` after the framework build. `--config` is required. The
+config requires `shilpConfig.dist`; `shilpConfig.content` and `shilpConfig.css` globs are relative
+to that build directory.
 
-- Purge, transform, and compression are independently configurable.
-- Purge requires matching content files. The CLI reports an error if no CSS matches, or if purge is
-  enabled and no content files match.
+Purge, transform, and compression are independent options:
+
+- Purge requires matching CSS and content files. The CLI reports an error if either kind of file is
+  missing.
 - The CLI accepts an object-form PurgeCSS `shilpConfig.purge.safelist`; array-form safelists are
   rejected. Default safelists preserve `data-*`, `aria-*`, pseudo-classes, and pseudo-elements.
 - Compression-only mode reads matched CSS and does not rewrite it. `shilpConfig.compression = true`
@@ -156,7 +155,7 @@ directory.
   and `.br` files.
 - Saving compressed files does not enable HTTP compression. The user's server or CDN must be
   configured to serve them.
-- When the CLI runs, disable framework CSS minification. so Shilp CSS can process the final CSS.
+- When the CLI runs, disable framework CSS minification so Shilp CSS can process the final CSS.
   Lightning CSS can transform supported syntax and add supported prefixes; it cannot provide
   universal browser support.
 
@@ -167,10 +166,10 @@ directory.
   project. Make sure the destination folder exists.
 - Use `shilpcss skills list` to list available skills and their latest version. It does not validate
   the skills' contents or the application's SCSS usage. Neither skills command optimizes CSS.
-- Set `shilpConfig.skills.pick` to the packaged skill folder names to copy, such as
-  `shilpcss-baseline`. Run `shilpcss skills install --config <path>`.
-  - Each selected skill folder is copied into `shilpConfig.skills.destination` and matching files
-    are overwritten; unselected folders are left untouched. Missing or empty selections do nothing.
+- Set `shilpConfig.skills.pick` to packaged skill folder names, such as `shilpcss-baseline`. Run
+  `shilpcss skills install --config <path>`.
+- Each selected folder is copied into `shilpConfig.skills.destination`. Matching files are replaced;
+  unselected folders are untouched. Missing or empty selections do nothing.
 
 ## Response Style
 

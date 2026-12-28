@@ -40,24 +40,30 @@ $variants: (
 
 /* ============================================================================================= */
 
-@function attr($attr, $value, $full: true) {
-  $matcher: "*";
-
-  @if $full {
-    $matcher: "~";
+@function _attrMatcher($match) {
+  @if $match == "exact" {
+    @return "=";
+  } @else if $match == "contains" {
+    @return "*=";
+  } @else if $match == "token" {
+    @return "~=";
+  } @else if $match == "prefix" {
+    @return "^=";
+  } @else if $match == "suffix" {
+    @return "$=";
+  } @else if $match == "hyphen" {
+    @return "|=";
+  } @else {
+    @error "unsupported attribute match `#{$match}`. Use exact, contains, token, prefix, suffix, or hyphen.";
   }
-
-  @return '&[#{$attr}#{$matcher}="#{$value}"]';
 }
 
-@function notAttr($attr, $value, $full: true) {
-  $matcher: "*";
+@function attr($attr, $value, $match: "exact") {
+  @return '&[#{$attr}#{_attrMatcher($match)}"#{$value}"]';
+}
 
-  @if $full {
-    $matcher: "~";
-  }
-
-  @return ignore("[#{$attr}#{$matcher}="#{$value}"]");
+@function notAttr($attr, $value, $match: "exact") {
+  @return ignore("[#{$attr}#{_attrMatcher($match)}\"#{$value}\"]");
 }
 
 /* ============================================================================================= */
