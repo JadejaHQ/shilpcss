@@ -51,6 +51,13 @@ Shilp CSS is not Tailwind CSS. Similar names or familiar concepts do not establi
 behavior, availability, or syntax. Do not infer a Shilp CSS utility from Tailwind CSS or claim
 compatibility without confirming the installed plugin data.
 
+Intent utilities, components and their utilities, selector mixins, and selector variants are all
+part of the static, explicitly defined dataset. Some entries may be derived from system
+configuration or generated inside plugin data, but this does not make their names runtime-generated:
+after configuration and plugin resolution, only entries present in the resulting data are valid. If a
+user writes an intent, utility, component, selector, or variant that is not in the dataset, Shilp
+CSS throws a fatal error. Do not invent fallbacks or silently transform the unsupported name.
+
 When answering about a utility, selector, property, value, component, or theme:
 
 1. Check the Baseline plugin data for the exact entry and version in use.
@@ -90,6 +97,12 @@ Use the framework examples as references and tailor their output paths to the us
   functions.
 - Named mixins such as `flex("dir-col")` and `text("size-xl")` select the intent through the mixin
   name. The generic `intent()` mixin takes the intent name first.
+- Native Sass cannot dynamically create or invoke mixins. Every public mixin and wrapper function
+  must be declared explicitly and statically. Utility values may come from data, but the mixin or
+  function name itself must not be assembled dynamically. Reference
+  [`main.scss`](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/main.scss) for static public
+  mixins and [`theme.scss`](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/theme.scss) for
+  static theme, color, and length wrappers.
 - `for()` and `use()` are both mixins with different dispatch rules. `for()` resolves configured
   selector variants, or selector functions when arguments are supplied. `use()` applies a mixin
   selected from `selectors-mixins`; that mixin determines the output. Baseline examples include
@@ -97,6 +110,16 @@ Use the framework examples as references and tailor their output paths to the us
 - Keep full, statically visible class names when PurgeCSS is enabled. Include the relevant built
   HTML and JavaScript in the optimizer's `shilpConfig.content` glob; avoid dynamically concatenating
   class names.
+- Be careful with generic component base class names. Baseline already provides names such as
+  `container` and `layout`; applying one as the base class of a custom component can inherit or
+  overlap existing styles. Prefer a component-specific base class, such as `card`, `popup`, or
+  `search-form`.
+- Always scope component styles to the component root class. For example, never define `.badge` as an independent
+  root style inside an avatar component; use `.avatar .badge` so it cannot affect unrelated badges.
+  If many components depend on a shared class, do not modify that class for one component. Add a
+  component-specific modifier class instead, such as `avatar_badge`, and style `.avatar .avatar_badge`.
+  A parent state may control its child styles, for example `.avatar:hover .avatar_badge`, but keep that
+  relationship inside `.avatar` and scope every descendant selector to the component.
 - Baseline theming is class-based: it uses `color-scheme: light;` by default and switches to `dark`
   on `html.dark`; configure `light` or `dark` class explicitly with JavaScript because themes do not
   follow the operating-system preference automatically.
@@ -136,6 +159,10 @@ Use the framework examples as references and tailor their output paths to the us
 - Quote CSS string values such as `content` and Unicode `list-style-type`. For custom URL values,
   use Sass interpolation, for example `url(#{"/assets/icon.svg"})`; public-root or remote paths
   avoid relative assets being inlined as data URLs.
+- Do not prefix custom CSS functions directly with a negative sign. `-var(...)` and `-calc(...)` are
+  invalid CSS values. Use `calc(var(...) * -1)` or `calc(calc(...) * -1)` instead.
+- Do not update base styles casually. A base change affects every component that depends on it. For example,
+  Baseline SVG elements default to `16px`, and components are built around that size.
 
 ## Post-Build Optimizer
 
@@ -146,17 +173,22 @@ to that build directory.
 Purge, transform, and compression are independent options:
 
 - Purge requires matching CSS and content files. The CLI reports an error if either kind of file is
-  missing.
+  missing. PurgeCSS removes only selectors unsupported by the built content it receives.
+- Keep complete class names as static strings in built HTML and JavaScript. Avoid runtime
+  concatenation such as `` `card-${name}` `` because PurgeCSS cannot infer the final selector.
 - The CLI accepts an object-form PurgeCSS `shilpConfig.purge.safelist`; array-form safelists are
-  rejected. Default safelists preserve `data-*`, `aria-*`, pseudo-classes, and pseudo-elements.
+  rejected. Built-in defaults preserve `data-*`, `aria-*`, pseudo-classes, and pseudo-elements.
+  CSS variables, keyframes, and `@font-face` rules are enabled for the purge pass.
 - Compression-only mode reads matched CSS and does not rewrite it. `shilpConfig.compression = true`
   reports estimated Gzip and Brotli sizes; `shilpConfig.compression.saveFiles = true` writes `.gz`
   and `.br` files.
 - Saving compressed files does not enable HTTP compression. The user's server or CDN must be
   configured to serve them.
 - When the CLI runs, disable framework CSS minification so Shilp CSS can process the final CSS.
-  Lightning CSS can transform supported syntax and add supported prefixes; it cannot provide
-  universal browser support.
+  Lightning CSS runs after purge, minifies retained CSS, and transforms it for the configured target.
+  Its default target is `baseline widely available on 2027-02-01`; it also supports Vue and Angular
+  deep selector combinators. Lightning CSS can add supported prefixes and syntax transforms, but it
+  cannot provide browser support that is not implemented by the target browser.
 
 ## Install the Agent Skill
 

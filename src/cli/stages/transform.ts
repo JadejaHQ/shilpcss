@@ -30,7 +30,7 @@ export const transform = async ({
       code: Buffer.from(original),
       minify: true,
       targets: browserslistToTargets(
-        browserslist(target ?? "baseline widely available on 2027-01-01")
+        browserslist(target ?? "baseline widely available on 2027-02-01")
       ),
       nonStandard: {
         // vue, angular

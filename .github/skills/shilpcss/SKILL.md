@@ -47,23 +47,36 @@ Use [`README.md`](../../../README.md) for additional context.
 
 ## Source map
 
-- `src/scss/main.scss`: public SCSS mixins and functions such as `intent`, `for`, `use`, `theme`,
-  `getConfig`, and intent-specific mixins.
-- `src/scss/config/`: system and data config entry points.
-- `src/scss/lib/utils/`: SCSS helpers, including object lookup and list handling.
-- `src/scss/plugins/baseline/`: official system, data, and default styles.
-- `src/cli/`: CLI commands, shared config loading, resolvers, optimizer stages, and reporting.
-- `src/skills/`: source documentation for consumer-facing agent skills. Users copy these files
-  directly into the skill directory used by their coding tool.
-- `.github/skills/shilpcss/`: source documentation for this repository's contributor skill.
-- `examples/vite/` and `examples/next/`: downstream consumer applications and framework
-  integrations.
+- [`src/scss/main.scss`](../../../src/scss/main.scss): public SCSS mixins and functions such as
+  `intent`, `for`, `use`, `theme`, `getConfig`, and intent-specific mixins.
+- [`src/scss/config/`](../../../src/scss/config/): system and data config entry points.
+- [`src/scss/lib/utils/`](../../../src/scss/lib/utils/): SCSS helpers, including object lookup and
+  list handling.
+- [`src/scss/plugins/baseline/`](../../../src/scss/plugins/baseline/): official system, data, and
+  default styles.
+- [`src/cli/`](../../../src/cli/): CLI commands, shared config loading, resolvers, optimizer stages,
+  and reporting.
+- [`src/skills/`](../../../src/skills/): source documentation for consumer-facing agent skills.
+  Users copy these files directly into the skill directory used by their coding tool.
+- [`.github/skills/shilpcss/`](../../../.github/skills/shilpcss/): source documentation for this
+  repository's contributor skill.
+- [`examples/vite/`](../../../examples/vite/) and [`examples/next/`](../../../examples/next/):
+  downstream consumer applications and framework integrations.
 
 ## SCSS and configuration rules
 
 - Use `@use "shilpcss" as *;` in SCSS files that call the public mixins or functions.
 - Named mixins such as `flex("dir-col")` and `text("size-xl")` choose the intent through the mixin
   name. The generic `intent()` mixin takes the intent name as its first argument.
+- Native Sass cannot dynamically create or invoke mixin names. Every public mixin and wrapper
+  function must be declared explicitly and statically. Utility values may be resolved through data,
+  but the mixin or function name itself must not be assembled dynamically. Intent utilities,
+  component utilities, selector mixins, and selector variants are all explicitly defined in plugin
+  datasets. Some entries may be derived from system configuration or generated inside plugin data,
+  but unsupported names are never generated at runtime: an unknown entry throws a fatal error.
+  Follow the explicit
+  declarations in [`main.scss`](../../../src/scss/main.scss) and the static theme, color, and length
+  wrappers in [`theme.scss`](../../../src/scss/theme.scss) when adding public API entry points.
 - `for()` and `use()` are both mixins with different dispatch rules. `for()` resolves configured
   selector variants, or selector functions when arguments are supplied. `use()` resolves and applies
   a mixin from `selectors-mixins`, passing the configured theme and arguments. The selected mixin
@@ -97,6 +110,20 @@ Use [`README.md`](../../../README.md) for additional context.
   layout boundaries.
 - Baseline default styles define `16px = 1rem`, and make `body` flex and full-size with overflow
   handling.
+- Do not update base styles casually. A base change affects every component that depends on it. For example,
+  Baseline SVG elements default to `16px`, and components are built around that size.
+- Be careful with generic component base class names. Baseline already provides names such as
+  `container` and `layout`; applying one as the base class of a custom component can inherit or
+  overlap existing styles. Prefer a component-specific base class, such as `card`, `popup`, or
+  `search-form`.
+- Always scope component styles to the component root class. For example, never define `.badge` as an independent
+  root style inside an avatar component; use `.avatar .badge` so it cannot affect unrelated badges.
+  If many components depend on a shared class, do not modify that class for one component. Add a
+  component-specific modifier class instead, such as `avatar_badge`, and style `.avatar .avatar_badge`.
+  A parent state may control child styles, for example `.avatar:hover .avatar_badge`; keep that
+  relationship inside `.avatar` and scope every descendant selector to the component.
+- Negative custom values must use multiplication inside `calc()`. `-var(...)` and `-calc(...)` are
+  invalid CSS values; use `calc(var(...) * -1)` or `calc(calc(...) * -1)` instead.
 - `obj.get()` uses native lookup by default (`$native: true`). Pass `$native: false` to resolve
   paths through `DEFAULT` keys.
 - `getConfig()` and `getSystemConfig()` use native lookup by default. `getVar()` and `getVarKey()`
@@ -118,13 +145,17 @@ Use [`README.md`](../../../README.md) for additional context.
 - Purge, transform, and compression are independently configurable.
 - Purge needs matching CSS and content files. Missing matches are reported as CLI errors.
 - The PurgeCSS safelist accepts object form only. Preserve the built-in defaults for `data-*`,
-  `aria-*`, pseudo-classes, and pseudo-elements, plus the commented regex alternative in the purge
-  stage.
+  `aria-*`, pseudo-classes, and pseudo-elements. CSS variables, keyframes, and `@font-face` rules are
+  enabled. PurgeCSS uses matched content and CSS files to remove unused selectors; complete static
+  strings are visible evidence, while runtime string concatenation can hide the final selector.
 - Compression-only mode reads matched CSS, reports compressed sizes, and may write `.gz` and `.br`
   files without rewriting the CSS.
 - Saving compressed files does not configure a consumer's server or CDN to serve them.
 - Keep byte statistics based on actual input and output buffers. Check stage ordering before
-  changing how stats are combined.
+  changing how stats are combined. The transform stage runs after purge, minifies retained CSS, and
+  uses the configured target or `baseline widely available on 2027-02-01` by default. Preserve
+  Lightning CSS deep-selector support and do not represent unsupported browser features as fixable
+  by transformation.
 
 ## Working in this repository
 

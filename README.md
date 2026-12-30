@@ -454,19 +454,101 @@ structure, then describe the styles through mixin arguments:
 }
 ```
 
+### Component Base Class Names and Scoping
+
+Be careful when choosing generic class names while building components. Shilp CSS already provides
+names such as `container` and `layout`; if a component uses one of these as its base class, the
+component may inherit or overlap with the existing base styles. Choose a component-specific base
+class, such as `card`, `popup`, or `search-form`, and apply lower-level Shilp CSS mixins to that
+class instead.
+
+Always scope component styles to the component class. Never define a shared child class as a root
+style inside a component. For example, never write `.badge` as an independent root style inside an
+avatar component; scope it as `.avatar .badge` instead. Scoping is required because it prevents
+styles from affecting other components that use the same child class.
+
+If many components depend on a shared class, do not modify that class for one component. Leave the
+shared class unchanged and add a component-specific class to that component, then style from it. For
+example, if `.badge` is a shared base used by many components, do not change `.badge` for an
+avatar's badge. Render `<span class="badge avatar_badge">` and scope the avatar-specific styles as
+`.avatar .avatar_badge`.
+
+A parent state may control its child styles. Keep the state selector inside the component scope so
+it applies only to descendants of that component:
+
+```scss
+.avatar {
+  .badge {
+    @include layout("opacity-70");
+  }
+
+  @include for("state-hover") {
+    .badge {
+      @include layout("opacity-100");
+    }
+  }
+}
+```
+
+Here `.avatar` owns the state and controls `.badge` as one of its descendants. Do not place
+`.avatar` and `.badge` rules in separate global component styles; build and scope the component from
+its root class.
+
 ### Mixin Syntax
 
-The mixin syntax has a few separate parts:
+#### Named mixins
 
-- **Named mixins:** The mixin name selects the intent (`flex`, `text`). Pass utility values in its
-  argument string.
-- **Generic `intent()` mixin:** Its first argument selects the intent; the next argument provides
-  utility values.
-- **Configured selectors:** `for()` and `use()` are both mixins, but they resolve different data.
-  `for()` uses selector variants or, when arguments are supplied, selector functions. `use()`
-  applies a mixin from `selectors-mixins`; that mixin defines the output. Baseline examples include
-  `screen` and `parent`, not an exhaustive list of `use()` behavior.
-- **More APIs:** See [Mixins, Functions, and Modules](#mixins-functions-and-modules).
+A named mixin selects a static intent. Pass utility names in the argument string:
+
+```scss
+@include flex("dir-col");
+@include text("size-xl thick-6");
+```
+
+Names such as `flex` and `text` are declared explicitly. Utility values are resolved from the plugin
+dataset.
+
+#### Generic intent
+
+Use `intent()` when the intent name is the first argument:
+
+```scss
+@include intent("text", "size-xl thick-6");
+```
+
+The first argument selects the intent; the second argument provides utility names. Named intent
+mixins and `intent()` resolve through the same plugin data.
+
+#### Configured selectors
+
+`for()` and `use()` dispatch selector data differently:
+
+- `for()` resolves selector variants, or calls selector functions when additional arguments are
+  supplied.
+- `use()` resolves a mixin from `selectors-mixins`, passes the theme and arguments, and applies the
+  mixin selected by the dataset.
+
+Baseline examples include `screen` and `parent`; they are not exhaustive definitions of `use()`.
+
+#### Static dataset behavior
+
+Intent utilities, component utilities, selector mixins, and selector variants are static entries in
+the resolved plugin dataset. System configuration or plugin data may derive values, but no mixin or
+API name is generated arbitrarily at runtime. An entry that is absent from the resulting dataset
+causes a fatal error. Do not infer or synthesize an unsupported name.
+
+Native Sass cannot dynamically create or invoke mixin names. Public mixins and theme or utility
+function wrappers must be declared explicitly and statically. Utility names and argument values may
+be resolved through data, but the mixin or function name itself cannot be assembled at runtime.
+
+Reference [`main.scss`](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/main.scss) for the
+static public API, including named intent mixins such as `flex()` and `text()`, and
+[`theme.scss`](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/theme.scss) for static theme,
+color, and length function wrappers. Add a new static declaration there when adding another public
+entry point.
+
+See [Mixins, Functions, and Modules](#mixins-functions-and-modules) for the complete public API
+reference.
 
 ### Viewport & Mobile Layout
 
@@ -573,13 +655,6 @@ an `outline`.
 Hover styles are applied using `@media (hover: hover)`, ensuring they work only on devices that
 support actual hover interactions and are ignored on touchscreens.
 
-### Purge CSS
-
-Include your built HTML and JavaScript in `shilpConfig.content`.
-
-🚨 Avoid dynamic class name concatenation. PurgeCSS can retain complete, static class names, but
-cannot reliably infer names assembled at runtime.
-
 <br />
 
 ## Architecture
@@ -671,6 +746,16 @@ Quote CSS string values, including `content` and Unicode `list-style-type`, for 
 For a custom URL value, use Sass interpolation: `url(#{"/assets/icon.svg"})`. Prefer a public-root
 path or a remote URL; relative asset paths may be inlined by your bundler as data URLs.
 
+#### Negative values
+
+Do not prefix custom CSS functions directly with a negative sign. `-var(...)` and `-calc(...)` are
+not valid CSS values. Multiply the resolved value by `-1` inside `calc()` instead:
+
+```scss
+calc(var(--spacing) * -1)
+calc(calc(100% - 1rem) * -1)
+```
+
 <br />
 
 ## Official Plugins and Default Styles
@@ -684,6 +769,10 @@ The default styles establish these base behaviors:
 - `16px = 1rem`.
 - `body` uses flex layout and a full-size, scrollable viewport region by default.
 - Layout modes and _pull-to-refresh_ behavior are configured with classes and system values.
+
+Do not update base styles casually. A base change affects every component that depends on it. For
+example, the default SVG size is `16px`, and components are built around that size; changing it can
+change the layout of many components.
 
 <br />
 
@@ -722,9 +811,66 @@ Shilp CSS also includes wrappers around selected
 The CLI runs after your framework build. `optimize` requires `--config`. Missing config paths report
 a concise error and exit unsuccessfully. Depending on your config, optimization can:
 
-- Remove unused CSS with [PurgeCSS](https://purgecss.com/).
-- Transform and minify CSS with [Lightning CSS](https://lightningcss.dev/).
+- Purge unused CSS with [PurgeCSS](https://purgecss.com/) using matching built content and CSS.
+  Static strings in the built content determine which selectors remain; the built-in safelist
+  preserves `data-*`, `aria-*`, pseudo-classes, and pseudo-elements, while variables, keyframes, and
+  `@font-face` rules are enabled for the pass.
+- Transform and minify retained CSS with [Lightning CSS](https://lightningcss.dev/) for a configured
+  browser target.
 - Report estimated Gzip and Brotli sizes, and optionally save `.gz` and `.br` files.
+
+### Purge CSS: optimize from real usage
+
+Purge is most effective when it has evidence. The CLI reads the built HTML and JavaScript matched by
+`shilpConfig.content`, reads the matched CSS files, and asks PurgeCSS to remove selectors that
+cannot be found in that content. This is a content-based optimization, not a runtime CSS parser that
+understands Shilp CSS utility names.
+
+Keep complete class names visible as static strings:
+
+```html
+<div class="card card-featured"></div>
+```
+
+```js
+const state = "card-featured";
+// Static state string is visible to PurgeCSS.
+```
+
+Avoid constructing selectors from fragments:
+
+```js
+const name = "featured";
+const className = `card-${name}`;
+```
+
+PurgeCSS cannot reliably infer the final `card-featured` value from that concatenation. It can only
+preserve what it can prove from the content it receives. A missing content glob or CSS match is
+reported as an error instead of silently optimizing an incomplete build.
+
+Shilp CSS strengthens this pass with practical defaults:
+
+- `data-*` and `aria-*` attributes are preserved.
+- Pseudo-classes and pseudo-elements are preserved.
+- CSS variables, keyframes, and `@font-face` rules are enabled for the PurgeCSS pass.
+- Custom safelists use object form only; array-form safelists are rejected.
+
+You can add exact or pattern-based safelists when an application creates names outside static
+content, but the strongest optimization comes from complete, stable class names in built files.
+
+### Lightning CSS: finish for the target browser
+
+When the transform stage is enabled, the CLI runs Lightning CSS after PurgeCSS. It minifies the
+result and transforms CSS for the configured `target`, or the Baseline target
+`baseline widely available on 2027-02-01` by default. The stage also enables Vue and Angular deep
+selector support.
+
+This pass adds supported prefixes and syntax transforms where the target permits them. It cannot
+create browser support for a feature that the browser itself does not implement. The practical
+advantage is a final pass built around the actual output: remove unused styles first, then compile
+only the retained CSS for the browser baseline.
+
+### Compression
 
 Compression has two separate considerations:
 
