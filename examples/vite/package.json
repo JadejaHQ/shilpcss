@@ -4,8 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "css:skills:list": "shilpcss skills list",
-    "css:skills:install": "shilpcss skills install --config ./shilp.config.js",
     "css:optimize": "shilpcss optimize --config ./shilp.config.js",
     "dev": "vite",
     "build": "vite build && pnpm css:optimize",
@@ -23,7 +21,6 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "babel-plugin-react-compiler": "^1.0.0",
-    "sass-embedded": "^2.3.0",
     "shilpcss": "github:JadejaHQ/shilpcss#v1.0.0-beta.7",
     "vite": "^8.4.6"
   }

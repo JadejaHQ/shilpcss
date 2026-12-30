@@ -11,18 +11,11 @@ const tsDownConfig: UserConfig = defineConfig({
   clean: true,
   copy: [
     { from: "src/scss", to: "dist" },
-    { from: "src/cli/skills", to: "dist" }
+    { from: "src/skills", to: "dist" }
   ],
   deps: {
-    neverBundle: [
-      /^node:/,
-      "lightningcss",
-      "browserslist",
-      "purgecss",
-      "fast-glob",
-      "sass-embedded",
-      "front-matter"
-    ]
+    neverBundle: true,
+    alwaysBundle: [/^@cli\//]
   },
   dts: {
     sourcemap: false,

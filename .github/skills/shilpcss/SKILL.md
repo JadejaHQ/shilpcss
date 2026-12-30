@@ -15,7 +15,8 @@ metadata:
 This skill is for developing the Shilp CSS library in this repository. Shilp CSS is currently
 distributed to application developers from the GitHub `beta` branch, not the npm registry; consumer
 setup is downstream work. For application-level usage help, use the separate Baseline consumer skill
-at `src/cli/skills/shilpcss-baseline/SKILL.md`.
+at `src/skills/shilpcss-baseline/SKILL.md`. Agent skills are source documentation and can be copied
+directly into a coding tool's skill directory.
 
 Treat the current source, types, and package metadata as authoritative. Verify details there when
 behavior may have changed.
@@ -52,8 +53,9 @@ Use [`README.md`](../../../README.md) for additional context.
 - `src/scss/lib/utils/`: SCSS helpers, including object lookup and list handling.
 - `src/scss/plugins/baseline/`: official system, data, and default styles.
 - `src/cli/`: CLI commands, shared config loading, resolvers, optimizer stages, and reporting.
-- `src/cli/skills/`: consumer-facing skills that are packaged for the
-  `shilpcss skills install --config <path>` and `shilpcss skills list` commands.
+- `src/skills/`: source documentation for consumer-facing agent skills. Users copy these files
+  directly into the skill directory used by their coding tool.
+- `.github/skills/shilpcss/`: source documentation for this repository's contributor skill.
 - `examples/vite/` and `examples/next/`: downstream consumer applications and framework
   integrations.
 
@@ -67,8 +69,8 @@ Use [`README.md`](../../../README.md) for additional context.
   a mixin from `selectors-mixins`, passing the configured theme and arguments. The selected mixin
   defines the output; do not describe `use()` as limited to a fixed set of contexts.
 - `shilp.system.scss` configures system values. Baseline exposes `radius`, `fullRadius`, and
-  `gridCols`; all must be a positive integer. `shilp.data.scss` configures the data and may
-  extend the system config. Follow the examples' `plugins.resolve()` shape.
+  `gridCols`; all must be a positive integer. `shilp.data.scss` configures the data and may extend
+  the system config. Follow the examples' `plugins.resolve()` shape.
 - Sass can parse a parenthesized single-item list as a map. Use multiple list items, a trailing
   comma, or `arr.createOne(value)` when a one-item list is required.
 - Quote config values so Sass does not interpret them as colors, numbers, or lists. Quote keys that
@@ -108,12 +110,8 @@ Use [`README.md`](../../../README.md) for additional context.
   an application framework's build; its `dist` points to that application's output, not this library
   repository's build output. In this repository, use an example application or an isolated fixture
   when testing optimizer behavior.
-- `shilpcss skills install --config <path>` is also a consumer command. It copies selected packaged
-  skills to the absolute destination configured by the application; the destination folder must
-  exist. Matching files are replaced, unselected folders are untouched, and missing or empty
-  selections do nothing. Neither skills command runs the optimizer.
-- `shilpcss skills list` lists the available skills and their latest version. It does not validate
-  the skills' contents or the application's SCSS usage.
+- Agent skills are not managed or copied by the CLI. They are source Markdown files that users copy
+  directly into the skill directory used by their coding tool.
 - When changing CLI behavior, follow the current structure: `src/cli/lib/config.ts` loads the config
   file; `src/cli/resolvers/` validates and resolves command-specific options; command files perform
   the operation.
@@ -153,7 +151,7 @@ Stop at the first failure:
 - [ ] `pnpm check` passes.
 - [ ] `pnpm build` passes.
 - [ ] Isolated Vite and Next builds pass.
-- [ ] CLI list/install/optimize commands pass.
+- [ ] CLI `optimize` command passes.
 - [ ] No unrelated changes remain.
 
 When ready to publish a beta build:
@@ -162,7 +160,7 @@ When ready to publish a beta build:
       the main branch.
 - [ ] Create a temporary release branch from the prepared distribution branch.
 - [ ] On that release branch, run `pnpm prepare:publish` to build and add `dist/` to source control.
-- [ ] Verify `dist/` contains the CLI, SCSS, types, and skills.
+- [ ] Verify `dist/` contains the CLI, SCSS, skills, and types.
 - [ ] Complete every release checklist item again on the release branch.
 - [ ] Commit the build as `chore: add v1.0.0-beta.N build`.
 - [ ] Merge the release branch into `beta`.

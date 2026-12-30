@@ -19,7 +19,6 @@ export default defineConfig({
   css: {
     transformer: "lightningcss",
     preprocessorOptions: {
-      // Uses `sass-embedded` if installed, otherwise uses `sass`.
       scss: {
         // log `@debug` messages
         logger: {

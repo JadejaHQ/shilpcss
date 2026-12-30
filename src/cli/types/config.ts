@@ -9,10 +9,6 @@ export interface ShilpCSSConfig {
    */
   dist: string;
   /**
-   * Selects agent skills.
-   */
-  skills?: SkillsConfig;
-  /**
    * The path(s) to the content files to analyze for unused CSS.
    * Path must be relative to your build folder.
    */
@@ -40,16 +36,6 @@ export interface ShilpCSSConfig {
    * If set to `false` or `null`, compression will be disabled.
    */
   compression?: CompressionConfig | boolean | null;
-}
-
-/* ============================================================================================= */
-
-export interface SkillsConfig {
-  /**
-   * The absolute path to the directory where the selected skills will be copied.
-   */
-  destination: string;
-  pick?: string[];
 }
 
 export type PurgeConfig = Omit<UserDefinedOptions, "safelist"> & {

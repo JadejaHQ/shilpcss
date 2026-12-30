@@ -29,19 +29,10 @@ Shilp CSS provides skills for application developers and contributors.
 ### Application Developers
 
 The
-[Shilp CSS Baseline skill](https://github.com/JadejaHQ/shilpcss/blob/main/src/cli/skills/shilpcss-baseline/SKILL.md)
-helps coding agents use Shilp CSS in applications. Set `shilpConfig.skills.destination` and
-`shilpConfig.skills.pick` in your config, then use:
-
-```sh
-# list available skills and latest version
-shilpcss skills list
-
-# install selected skills from the config file
-shilpcss skills install --config <path>
-```
-
-If `shilpConfig.skills` is omitted, no skills are installed. Neither command optimizes CSS.
+[Shilp CSS Baseline skill](https://github.com/JadejaHQ/shilpcss/blob/main/src/skills/shilpcss-baseline/SKILL.md)
+helps coding agents use Shilp CSS in applications. Shilp CSS has skills available in the source, but
+the CLI does not list or install them. Open the skill file and copy/paste it into the skill folder
+used by your coding tool.
 
 ### Contributors
 
@@ -141,15 +132,11 @@ The steps below configure the official Baseline plugins and the optional optimiz
 ### 1. Install
 
 ```sh
-pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.7" sass-embedded
+pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.7"
 ```
 
-Shilp CSS is currently installed from the GitHub `beta` branch, not the npm registry. The branch
-contains the built `dist` package. The package manager lockfile pins the resolved commit; update the
-Git dependency to move to a newer beta build. Shilp CSS installs the optimizer's runtime
-dependencies automatically. The Vite example also installs `lightningcss` directly because its Vite
-config selects Lightning CSS as the CSS transformer; see
-[`examples/vite/package.json`](https://github.com/JadejaHQ/shilpcss/blob/main/examples/vite/package.json).
+Shilp CSS is currently installed from the GitHub `beta` branch, not the npm registry. The package
+manager lockfile pins the resolved commit; update the Git dependency to move to a newer beta build.
 
 ### 2. Configure the styles
 
@@ -290,8 +277,7 @@ The main stylesheet has two jobs:
 Set up the optimizer in two steps:
 
 - Create `shilp.config.js` (or `.ts`) at your project root.
-- Pass the config path to the CLI in your build script. `--config` is required for `optimize` and
-  `skills install`.
+- Pass the config path to the CLI in your build script. `--config` is required for `optimize`.
 
 ```js
 /* file: `/shilp.config.js` */
@@ -306,13 +292,6 @@ const shilpConfig = {
   // Customize these paths for your framework. They are relative to the build folder.
   content: "**/*.{html,js}",
   css: "assets/**/*.css",
-
-  // Optional. Used only by `shilpcss skills install`.
-  // Make sure `skills` folder exists.
-  skills: {
-    destination: join(import.meta.dirname, "./skills"),
-    pick: ["shilpcss-baseline"]
-  },
 
   // https://purgecss.com/configuration.html#options
   purge: true,
@@ -335,12 +314,6 @@ export default shilpConfig;
 ```
 
 - `shilpConfig.dist` must be an absolute path to an existing directory.
-- If `shilpConfig.skills` is omitted, the skills command does nothing.
-- `shilpConfig.skills.destination` must be an absolute path. Make sure the destination folder
-  exists.
-- `shilpConfig.skills.pick` selects packaged skill folders. Only `skills install` reads this option.
-- Selected folders are copied into the destination and replace matching files. Unselected folders
-  are left untouched. Missing or empty selections do nothing.
 
 These globs match the Vite example. Next.js uses different build paths; see its
 [optimizer config](https://github.com/JadejaHQ/shilpcss/blob/main/examples/next/shilp.config.js).
@@ -353,8 +326,6 @@ Add the optimizer after your framework's build command:
 {
   "type": "module",
   "scripts": {
-    "css:skills:list": "shilpcss skills list",
-    "css:skills:install": "shilpcss skills install --config ./shilp.config.js",
     "css:optimize": "shilpcss optimize --config ./shilp.config.js",
 
     "dev": "vite",
@@ -371,7 +342,7 @@ package, keep separate optimizer configs for their different output paths.
 
 ### 6. Configure your framework
 
-The framework must compile SCSS with `sass-embedded`.
+The framework compiles SCSS with `sass-embedded`, provided by Shilp CSS.
 
 If you use the Shilp CSS CLI:
 
@@ -399,7 +370,6 @@ export default defineConfig({
   css: {
     transformer: "lightningcss",
     preprocessorOptions: {
-      // Uses sass-embedded when installed.
       scss: {
         // This logger makes SCSS @debug output visible.
         logger: {
@@ -749,9 +719,8 @@ Shilp CSS also includes wrappers around selected
 
 ## CLI
 
-The CLI runs after your framework build. Both `optimize` and `skills install` require `--config`.
-Missing config paths, unknown skill actions, and missing matched files report a concise error and
-exit unsuccessfully. Depending on your config, optimization can:
+The CLI runs after your framework build. `optimize` requires `--config`. Missing config paths report
+a concise error and exit unsuccessfully. Depending on your config, optimization can:
 
 - Remove unused CSS with [PurgeCSS](https://purgecss.com/).
 - Transform and minify CSS with [Lightning CSS](https://lightningcss.dev/).

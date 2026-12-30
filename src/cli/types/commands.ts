@@ -19,19 +19,3 @@ export interface ResolveOptimizeConfigResult {
   saveCompressedFiles: boolean;
   shouldRun: boolean;
 }
-
-/* ============================================================================================= */
-
-export interface SkillsOptions {
-  path: string;
-}
-
-export interface ResolveSkillsConfigOptions {
-  config: ShilpCSSConfig;
-  availableSkillsPath: string;
-}
-
-export interface ResolveSkillsConfigResult {
-  destination: string;
-  picked: { source: string; destination: string; name: string }[];
-}

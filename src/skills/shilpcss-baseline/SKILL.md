@@ -7,7 +7,7 @@ description:
 user-invocable: true
 metadata:
   author: Pradipsinh Jadeja
-  source: https://github.com/JadejaHQ/shilpcss/blob/main/src/cli/skills/shilpcss-baseline/SKILL.md
+  source: https://github.com/JadejaHQ/shilpcss/blob/main/src/skills/shilpcss-baseline/SKILL.md
   version: 1.0.0-beta.7
 ---
 
@@ -60,16 +60,15 @@ When answering about a utility, selector, property, value, component, or theme:
 
 ## Installation and Setup
 
-For pnpm, install the current beta build and the framework's Sass compiler:
+Install Shilp CSS from the GitHub beta branch:
 
 ```sh
-pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.7" sass-embedded
+pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.7"
 ```
 
-The beta branch contains the built `dist` package. Git dependencies are pinned to a resolved commit
-in the lockfile, so update the dependency to pick up a newer beta build. Shilp CSS installs its
-optimizer runtime dependencies automatically. If the Vite config selects
-`transformer: "lightningcss"`, install `lightningcss` directly for Vite as well.
+Shilp CSS provides its runtime dependencies, including `sass-embedded`. The beta branch contains the
+built `dist` package. Git dependencies are pinned to a resolved commit in the lockfile, so update
+the dependency to pick up a newer beta build.
 
 The common SCSS setup has three parts:
 
@@ -161,15 +160,10 @@ Purge, transform, and compression are independent options:
 
 ## Install the Agent Skill
 
-- If the `shilpConfig.skills` option is omitted, the command does nothing.
-- Set `shilpConfig.skills.destination` to an absolute path for the skills directory in the user's
-  project. Make sure the destination folder exists.
-- Use `shilpcss skills list` to list available skills and their latest version. It does not validate
-  the skills' contents or the application's SCSS usage. Neither skills command optimizes CSS.
-- Set `shilpConfig.skills.pick` to packaged skill folder names, such as `shilpcss-baseline`. Run
-  `shilpcss skills install --config <path>`.
-- Each selected folder is copied into `shilpConfig.skills.destination`. Matching files are replaced;
-  unselected folders are untouched. Missing or empty selections do nothing.
+- This skill is source documentation, not an application dependency or a CLI-managed package.
+- Open this file in the repository and copy `SKILL.md` into the skill directory used by your coding
+  tool.
+- Shilp CSS does not provide CLI commands for listing or copying skills.
 
 ## Response Style
 
