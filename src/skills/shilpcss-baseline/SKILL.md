@@ -13,9 +13,9 @@ metadata:
 
 # Shilp CSS Baseline for Application Developers
 
-Help developers use Shilp CSS and its Baseline dataset in their own applications. The current beta
-build is installed from the GitHub `beta` branch, not the npm registry. Do not treat package
-consumers as contributors to the Shilp CSS repository.
+Help developers use Shilp CSS and its Baseline dataset in their own applications.
+
+<br />
 
 ## Start with the User's Context
 
@@ -23,10 +23,12 @@ consumers as contributors to the Shilp CSS repository.
   the latest repository state matches their installed package.
 - Check the user's existing framework setup and styles before suggesting changes. Adapt the examples
   instead of replacing their configuration wholesale.
-- Shilp CSS is beta and its README is a practical introduction, not a complete API reference. Be
-  explicit when a detail needs verification against the installed version.
+- Be explicit when a detail needs verification against the installed version. The README is a
+  practical introduction, not a complete API reference.
 - Use [Shilp CSS `README.md`](https://github.com/JadejaHQ/shilpcss/blob/main/README.md) for
   additional context.
+
+<br />
 
 ## Requirements and Model
 
@@ -45,18 +47,17 @@ consumers as contributors to the Shilp CSS repository.
 - The project uses cascade layers to order styles. Help users put their project styles in the
   intended layer rather than recommending specificity workarounds by default.
 
+<br />
+
 ## Baseline Data Is Authoritative
 
 Shilp CSS is not Tailwind CSS. Similar names or familiar concepts do not establish a 1:1 mapping,
 behavior, availability, or syntax. Do not infer a Shilp CSS utility from Tailwind CSS or claim
 compatibility without confirming the installed plugin data.
 
-Intent utilities, components and their utilities, selector mixins, and selector variants are all
-part of the static, explicitly defined dataset. Some entries may be derived from system
-configuration or generated inside plugin data, but this does not make their names runtime-generated:
-after configuration and plugin resolution, only entries present in the resulting data are valid. If a
-user writes an intent, utility, component, selector, or variant that is not in the dataset, Shilp
-CSS throws a fatal error. Do not invent fallbacks or silently transform the unsupported name.
+Utilities, components, selector mixins, and selector variants come from the resolved static dataset.
+Only entries present after system configuration and plugin resolution are valid. Unsupported entries
+cause a fatal error; do not invent fallbacks or silently transform them.
 
 When answering about a utility, selector, property, value, component, or theme:
 
@@ -64,6 +65,8 @@ When answering about a utility, selector, property, value, component, or theme:
 2. Explain only the behavior supported by that data and the mixin implementation.
 3. If an entry cannot be confirmed, say so and ask the user to verify their installed version or
    provide the relevant source; do not invent a mapping.
+
+<br />
 
 ## Installation and Setup
 
@@ -73,9 +76,7 @@ Install Shilp CSS from the GitHub beta branch:
 pnpm add -D "github:JadejaHQ/shilpcss#v1.0.0-beta.7"
 ```
 
-Shilp CSS provides its runtime dependencies, including `sass-embedded`. The beta branch contains the
-built `dist` package. Git dependencies are pinned to a resolved commit in the lockfile, so update
-the dependency to pick up a newer beta build.
+Shilp CSS provides its runtime dependencies, including `sass-embedded`.
 
 The common SCSS setup has three parts:
 
@@ -91,58 +92,89 @@ Use the framework examples as references and tailor their output paths to the us
 - [Vite example](https://github.com/JadejaHQ/shilpcss/tree/main/examples/vite)
 - [Next.js example](https://github.com/JadejaHQ/shilpcss/tree/main/examples/next)
 
+<br />
+
 ## SCSS Usage
+
+### Mixin and selector usage
 
 - Import the public API with `@use "shilpcss" as *;` in SCSS files that call Shilp CSS mixins or
   functions.
 - Named mixins such as `flex("dir-col")` and `text("size-xl")` select the intent through the mixin
   name. The generic `intent()` mixin takes the intent name first.
-- Native Sass cannot dynamically create or invoke mixins. Every public mixin and wrapper function
-  must be declared explicitly and statically. Utility values may come from data, but the mixin or
-  function name itself must not be assembled dynamically. Reference
-  [`main.scss`](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/main.scss) for static public
+- Public mixin names are static. Utility values can come from plugin data, but names cannot be
+  assembled dynamically. Reference
+  [`main.scss`](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/main.scss) for public
   mixins and [`theme.scss`](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/theme.scss) for
-  static theme, color, and length wrappers.
-- `for()` and `use()` are both mixins with different dispatch rules. `for()` resolves configured
-  selector variants, or selector functions when arguments are supplied. `use()` applies a mixin
-  selected from `selectors-mixins`; that mixin determines the output. Baseline examples include
-  `screen` and `parent`, but these are not an exhaustive definition of `use()`.
-- Keep full, statically visible class names when PurgeCSS is enabled. Include the relevant built
-  HTML and JavaScript in the optimizer's `shilpConfig.content` glob; avoid dynamically concatenating
-  class names.
-- Be careful with generic component base class names. Baseline already provides names such as
-  `container` and `layout`; applying one as the base class of a custom component can inherit or
-  overlap existing styles. Prefer a component-specific base class, such as `card`, `popup`, or
-  `search-form`.
-- Always scope component styles to the component root class. For example, never define `.badge` as an independent
-  root style inside an avatar component; use `.avatar .badge` so it cannot affect unrelated badges.
-  If many components depend on a shared class, do not modify that class for one component. Add a
-  component-specific modifier class instead, such as `avatar_badge`, and style `.avatar .avatar_badge`.
-  A parent state may control its child styles, for example `.avatar:hover .avatar_badge`, but keep that
-  relationship inside `.avatar` and scope every descendant selector to the component.
-- Baseline theming is class-based: it uses `color-scheme: light;` by default and switches to `dark`
-  on `html.dark`; configure `light` or `dark` class explicitly with JavaScript because themes do not
-  follow the operating-system preference automatically.
+  theme, color, and length wrappers.
+- `for()` and `use()` have separate dispatch behavior. `for()` resolves configured selector
+  variants or calls selector functions. `use()` applies a mixin selected from `selectors-mixins`; that
+  mixin determines the output. Baseline examples include `screen` and `parent`, but these are not an
+  exhaustive definition of `use()`.
+
+### Component styles
+
+Be careful with generic component base class names. Baseline already provides names such as
+`container` and `layout`; applying one as a custom component's base class can inherit or overlap
+existing styles. Prefer a component-specific base class, such as `card`, `popup`, or `search-form`.
+
+Scope component styles to the component root class. Never define a shared child class as an
+independent root style inside a component. For example, do not style `.badge` as an independent
+avatar component style; use `.avatar .badge` instead.
+
+Do not modify a shared base class for one component. Leave `.badge` unchanged and add a
+component-specific modifier. Render `<span class="badge avatar_badge">` and style
+`.avatar .avatar_badge` for avatar-specific badge behavior.
+
+A parent state can control a child state, but keep that relationship inside the component scope:
+
+```scss
+.avatar {
+  .badge {
+    @include layout("opacity-70");
+  }
+
+  @include for("state-hover") {
+    .badge {
+      @include layout("opacity-100");
+    }
+  }
+}
+```
+
+Here `.avatar` owns the state and controls `.badge` as one of its descendants. Do not place `.avatar`
+and `.badge` rules in separate global component styles.
+
+### Baseline behavior
+
+- Baseline theming uses `color-scheme: light` by default and switches to `dark` on `html.dark`.
+  Configure `light` or `dark` explicitly with JavaScript because themes do not follow the operating
+  system preference automatically.
 - During a runtime theme change, add `theme-switching` to `document.documentElement` before changing
   the active theme selector. Remove it after the new theme renders. For a shadow root, add the class
   to the host instead of `body`.
-- Include a viewport meta tag in the document head. Baseline layout behavior is class-based; add the
-  appropriate layout class to `<html>`.
-- The layout system provides `layout`, `scroll-layout`, and `no-scroll-layout` classes, plus
-  safe-area spacing and positioning helpers. Reference the
+- Include a viewport meta tag in the document head. Add a layout class to `<html>` when the
+  application needs a specific Baseline viewport strategy.
+- The layout system provides `layout`, `scroll-layout`, and `no-scroll-layout`, plus safe-area
+  spacing and positioning helpers. Reference the
   [length values](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/plugins/baseline/data/theme/values/length.scss)
   and
   [safe-area variables](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/plugins/baseline/styles/variables.scss).
-- A temporary `body { @include border("thick-2 rounded color-red"); }` can help inspect and compare
-  layout boundaries.
+- A temporary `body { @include border("thick-2 rounded color-red"); }` can help inspect layout
+  boundaries.
 - Configure mobile pull-to-refresh with the system `pullToRefresh` value: `true`, `false`, or
   `"auto"` (the default).
 - Writing modes use `rtl` or `ltr` on `<html>` with the matching `dir` attribute. Use
   `for("dir-rtl")` or `for("dir-ltr")` for RTL/LTR variants.
+- Directional icons use the static `data-rtl="true"` attribute. It is identical for RTL and LTR
+  markup and flips only in RTL layouts. Icons without the attribute remain unchanged.
+- Do not use [`:where()`, `:is()`, or `:not()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:where#parameters)
+  with pseudo-elements such as `::placeholder`. Write pseudo-element selectors directly, for example
+  `input::placeholder`.
 - Baseline styles respect reduced motion and handle it automatically for duration, delay, iteration
   count, and scroll behavior. Focus uses `:focus-visible`, and hover applies only under
   `@media (hover: hover)`.
-- Baseline defaults define `16px = 1rem`, and make `body` flex and full-size with overflow handling.
+- Baseline defaults define `16px = 1rem` and make `body` flex and full-size with overflow handling.
 
 ### Custom Config Values
 
@@ -163,6 +195,8 @@ Use the framework examples as references and tailor their output paths to the us
   invalid CSS values. Use `calc(var(...) * -1)` or `calc(calc(...) * -1)` instead.
 - Do not update base styles casually. A base change affects every component that depends on it. For example,
   Baseline SVG elements default to `16px`, and components are built around that size.
+
+<br />
 
 ## Post-Build Optimizer
 
@@ -190,12 +224,7 @@ Purge, transform, and compression are independent options:
   deep selector combinators. Lightning CSS can add supported prefixes and syntax transforms, but it
   cannot provide browser support that is not implemented by the target browser.
 
-## Install the Agent Skill
-
-- This skill is source documentation, not an application dependency or a CLI-managed package.
-- Open this file in the repository and copy `SKILL.md` into the skill directory used by your coding
-  tool.
-- Shilp CSS does not provide CLI commands for listing or copying skills.
+<br />
 
 ## Response Style
 

@@ -23,6 +23,8 @@ behavior may have changed.
 
 Use [`README.md`](../../../README.md) for additional context.
 
+<br />
+
 ## Project model
 
 - Shilp CSS is distributed to application developers from the GitHub `beta` branch, not the npm
@@ -45,6 +47,8 @@ Use [`README.md`](../../../README.md) for additional context.
 - GitHub dependency installs do not update automatically. Keep the build/ref aligned and document
   when consumers need to reinstall or update.
 
+<br />
+
 ## Source map
 
 - [`src/scss/main.scss`](../../../src/scss/main.scss): public SCSS mixins and functions such as
@@ -63,73 +67,84 @@ Use [`README.md`](../../../README.md) for additional context.
 - [`examples/vite/`](../../../examples/vite/) and [`examples/next/`](../../../examples/next/):
   downstream consumer applications and framework integrations.
 
-## SCSS and configuration rules
+<br />
 
-- Use `@use "shilpcss" as *;` in SCSS files that call the public mixins or functions.
+## Sass API
+
+- Use `@use "shilpcss" as *;` in SCSS files that call public mixins or functions.
 - Named mixins such as `flex("dir-col")` and `text("size-xl")` choose the intent through the mixin
-  name. The generic `intent()` mixin takes the intent name as its first argument.
-- Native Sass cannot dynamically create or invoke mixin names. Every public mixin and wrapper
-  function must be declared explicitly and statically. Utility values may be resolved through data,
-  but the mixin or function name itself must not be assembled dynamically. Intent utilities,
-  component utilities, selector mixins, and selector variants are all explicitly defined in plugin
-  datasets. Some entries may be derived from system configuration or generated inside plugin data,
-  but unsupported names are never generated at runtime: an unknown entry throws a fatal error.
-  Follow the explicit
-  declarations in [`main.scss`](../../../src/scss/main.scss) and the static theme, color, and length
-  wrappers in [`theme.scss`](../../../src/scss/theme.scss) when adding public API entry points.
-- `for()` and `use()` are both mixins with different dispatch rules. `for()` resolves configured
-  selector variants, or selector functions when arguments are supplied. `use()` resolves and applies
-  a mixin from `selectors-mixins`, passing the configured theme and arguments. The selected mixin
-  defines the output; do not describe `use()` as limited to a fixed set of contexts.
+  name. The generic `intent()` mixin takes the intent name first.
+- Public mixins and wrapper functions must be declared explicitly. Native Sass cannot dynamically
+  create or invoke them. Utility values may come from plugin data, but an API name cannot be
+  assembled at runtime.
+- Intent utilities, components, selector mixins, and selector variants are static dataset entries.
+  Unsupported names cause a fatal error. Follow the declarations in
+  [`main.scss`](../../../src/scss/main.scss) and
+  [`theme.scss`](../../../src/scss/theme.scss) when adding public API entry points.
+- `for()` and `use()` have separate dispatch behavior. `for()` resolves selector variants or calls
+  selector functions. `use()` applies a mixin from `selectors-mixins` and passes the configured
+  theme and arguments. The selected mixin defines the output.
+
+<br />
+
+## Configuration
+
 - `shilp.system.scss` configures system values. Baseline exposes `radius`, `fullRadius`, and
-  `gridCols`; all must be a positive integer. `shilp.data.scss` configures the data and may extend
-  the system config. Follow the examples' `plugins.resolve()` shape.
+  `gridCols`; all must be positive integers. `shilp.data.scss` configures data and may extend the
+  system config. Follow the examples' `plugins.resolve()` shape.
 - Sass can parse a parenthesized single-item list as a map. Use multiple list items, a trailing
-  comma, or `arr.createOne(value)` when a one-item list is required.
+  comma, or `arr.createOne(value)` for a one-item list.
 - Quote config values so Sass does not interpret them as colors, numbers, or lists. Quote keys that
   look like colors or numbers.
 - Store color values as quoted `"L% C H"` strings. Capitalized `Oklch(...)` can bypass Sass
   validation when interpolating `theme(...)`; the CLI lowercases `Oklch` when purge or transform is
   enabled.
-- Baseline theming is class-based: it uses `color-scheme: light;` by default and switches to `dark`
-  on `html.dark`; configure `light` or `dark` class explicitly with JavaScript because themes do not
-  follow the operating-system preference automatically.
-- The Baseline animation stylesheet disables transitions and animations while `theme-switching` is
-  on `html` or a shadow host. Application code must add the class before changing theme state and
-  remove it after the updated theme renders.
-- Baseline layout behavior is class-based. Layout classes select viewport modes on `html`; `layout`,
-  `scroll-layout`, and `no-scroll-layout` provide reusable structure. Safe-area values and dynamic
-  viewport lengths are defined in the
-  [length data](../../../src/scss/plugins/baseline/data/theme/values/length.scss) and
-  [CSS variables](../../../src/scss/plugins/baseline/styles/variables.scss).
-- `pullToRefresh` accepts `true`, `false`, or `"auto"` (the default).
-- Writing modes use `rtl`/`ltr` classes and matching `dir` attributes.
-- Reduced motion, `:focus-visible`, and `@media (hover: hover)` belong to the default styles, not
-  application specificity rules.
-- A temporary `body { @include border("thick-2 rounded color-red"); }` helps inspect and compare
-  layout boundaries.
-- Baseline default styles define `16px = 1rem`, and make `body` flex and full-size with overflow
-  handling.
-- Do not update base styles casually. A base change affects every component that depends on it. For example,
-  Baseline SVG elements default to `16px`, and components are built around that size.
-- Be careful with generic component base class names. Baseline already provides names such as
-  `container` and `layout`; applying one as the base class of a custom component can inherit or
-  overlap existing styles. Prefer a component-specific base class, such as `card`, `popup`, or
-  `search-form`.
-- Always scope component styles to the component root class. For example, never define `.badge` as an independent
-  root style inside an avatar component; use `.avatar .badge` so it cannot affect unrelated badges.
-  If many components depend on a shared class, do not modify that class for one component. Add a
-  component-specific modifier class instead, such as `avatar_badge`, and style `.avatar .avatar_badge`.
-  A parent state may control child styles, for example `.avatar:hover .avatar_badge`; keep that
-  relationship inside `.avatar` and scope every descendant selector to the component.
 - Negative custom values must use multiplication inside `calc()`. `-var(...)` and `-calc(...)` are
   invalid CSS values; use `calc(var(...) * -1)` or `calc(calc(...) * -1)` instead.
 - `obj.get()` uses native lookup by default (`$native: true`). Pass `$native: false` to resolve
-  paths through `DEFAULT` keys.
-- `getConfig()` and `getSystemConfig()` use native lookup by default. `getVar()` and `getVarKey()`
-  use Shilp lookup by default.
-- `getConfig()` and `getSystemConfig()` report an error only when a resolved value is `null`. Falsy
-  values are valid config values.
+  paths through `DEFAULT` keys. `getConfig()` and `getSystemConfig()` use native lookup by default;
+  `getVar()` and `getVarKey()` use Shilp lookup by default.
+- `getConfig()` and `getSystemConfig()` report an error only when a resolved value is `null`; falsy
+  values are valid.
+
+<br />
+
+## Baseline behavior
+
+- Baseline theming is class-based. It uses `color-scheme: light` by default and switches to `dark`
+  on `html.dark`; configure the active class explicitly with JavaScript.
+- The animation stylesheet disables transitions and animations while `theme-switching` is on `html`
+  or a shadow host. Add it before changing theme state and remove it after the updated theme renders.
+- Layout classes select viewport modes on `html`: `layout`, `scroll-layout`, and `no-scroll-layout`
+  provide reusable structure. Safe-area values and dynamic viewport lengths are defined in the
+  [length data](../../../src/scss/plugins/baseline/data/theme/values/length.scss) and
+  [CSS variables](../../../src/scss/plugins/baseline/styles/variables.scss).
+- `pullToRefresh` accepts `true`, `false`, or `"auto"` (the default).
+- Writing modes use `rtl`/`ltr` classes and matching `dir` attributes. Directional icons use the
+  static `data-rtl="true"` attribute; it is identical for RTL and LTR markup and flips only in RTL.
+- Do not use [`:where()`, `:is()`, or `:not()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:where#parameters)
+  with pseudo-elements such as `::placeholder`. Write the pseudo-element selector directly.
+- Reduced motion, `:focus-visible`, and `@media (hover: hover)` belong to the default styles, not
+  application specificity rules.
+- Baseline defaults define `16px = 1rem` and make `body` flex and full-size with overflow handling.
+- A temporary `body { @include border("thick-2 rounded color-red"); }` helps inspect layout boundaries.
+- Do not update base styles casually. Baseline SVG elements default to `16px`, and components are
+  built around that size.
+
+<br />
+
+## Component styles
+
+- Prefer a component-specific base class, such as `card`, `popup`, or `search-form`, over generic
+  Baseline names such as `container` or `layout`.
+- Scope every component style to its root class. Never define a shared child class as an independent
+  root style inside a component.
+- For shared child classes, add a component-specific modifier instead of changing the shared class.
+  For example, style `.avatar .avatar_badge`, not `.badge`, for avatar-specific badge behavior.
+- Keep parent-state rules inside the component scope. For example, `.avatar:hover .avatar_badge`
+  belongs to `.avatar` and must not affect unrelated components.
+
+<br />
 
 ## Consumer CLI boundary
 

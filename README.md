@@ -64,10 +64,10 @@ covers this repository's source and development conventions.
 - [AI Agent Skills](#ai-agent-skills)
 - [Before You Start](#before-you-start)
 - [Quick Look](#quick-look)
+- [Browser Compatibility](#browser-compatibility)
 - [Setup](#setup)
 - [Writing Shilp CSS](#writing-shilp-css)
 - [Architecture](#architecture)
-- [Browser Compatibility](#browser-compatibility)
 - [Official Plugins and Default Styles](#official-plugins-and-default-styles)
 - [Mixins, Functions, and Modules](#mixins-functions-and-modules)
 - [CLI](#cli)
@@ -174,7 +174,7 @@ $config: plugins.resolve(
 
 The Baseline system config exposes `radius`, `fullRadius`, and `gridCols`. `fullRadius` defaults to
 `"auto"`: a zero `radius` produces `0`, and a non-zero `radius` produces `9999px`. Set a CSS length
-explicitly to override it. all must be a positive integer.
+explicitly to override it. All three values must be positive integers.
 
 ```scss
 /* file: `/src/styles/shilp.data.scss` */
@@ -532,20 +532,18 @@ Baseline examples include `screen` and `parent`; they are not exhaustive definit
 
 #### Static dataset behavior
 
-Intent utilities, component utilities, selector mixins, and selector variants are static entries in
-the resolved plugin dataset. System configuration or plugin data may derive values, but no mixin or
-API name is generated arbitrarily at runtime. An entry that is absent from the resulting dataset
-causes a fatal error. Do not infer or synthesize an unsupported name.
+Shilp CSS resolves utilities and selectors from a static plugin dataset. Public mixin and function
+names are declared in code and cannot be created dynamically at runtime.
 
-Native Sass cannot dynamically create or invoke mixin names. Public mixins and theme or utility
-function wrappers must be declared explicitly and statically. Utility names and argument values may
-be resolved through data, but the mixin or function name itself cannot be assembled at runtime.
+Utility names and argument values can come from plugin data. For example, `flex("dir-col")` uses
+`dir-col` from the dataset. If a utility or selector is not in the resolved dataset, Shilp CSS
+reports a fatal error instead of creating or guessing a fallback.
 
-Reference [`main.scss`](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/main.scss) for the
-static public API, including named intent mixins such as `flex()` and `text()`, and
-[`theme.scss`](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/theme.scss) for static theme,
-color, and length function wrappers. Add a new static declaration there when adding another public
-entry point.
+Public declarations live in
+[`main.scss`](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/main.scss) for named mixins
+such as `flex()` and `text()`, and in
+[`theme.scss`](https://github.com/JadejaHQ/shilpcss/blob/main/src/scss/theme.scss) for theme, color,
+and length functions.
 
 See [Mixins, Functions, and Modules](#mixins-functions-and-modules) for the complete public API
 reference.
@@ -639,6 +637,14 @@ attribute.
 @include for("dir-ltr") {
   // LTR-specific styles
 }
+```
+
+Directional icons can opt into automatic horizontal flipping with the static `data-rtl="true"`
+attribute. The attribute is the same in RTL and LTR markup: it flips in RTL layouts and has no
+effect on icons without the attribute.
+
+```html
+<svg data-rtl="true"></svg>
 ```
 
 ### Reduced Motion
@@ -770,6 +776,11 @@ The default styles establish these base behaviors:
 - `body` uses flex layout and a full-size, scrollable viewport region by default.
 - Layout modes and _pull-to-refresh_ behavior are configured with classes and system values.
 
+When authoring default selectors, do not use
+[`:where()`, `:is()`, or `:not()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:where#parameters)
+with pseudo-elements such as `::placeholder`. Write the pseudo-element selector directly, for
+example `input::placeholder`.
+
 Do not update base styles casually. A base change affects every component that depends on it. For
 example, the default SVG size is `16px`, and components are built around that size; changing it can
 change the layout of many components.
@@ -812,9 +823,6 @@ The CLI runs after your framework build. `optimize` requires `--config`. Missing
 a concise error and exit unsuccessfully. Depending on your config, optimization can:
 
 - Purge unused CSS with [PurgeCSS](https://purgecss.com/) using matching built content and CSS.
-  Static strings in the built content determine which selectors remain; the built-in safelist
-  preserves `data-*`, `aria-*`, pseudo-classes, and pseudo-elements, while variables, keyframes, and
-  `@font-face` rules are enabled for the pass.
 - Transform and minify retained CSS with [Lightning CSS](https://lightningcss.dev/) for a configured
   browser target.
 - Report estimated Gzip and Brotli sizes, and optionally save `.gz` and `.br` files.
